@@ -1,0 +1,52 @@
+<IfModule mod_php.c>
+    php_value session.cookie_domain ".successworks.in"
+</IfModule>
+<IfModule mod_php7.c>
+    php_value session.cookie_domain ".successworks.in"
+</IfModule>
+<IfModule mod_php8.c>
+    php_value session.cookie_domain ".successworks.in"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Force HTTPS — without this, visiting the plain http:// version of
+    # any page (from an old bookmark, a link without https://, or a
+    # browser autocompleting the address bar) loads with no encryption at
+    # all, which is exactly what triggers Chrome's "Not secure" warning.
+    # %{HTTPS} off catches both plain http:// requests AND requests that
+    # arrive at Apache over plain HTTP even behind a reverse proxy/load
+    # balancer that terminates SSL earlier (common on shared hosting) —
+    # RewriteCond checks the ORIGINAL forwarded proto header for that case.
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "^service-worker\.js$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+
+    # Static assets (CSS, fonts, images) can be cached long-term because
+    # they're all cache-busted with a ?v= query string (see filemtime()
+    # calls in each page's <link> tags) — the moment a file's content
+    # changes, its URL changes too, so a long max-age here is completely
+    # safe and won't ever serve stale content. This fixes the "Use
+    # efficient cache lifetimes" PageSpeed warning.
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "\.(woff2?|ttf|otf|eot)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(png|jpg|jpeg|gif|svg|webp|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+# BEGIN MilesWeb-ErrorPages
+ErrorDocument 503 /error_pages/503.html
+# END MilesWeb-ErrorPages

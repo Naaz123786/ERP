@@ -1,0 +1,98 @@
+═══════════════════════════════════════════════════════════════
+ SUCCESSWORKS — Quick Add Menu & Design Upgrade
+ Deployment Instructions
+═══════════════════════════════════════════════════════════════
+
+FILES IN THIS PACKAGE
+─────────────────────
+1. quick_add_menu.php      — Vyapar-style "+ Add New" popup with ALL your modules
+2. sidebar_updated.php     — Updated sidebar (rename to sidebar.php on your server)
+3. app-layout-patch.css    — Design upgrade: 3D icons, richer colors, better typography
+
+══════════════════════════════════════════════
+STEP 1 — Upload files to your server
+══════════════════════════════════════════════
+
+Upload all 3 files to your web root (same folder as dashboard.php, sidebar.php, etc.):
+
+  quick_add_menu.php       → /your-app/quick_add_menu.php   (NEW file)
+  app-layout-patch.css     → /your-app/app-layout-patch.css (NEW file)
+  sidebar_updated.php      → /your-app/sidebar.php          (REPLACES existing sidebar.php)
+
+  ⚠️  Back up your existing sidebar.php before replacing it!
+
+══════════════════════════════════════════════
+STEP 2 — Add the patch CSS to every page <head>
+══════════════════════════════════════════════
+
+In every PHP page (dashboard.php, sales_list.php, etc.), find the existing CSS link:
+
+  <link rel="stylesheet" href="app-layout.css">
+
+Add the new patch AFTER it:
+
+  <link rel="stylesheet" href="app-layout.css">
+  <link rel="stylesheet" href="app-layout-patch.css">   ← ADD THIS LINE
+
+══════════════════════════════════════════════
+STEP 3 — Include quick_add_menu.php before </body>
+══════════════════════════════════════════════
+
+In every PHP page, add this just before the closing </body> tag:
+
+  <?php include 'quick_add_menu.php'; ?>
+  </body>
+  </html>
+
+That's it! The sidebar_updated.php will auto-inject the "+ Add New" button
+into any .topbar-actions div it finds on the page.
+
+══════════════════════════════════════════════
+RESULT — What you'll see
+══════════════════════════════════════════════
+
+✅ A blue "+ Add New" button appears in every topbar
+✅ Clicking it (or pressing Ctrl+Enter) opens the Quick Add popup with 4 columns:
+   • SALE      — Invoice, Payment-In, Sale Return, Sale Order, Estimate, Proforma, Delivery Challan
+   • PURCHASE  — Bill, Payment-Out, Purchase Return, Purchase Order
+   • OTHERS    — Expense, Party, Item, Employee, Production
+   • CASH & BANK — Cash, Bank Account, Cheque, Loan Account, Cash Adjustment
+✅ ALT+S, ALT+P, ALT+E etc. keyboard shortcuts work (same as Vyapar)
+✅ Sidebar icons are now 3D gradient-style with color per module
+✅ Cards, buttons, and modals all have depth/shadow upgrades
+✅ Typography uses Plus Jakarta Sans throughout
+
+══════════════════════════════════════════════
+OPTIONAL — Topbar button (if not auto-injected)
+══════════════════════════════════════════════
+
+If you have pages where the button doesn't appear, manually add this
+inside the .topbar-actions div:
+
+  <button class="qam-trigger-btn" onclick="openQuickAddMenu()" title="Quick Add (Ctrl+Enter)">
+      <span class="qam-plus-icon">+</span>
+      <span class="qam-trigger-label">Add New</span>
+  </button>
+
+══════════════════════════════════════════════
+KEYBOARD SHORTCUTS
+══════════════════════════════════════════════
+
+  Ctrl+Enter   → Open Quick Add menu
+  Escape       → Close Quick Add menu
+  ALT+S        → Sale Invoice
+  ALT+I        → Payment-In
+  ALT+R        → Sale Return
+  ALT+F        → Sale Order
+  ALT+M        → Estimate/Quotation
+  ALT+K        → Proforma Invoice
+  ALT+D        → Delivery Challan
+  ALT+P        → Purchase Bill
+  ALT+O        → Payment-Out
+  ALT+L        → Purchase Return
+  ALT+G        → Purchase Order
+  ALT+E        → Expense
+
+═══════════════════════════════════════════════════════════════
+ SuccessWorks Business Manager — July 2026 Design Update
+═══════════════════════════════════════════════════════════════
