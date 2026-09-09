@@ -17,6 +17,7 @@ $userId = $_SESSION['user_id'];
 
 // 2. Pages exempted from locking (so unpaid users don't get stuck in redirect loops)
 $exemptPages = [
+    'dashboard.php',
     'start_trial.php', 
     'plans_pricing.php',
     'create_subscription_order.php', 

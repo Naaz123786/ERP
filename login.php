@@ -7,6 +7,11 @@ session_start();
 
 $hasValidSession = isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true;
 
+if ($hasValidSession && !empty($_SESSION['user_id']) && !empty($_SESSION['company_id'])) {
+    header("Location: dashboard.php");
+    exit();
+}
+
 if (!$hasValidSession) {
     $sessionName = session_name();
     $currentHost = $_SERVER['HTTP_HOST'] ?? '';
@@ -381,7 +386,7 @@ if (!$hasValidSession) {
     // Register Service Worker
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/service-worker.js');
+            navigator.serviceWorker.register('service-worker.js');
         });
     }
 

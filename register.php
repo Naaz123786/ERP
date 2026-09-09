@@ -1,3 +1,12 @@
+<?php
+session_start();
+$business = strtolower(trim($_GET['business'] ?? ''));
+if (!in_array($business, ['manufacturing', 'garage', 'hotel'], true)) {
+    $business = 'manufacturing';
+}
+$refCode = trim($_GET['ref'] ?? '');
+$sourceParam = trim($_GET['source'] ?? '');
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,6 +39,17 @@
                     <h4 class="fw-bold text-dark mb-4">Create Account</h4>
                     
                     <form action="process_register.php" method="POST">
+                        <input type="hidden" name="referral_code" value="<?php echo htmlspecialchars($refCode); ?>">
+                        <input type="hidden" name="acquisition_source" value="<?php echo htmlspecialchars($sourceParam); ?>">
+
+                        <div class="mb-3 text-start">
+                            <label class="form-label small fw-bold text-muted mb-1">Business Type</label>
+                            <select name="business_type" class="form-select" required>
+                                <option value="manufacturing" <?php echo $business === 'manufacturing' ? 'selected' : ''; ?>>Manufacturing / Retail Shop</option>
+                                <option value="garage" <?php echo $business === 'garage' ? 'selected' : ''; ?>>Automobile Garage</option>
+                                <option value="hotel" <?php echo $business === 'hotel' ? 'selected' : ''; ?>>Hotel &amp; Restaurant</option>
+                            </select>
+                        </div>
                         <div class="mb-3 text-start">
                             <input type="text" name="username" class="form-control" placeholder="Your Name" required>
                         </div>

@@ -392,7 +392,7 @@ $maxCred = empty($topCreditors) ? 0 : (float)$topCreditors[0]['due'];
     <script>
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
-            navigator.serviceWorker.register('/service-worker.js').catch(function(){});
+            navigator.serviceWorker.register('\service-worker.js').catch(function(){});
         });
     }
     (function () {

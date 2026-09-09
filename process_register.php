@@ -16,10 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // before reaching this form — register.php already enforces this by
     // redirecting away if it's missing, but re-validate here too since
     // this endpoint reads raw POST data directly.
-    $business_type = $_POST['business_type'] ?? '';
+    $business_type = strtolower(trim($_POST['business_type'] ?? ''));
     if (!in_array($business_type, ['manufacturing', 'garage', 'hotel'], true)) {
-        echo "<script>alert('Please choose a business type first.'); window.location.href='select_business_type.php';</script>";
-        exit();
+        $business_type = 'manufacturing';
     }
 
     // 🚀 Mobile number validation: must be exactly 10 digits, no letters,

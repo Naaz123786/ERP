@@ -36,11 +36,13 @@ function redirectToNextStep(PDO $pdo, int $user_id, bool $isFreeAccessAdmin = fa
         header("Location: select_business_type.php");
         exit();
     }
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM business_activations WHERE user_id = ?");
-    $stmt->execute([$user_id]);
-    $hasActivatedBefore = (int)$stmt->fetchColumn() > 0;
-
-    header("Location: " . ($hasActivatedBefore ? "select_portal.php" : "select_business_type.php"));
+    if (!isset($_SESSION['portal_type']) || empty($_SESSION['portal_type'])) {
+        $subStmt = $pdo->prepare("SELECT portal_type FROM subscriptions WHERE user_id = ? ORDER BY (expires_at > NOW()) DESC, expires_at DESC LIMIT 1");
+        $subStmt->execute([$user_id]);
+        $portalType = $subStmt->fetchColumn();
+        $_SESSION['portal_type'] = ($portalType && in_array($portalType, ['shop', 'company'], true)) ? $portalType : 'company';
+    }
+    header("Location: dashboard.php");
     exit();
 }
 

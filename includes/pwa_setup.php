@@ -62,7 +62,7 @@ if ('serviceWorker' in navigator) {
     });
 
     window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/service-worker.js')
+        navigator.serviceWorker.register('service-worker.js')
             .then(function(registration) {
                 // Force an immediate update check on every page load.
                 // .catch() here is required — without it, any transient

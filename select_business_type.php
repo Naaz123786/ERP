@@ -136,7 +136,7 @@ if (!$isLoggedIn) {
         // this session before PHP's normal end-of-script save has happened,
         // finding nothing and looking logged-out.
         session_write_close();
-        header("Location: https://" . $redirectDomains[$businessType] . "/dashboard.php");
+        header("Location: http://" . $redirectDomains[$businessType] . "/dashboard.php");
         exit();
     }
 
@@ -161,7 +161,7 @@ if (!$isLoggedIn) {
             // Parties, Purchase, Reports, etc.).
             $_SESSION['portal_type'] = 'company';
         }
-        header("Location: activate_business_free.php");
+        header("Location: activate_business_payment.php");
         exit();
     }
 }

@@ -63,7 +63,9 @@ function resolveBusinessTypeForCurrentUser(PDO $pdo, int $user_id): ?string {
 
 function redirectToBusinessDashboard(array $redirectDomains, string $businessType): void {
     session_write_close();
-    if (isset($redirectDomains[$businessType])) {
+    $currentHost = strtolower($_SERVER['HTTP_HOST'] ?? '');
+    $knownLiveHosts = array_map('strtolower', array_values($redirectDomains));
+    if (in_array($currentHost, $knownLiveHosts, true) && isset($redirectDomains[$businessType])) {
         header("Location: https://" . $redirectDomains[$businessType] . "/dashboard.php");
     } else {
         header("Location: dashboard.php");
