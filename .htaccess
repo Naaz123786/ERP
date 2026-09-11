@@ -1,13 +1,14 @@
-<IfModule mod_php.c>
-    php_value session.cookie_domain ".successworks.in"
-</IfModule>
-<IfModule mod_php7.c>
-    php_value session.cookie_domain ".successworks.in"
-</IfModule>
-<IfModule mod_php8.c>
-    php_value session.cookie_domain ".successworks.in"
-</IfModule>
-
+<If "%{HTTP_HOST} =~ /successworks\.in$/">
+    <IfModule mod_php.c>
+        php_value session.cookie_domain ".successworks.in"
+    </IfModule>
+    <IfModule mod_php7.c>
+        php_value session.cookie_domain ".successworks.in"
+    </IfModule>
+    <IfModule mod_php8.c>
+        php_value session.cookie_domain ".successworks.in"
+    </IfModule>
+</If>
 <IfModule mod_rewrite.c>
     RewriteEngine On
     # Force HTTPS — without this, visiting the plain http:// version of

@@ -1,4 +1,8 @@
 <?php
+$currentHost = $_SERVER['HTTP_HOST'] ?? '';
+if (!preg_match('/successworks\.in$/i', $currentHost)) {
+    ini_set('session.cookie_domain', '');
+}
 session_start();
 require_once 'db.php';
 
@@ -6,8 +10,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $login_id = trim($_POST['login_id']);
     $password = trim($_POST['password']);
 
-    $stmt = $pdo->prepare("SELECT id, username, email, password FROM users WHERE email = ? OR mobile_number = ?");
-    $stmt->execute([$login_id, $login_id]);
+    $stmt = $pdo->prepare("SELECT id, username, email, password FROM users WHERE email = ? OR mobile_number = ? OR username = ?");
+    $stmt->execute([$login_id, $login_id, $login_id]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($user && password_verify($password, $user['password'])) {

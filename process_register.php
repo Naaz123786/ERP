@@ -1,4 +1,8 @@
 <?php
+$currentHost = $_SERVER['HTTP_HOST'] ?? '';
+if (!preg_match('/successworks\.in$/i', $currentHost)) {
+    ini_set('session.cookie_domain', '');
+}
 session_start();
 require_once 'db.php';
 

@@ -24,8 +24,8 @@ if ($login_id === '' || $current_password === '') {
     exit();
 }
 
-$stmt = $pdo->prepare("SELECT id, password FROM users WHERE email = ? OR mobile_number = ?");
-$stmt->execute([$login_id, $login_id]);
+$stmt = $pdo->prepare("SELECT id, password FROM users WHERE email = ? OR mobile_number = ? OR username = ?");
+$stmt->execute([$login_id, $login_id, $login_id]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$user || !password_verify($current_password, $user['password'])) {

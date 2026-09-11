@@ -3,6 +3,10 @@
 // STALE SESSION COOKIE FIX — clears any old/mismatched session
 // cookie so login never gets stuck in a redirect loop.
 // ══════════════════════════════════════════════════════════
+$currentHost = $_SERVER['HTTP_HOST'] ?? '';
+if (!preg_match('/successworks\.in$/i', $currentHost)) {
+    ini_set('session.cookie_domain', '');
+}
 session_start();
 
 $hasValidSession = isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true;
