@@ -1635,7 +1635,7 @@ function closeQuickAddParty(){
     document.getElementById('quickAddPartyModal').classList.remove('open');
 }
 
-<?php include __DIR__ . '/includes/gstin_autofill.php'; ?>
+<?php if (file_exists(__DIR__ . '/includes/gstin_autofill.php')) { include __DIR__ . '/includes/gstin_autofill.php'; } ?>
 
 function saveQuickParty(){
     const name = document.getElementById('qapName').value.trim();
