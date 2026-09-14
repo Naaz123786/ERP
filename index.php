@@ -153,7 +153,7 @@ $contact = [
                 </div>
 
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-dark leading-tight mb-6">
-                    Scale Your Business <br>in <br><span class="text-blue-600">One Tap.</span>
+                    Scale Your Business <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">in One Tap.</span>
                 </h1>
                 <p class="text-[16px] sm:text-[17px] text-slate-500 mb-6 leading-relaxed max-w-md">
                     Manage your Retail Shop, Manufacturing Unit, and Garage all from a single, powerful platform. Enjoy <b>10 days of full access</b> with zero restrictions before choosing your plan!
@@ -250,6 +250,76 @@ $contact = [
                     <h3 class="text-xl font-bold text-brand-dark mb-3">Auto Garage</h3>
                     <p class="text-slate-600 text-[14px] mb-8 flex-grow">Generate digital job cards, track mechanic workflows, and manage spare parts pricing instantly.</p>
                     <span class="text-orange-500 font-bold text-sm">Learn more &rarr;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NEXT-GEN AI FEATURES SECTION ==================== -->
+    <section class="py-20 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="bg-blue-500/20 text-blue-400 text-xs font-bold px-4 py-1.5 rounded-full border border-blue-500/30 uppercase tracking-widest inline-block mb-4">
+                    ⚡ Cutting-Edge Technology
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Next-Gen AI & Smart Automation</h2>
+                <p class="text-slate-400 text-[16px] max-w-2xl mx-auto">Futuristic features designed to eliminate manual billing errors, prevent financial fraud, and accelerate cash flow.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- AI Feature 1 -->
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700/60 p-7 rounded-2xl hover:border-blue-500/50 hover:bg-slate-800 transition duration-300 shadow-xl group">
+                    <div class="w-12 h-12 bg-blue-600/20 border border-blue-500/40 rounded-xl flex items-center justify-center text-blue-400 text-xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Voice-to-Invoice AI POS</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Speak naturally in Hindi or English ("Ramesh ko 50 bag cement 350 me do") and let AI auto-generate complete invoices in seconds.</p>
+                </div>
+
+                <!-- AI Feature 2 -->
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700/60 p-7 rounded-2xl hover:border-indigo-500/50 hover:bg-slate-800 transition duration-300 shadow-xl group">
+                    <div class="w-12 h-12 bg-indigo-600/20 border border-indigo-500/40 rounded-xl flex items-center justify-center text-indigo-400 text-xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-shield-cat"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">AI Fraud & Anomaly Guard</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Scans every transaction in real time to detect discount manipulation (>25%), duplicate bill numbers, and salesman GPS location spoofing.</p>
+                </div>
+
+                <!-- AI Feature 3 -->
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700/60 p-7 rounded-2xl hover:border-purple-500/50 hover:bg-slate-800 transition duration-300 shadow-xl group">
+                    <div class="w-12 h-12 bg-purple-600/20 border border-purple-500/40 rounded-xl flex items-center justify-center text-purple-400 text-xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-chart-line-up"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Predictive Cashflow CCRI</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Computes 0-100 Customer Credit Risk Index per party, forecasts 7/30/90-day cash inflows, and suggests dynamic early payment discounts.</p>
+                </div>
+
+                <!-- AI Feature 4 -->
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700/60 p-7 rounded-2xl hover:border-emerald-500/50 hover:bg-slate-800 transition duration-300 shadow-xl group">
+                    <div class="w-12 h-12 bg-emerald-600/20 border border-emerald-500/40 rounded-xl flex items-center justify-center text-emerald-400 text-xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-link"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">SHA-256 Audit Ledger</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Cryptographically links every financial entry into an immutable hash chain, preventing backdated edits or record tampering for 100% audit compliance.</p>
+                </div>
+
+                <!-- AI Feature 5 -->
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700/60 p-7 rounded-2xl hover:border-amber-500/50 hover:bg-slate-800 transition duration-300 shadow-xl group">
+                    <div class="w-12 h-12 bg-amber-600/20 border border-amber-500/40 rounded-xl flex items-center justify-center text-amber-400 text-xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Interactive WhatsApp Pay Bot</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Customers receive interactive WhatsApp messages with embedded 1-click Razorpay UPI payment buttons and instant PDF ledger statements.</p>
+                </div>
+
+                <!-- AI Feature 6 -->
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700/60 p-7 rounded-2xl hover:border-teal-500/50 hover:bg-slate-800 transition duration-300 shadow-xl group">
+                    <div class="w-12 h-12 bg-teal-600/20 border border-teal-500/40 rounded-xl flex items-center justify-center text-teal-400 text-xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">ESG Eco-Invoice Meter</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Calculates environmental carbon footprint estimates per line item and appends a green sustainability certificate badge on printed invoices.</p>
                 </div>
             </div>
         </div>

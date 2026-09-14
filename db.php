@@ -11,7 +11,7 @@ header("Cache-Control: post-check=0, pre-check=0", false);
 header("Pragma: no-cache");
 
 $host = 'localhost'; 
-$dbname = 'successw1_sucessworks_db'; 
+$dbname = 'erp software'; 
 $username = 'root'; 
 $password = 'root'; 
 
