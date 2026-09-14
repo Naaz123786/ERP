@@ -1753,59 +1753,89 @@ function toggleReceivedInput() {
 // ══════════════════════════════════════════════
 let rowCounter = 0;
 function unitOptions(selected){
-    return UNITS.map(u => `<option value="${u.unit_name}" ${u.unit_name===selected?'selected':''}>${u.unit_name} (${u.unit_short})</option>`).join('')
-        + `<option value="__add_new__">+ Add New Unit</option>`;
+    const unitsArr = (typeof UNITS !== 'undefined' && Array.isArray(UNITS)) ? UNITS : [];
+    let opts = unitsArr.map(u => {
+        const uName = (u && u.unit_name) ? u.unit_name : (typeof u === 'string' ? u : '');
+        const uShort = (u && u.unit_short) ? u.unit_short : uName;
+        if (!uName) return '';
+        const isSel = (selected && uName.toString().toUpperCase() === selected.toString().toUpperCase()) ? 'selected' : '';
+        return `<option value="${uName}" ${isSel}>${uName}${uShort && uShort !== uName ? ' (' + uShort + ')' : ''}</option>`;
+    }).filter(Boolean).join('');
+    
+    if (!opts) {
+        opts = `<option value="NONE" ${(!selected || selected==='NONE')?'selected':''}>NONE</option>
+                <option value="PCS" ${selected==='PCS'?'selected':''}>PCS</option>
+                <option value="KG" ${selected==='KG'?'selected':''}>KG</option>
+                <option value="BOX" ${selected==='BOX'?'selected':''}>BOX</option>`;
+    }
+    
+    return opts + `<option value="__add_new__">+ Add New Unit</option>`;
 }
-function taxOptions(){ return TAX_RATES.map(t => `<option value="${t}">${t}</option>`).join(''); }
+
+function taxOptions(selected){
+    const taxArr = (typeof TAX_RATES !== 'undefined' && Array.isArray(TAX_RATES) && TAX_RATES.length > 0)
+        ? TAX_RATES
+        : ['NONE', 'IGST@0%', 'GST@0%', 'IGST@5%', 'GST@5%', 'IGST@12%', 'GST@12%', 'IGST@18%', 'GST@18%', 'IGST@28%', 'GST@28%'];
+    return taxArr.map(t => {
+        const val = t.toString();
+        const isSel = (selected && val.toUpperCase() === selected.toString().toUpperCase()) ? 'selected' : '';
+        return `<option value="${val}" ${isSel}>${val}</option>`;
+    }).join('');
+}
 
 function addItemRow(){
-    rowCounter++;
-    const id = rowCounter;
-    const tbody = document.getElementById('itemsTbody');
+    try {
+        rowCounter++;
+        const id = rowCounter;
+        const tbody = document.getElementById('itemsTbody');
+        if (!tbody) return;
 
-    let defaultUnit = 'NONE';
-    const existingRows = tbody.querySelectorAll('tr');
-    if (existingRows.length > 0) {
-        const lastRow = existingRows[existingRows.length - 1];
-        const lastUnit = lastRow.querySelector('.unit-input');
-        if (lastUnit && lastUnit.value) {
-            defaultUnit = lastUnit.value;
+        let defaultUnit = 'NONE';
+        const existingRows = tbody.querySelectorAll('tr');
+        if (existingRows.length > 0) {
+            const lastRow = existingRows[existingRows.length - 1];
+            const lastUnit = lastRow.querySelector('.unit-input');
+            if (lastUnit && lastUnit.value) {
+                defaultUnit = lastUnit.value;
+            }
         }
+
+        const tr = document.createElement('tr');
+        tr.id = 'row-' + id;
+        tr.dataset.hsn = '851712'; 
+        
+        tr.innerHTML = `
+            <td>${document.querySelectorAll('#itemsTbody tr').length + 1}</td>
+            <td style="position:relative;">
+                <input type="text" class="item-name-input" placeholder="Item name" autocomplete="off"
+                       oninput="filterItems(${id}, this.value, this)" 
+                       onfocus="filterItems(${id}, this.value, this)" 
+                       onclick="filterItems(${id}, this.value, this)">
+                <input type="hidden" class="item-id-input" name="item_id[]">
+                <input type="hidden" class="item-name-hidden" name="item_name[]">
+
+                <div class="item-dropdown" id="itemDd-${id}"></div>
+            </td>
+            <td><input type="number" step="0.01" class="qty-input" name="qty[]" value="0" oninput="calcRow(${id})"></td>
+            <td><select class="unit-input" name="unit[]" onchange="handleUnitChange(this,${id})">${unitOptions(defaultUnit)}</select></td>
+            <td>
+                <div style="display:flex; flex-direction:column; gap:4px; min-width: 95px;">
+                    <input type="number" step="0.01" class="price-input" name="price_per_unit[]" value="0" oninput="calcRow(${id})" style="width:100%;">
+                    <select class="price-tax-select" name="price_tax_type[]" onchange="calcRow(${id})" style="width:100%; font-size:10.5px; padding:4px;">
+                        <option value="Without Tax">Without Tax</option>
+                        <option value="With Tax">With Tax</option>
+                    </select>
+                </div>
+            </td>
+            <td><input type="number" step="0.01" class="disc-pct-input" name="discount_percent[]" placeholder="%" value="0" oninput="calcRow(${id})"></td>
+            <td><select class="tax-input" name="tax_rate[]" onchange="calcRow(${id})">${taxOptions()}</select></td>
+            <td class="row-amount" id="amt-${id}">0.00</td>
+            <td style="text-align:center;"><button type="button" class="del-row-btn" onclick="removeRow(${id})">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+    } catch(err) {
+        console.error('Error in addItemRow:', err);
     }
-
-    const tr = document.createElement('tr');
-    tr.id = 'row-' + id;
-    tr.dataset.hsn = '851712'; 
-    
-    tr.innerHTML = `
-        <td>${document.querySelectorAll('#itemsTbody tr').length + 1}</td>
-        <td style="position:relative;">
-            <input type="text" class="item-name-input" placeholder="Item name" autocomplete="off"
-                   oninput="filterItems(${id}, this.value, this)" 
-                   onfocus="filterItems(${id}, this.value, this)" 
-                   onclick="filterItems(${id}, this.value, this)">
-            <input type="hidden" class="item-id-input" name="item_id[]">
-            <input type="hidden" class="item-name-hidden" name="item_name[]">
-
-            <div class="item-dropdown" id="itemDd-${id}"></div>
-        </td>
-        <td><input type="number" step="0.01" class="qty-input" name="qty[]" value="0" oninput="calcRow(${id})"></td>
-        <td><select class="unit-input" name="unit[]" onchange="handleUnitChange(this,${id})">${unitOptions(defaultUnit)}</select></td>
-        <td>
-            <div style="display:flex; flex-direction:column; gap:4px; min-width: 95px;">
-                <input type="number" step="0.01" class="price-input" name="price_per_unit[]" value="0" oninput="calcRow(${id})" style="width:100%;">
-                <select class="price-tax-select" name="price_tax_type[]" onchange="calcRow(${id})" style="width:100%; font-size:10.5px; padding:4px;">
-                    <option value="Without Tax">Without Tax</option>
-                    <option value="With Tax">With Tax</option>
-                </select>
-            </div>
-        </td>
-        <td><input type="number" step="0.01" class="disc-pct-input" name="discount_percent[]" placeholder="%" value="0" oninput="calcRow(${id})"></td>
-        <td><select class="tax-input" name="tax_rate[]" onchange="calcRow(${id})">${taxOptions()}</select></td>
-        <td class="row-amount" id="amt-${id}">0.00</td>
-        <td style="text-align:center;"><button type="button" class="del-row-btn" onclick="removeRow(${id})">✕</button></td>
-    `;
-    tbody.appendChild(tr);
 }
 
 const WG_PRESETS = [
@@ -2499,7 +2529,7 @@ function loadPrefilledItems() {
     tbody.innerHTML = ''; // Clear default rows
     rowCounter = 0;
 
-    if (EXISTING_ITEMS && EXISTING_ITEMS.length > 0) {
+    if (typeof EXISTING_ITEMS !== 'undefined' && Array.isArray(EXISTING_ITEMS) && EXISTING_ITEMS.length > 0) {
         EXISTING_ITEMS.forEach(function(existingItem){
             addItemRow();
             const lastRow = document.querySelector('#itemsTbody tr:last-child');
@@ -2557,7 +2587,9 @@ function loadPrefilledItems() {
 
             calcRow(rowId);
         });
-    } else {
+    }
+    
+    if (tbody.querySelectorAll('tr').length === 0) {
         addItemRow();
     }
 }
