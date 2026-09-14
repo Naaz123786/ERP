@@ -1,31 +1,16 @@
 <?php
-// ══════════════════════════════════════════════════════════
-// STALE SESSION COOKIE FIX — clears any old/mismatched session
-// cookie so login never gets stuck in a redirect loop.
-// ══════════════════════════════════════════════════════════
 $currentHost = $_SERVER['HTTP_HOST'] ?? '';
 if (!preg_match('/successworks\.in$/i', $currentHost)) {
     ini_set('session.cookie_domain', '');
 }
-session_start();
-
-$hasValidSession = isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true;
-
-if ($hasValidSession && !empty($_SESSION['user_id']) && !empty($_SESSION['company_id'])) {
-    header("Location: dashboard.php");
-    exit();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
 
-if (!$hasValidSession) {
-    $sessionName = session_name();
-    $currentHost = $_SERVER['HTTP_HOST'] ?? '';
-
-    $_SESSION = array();
-    session_destroy();
-
-    setcookie($sessionName, '', time() - 42000, '/', $currentHost);
-    setcookie($sessionName, '', time() - 42000, '/', '.successworks.in');
-    setcookie($sessionName, '', time() - 42000, '/');
+// If already logged in, redirect directly to dashboard.php
+if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true && !empty($_SESSION['user_id'])) {
+    header("Location: dashboard.php");
+    exit();
 }
 ?>
 <!DOCTYPE html>
