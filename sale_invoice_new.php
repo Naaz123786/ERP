@@ -228,7 +228,75 @@ if (isset($_GET['from_proforma']) && (int)$_GET['from_proforma'] > 0) {
     }
 }
 
-$prefillMode = $editMode || $duplicateMode || $fromProductionMode || $fromOrderMode || $fromEstimateMode || $fromProformaMode;
+$fromAiVoiceMode = false;
+if (isset($_GET['ai_voice']) && (int)$_GET['ai_voice'] === 1) {
+    $fromAiVoiceMode = true;
+    $aiPartyId = !empty($_GET['party_id']) ? (int)$_GET['party_id'] : null;
+    $aiPartyName = trim($_GET['party_name'] ?? '');
+    
+    $aiPhone = '';
+    if ($aiPartyId > 0) {
+        $stmtParty = $pdo->prepare("SELECT phone_number, party_name FROM parties WHERE id = ? AND company_id = ?");
+        $stmtParty->execute([$aiPartyId, $company_id]);
+        $pRes = $stmtParty->fetch(PDO::FETCH_ASSOC);
+        if ($pRes) {
+            $aiPhone = $pRes['phone_number'] ?? '';
+            $aiPartyName = $pRes['party_name'];
+        }
+    }
+
+    $existingSale = [
+        'party_id' => $aiPartyId,
+        'party_name' => $aiPartyName,
+        'phone_no' => $aiPhone,
+        'invoice_date' => date('Y-m-d'),
+        'state_of_supply' => '',
+        'payment_type' => 'Credit',
+        'billing_name' => '',
+        'billing_address' => '',
+        'description' => 'Generated via AI Voice-to-Invoice POS Assistant',
+        'terms_conditions' => '',
+        'image_path' => '',
+        'document_path' => '',
+        'paid_amount' => 0
+    ];
+
+    $aiItemId = !empty($_GET['item_id']) ? (int)$_GET['item_id'] : null;
+    $aiItemName = trim($_GET['item_name'] ?? 'Voice Item');
+    $aiQty = !empty($_GET['qty']) ? (float)$_GET['qty'] : 1;
+    $aiRate = !empty($_GET['rate']) ? (float)$_GET['rate'] : 0;
+    $aiTaxRate = !empty($_GET['tax_rate']) ? (float)$_GET['tax_rate'] : 0;
+
+    $aiUnit = 'PCS';
+    if ($aiItemId > 0) {
+        $stmtItm = $pdo->prepare("SELECT item_name, unit, sale_price, tax_rate FROM items WHERE id = ? AND company_id = ?");
+        $stmtItm->execute([$aiItemId, $company_id]);
+        $iRes = $stmtItm->fetch(PDO::FETCH_ASSOC);
+        if ($iRes) {
+            $aiItemName = $iRes['item_name'];
+            $aiUnit = $iRes['unit'] ?: 'PCS';
+            if ($aiRate == 0) $aiRate = (float)$iRes['sale_price'];
+        }
+    }
+
+    $taxRateStr = 'NONE';
+    if ($aiTaxRate > 0) {
+        $taxRateStr = 'GST@' . (int)$aiTaxRate . '%';
+    }
+
+    $existingItems[] = [
+        'item_id' => $aiItemId,
+        'item_name' => $aiItemName,
+        'qty' => $aiQty,
+        'unit' => $aiUnit,
+        'price_per_unit' => $aiRate,
+        'price_tax_type' => 'Without Tax',
+        'discount_percent' => 0,
+        'tax_rate' => $taxRateStr,
+    ];
+}
+
+$prefillMode = $editMode || $duplicateMode || $fromProductionMode || $fromOrderMode || $fromEstimateMode || $fromProformaMode || $fromAiVoiceMode;
 
 // ── SMART AUTO-INCREMENT FOR INVOICE NUMBERS ──
 $stmt = $pdo->prepare("SELECT invoice_number FROM sales WHERE company_id = ? ORDER BY id DESC LIMIT 1");
@@ -2462,6 +2530,21 @@ if (EXISTING_ITEMS.length > 0) {
 }
 
 <?php if ($prefillMode): ?>
+if (document.getElementById('customerSearch')) {
+    document.getElementById('customerSearch').value = <?php echo json_encode($existingSale['party_name'] ?? ''); ?>;
+}
+if (document.getElementById('partyNameInput')) {
+    document.getElementById('partyNameInput').value = <?php echo json_encode($existingSale['party_name'] ?? ''); ?>;
+}
+if (document.getElementById('partyIdInput')) {
+    document.getElementById('partyIdInput').value = <?php echo json_encode($existingSale['party_id'] ?? ''); ?>;
+}
+if (document.getElementById('phoneNo')) {
+    document.getElementById('phoneNo').value = <?php echo json_encode($existingSale['phone_no'] ?? ''); ?>;
+}
+if (document.getElementById('partyPhoneInput')) {
+    document.getElementById('partyPhoneInput').value = <?php echo json_encode($existingSale['phone_no'] ?? ''); ?>;
+}
 <?php if (strtolower($existingSale['payment_type'] ?? '') === 'cash'): ?>
 document.getElementById('billingName').value = <?php echo json_encode($existingSale['billing_name'] ?? ''); ?>;
 document.getElementById('billingAddress').value = <?php echo json_encode($existingSale['billing_address'] ?? ''); ?>;
