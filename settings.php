@@ -350,7 +350,7 @@ $indianStates = [
                                 <span style="font-size:24px;">🎙️</span>
                                 <div>
                                     <strong style="display:block; font-size:13.5px; color:#0369a1;">AI Voice POS Assistant</strong>
-                                    <span style="font-size:12px; color:#0284c7;">Natural Hindi & English hands-free voice-to-invoice parser.</span>
+                                    <span style="font-size:12px; color:#0284c7;">Natural English hands-free voice-to-invoice parser.</span>
                                 </div>
                             </div>
 

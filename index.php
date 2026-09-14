@@ -407,7 +407,7 @@ $contact = [
                         <i class="fa-solid fa-microphone-lines"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-2">Voice-to-Invoice AI POS</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Speak naturally in Hindi or English ("Ramesh ko 50 bag cement 350 me do") and let AI auto-generate complete invoices in seconds.</p>
+                    <p class="text-slate-400 text-sm leading-relaxed">Speak naturally in English ("Sell 50 bags of cement to Ramesh at 350 rate") and let AI auto-generate complete invoices in seconds.</p>
                 </div>
 
                 <div class="bg-slate-900/80 border border-slate-700/60 p-8 rounded-3xl hover:border-indigo-500/50 transition">

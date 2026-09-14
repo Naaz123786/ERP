@@ -180,7 +180,7 @@ $partiesList = $stmtParties->fetchAll(PDO::FETCH_ASSOC);
                 <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
                     <div>
                         <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0;"><i class="fas fa-microphone-alt text-primary me-2"></i> AI Voice-to-Invoice POS Assistant</h2>
-                        <p style="font-size: 13px; color: #64748b; margin: 4px 0 0 0;">Speak natural commands in Hindi or English (e.g. <em>"Ramesh ko 50 bag cement 350 me do 18% GST"</em>)</p>
+                        <p style="font-size: 13px; color: #64748b; margin: 4px 0 0 0;">Speak natural voice commands in English (e.g. <em>"Sell 50 bags of cement to Ramesh at rate 350 with 18% GST"</em>)</p>
                     </div>
                     <div>
                         <span style="background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;"><i class="fas fa-bolt me-1"></i> AI Speech Engine v4.0 Active</span>
@@ -206,7 +206,7 @@ $partiesList = $stmtParties->fetchAll(PDO::FETCH_ASSOC);
                         <div>
                             <label style="display: block; text-align: left; font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 4px;">OR TYPE NATURAL COMMAND:</label>
                             <div class="manual-input-box">
-                                <input type="text" id="manualTextInput" placeholder="e.g. Ramesh ko 10 laptop 45000 rate par 18% GST me do">
+                                <input type="text" id="manualTextInput" placeholder="e.g. Sell 10 laptops to Ramesh at rate 45000 with 18% GST">
                                 <button class="btn-parse-ai" onclick="parseManualText()"><i class="fas fa-magic me-1"></i> Parse AI</button>
                             </div>
                         </div>
@@ -216,7 +216,7 @@ $partiesList = $stmtParties->fetchAll(PDO::FETCH_ASSOC);
                     <div class="voice-card">
                         <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px;"><i class="fas fa-quote-left text-warning me-2"></i> Recognized Speech Transcript</h4>
                         <div id="transcriptBox" class="transcript-box mb-4">
-                            <span style="color: #94a3b8; font-style: italic;">Waiting for your voice input... Try saying: "Customer Suresh ko 20 bag cement 380 rate me 18 tax me becho"</span>
+                            <span style="color: #94a3b8; font-style: italic;">Waiting for your voice input... Try saying: "Add 20 bags of cement for customer Suresh at rate 380 with 18% tax"</span>
                         </div>
 
                         <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px;"><i class="fas fa-robot text-success me-2"></i> AI Extracted Invoice Parameters</h4>
@@ -295,7 +295,7 @@ if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
     recognition = new SpeechRecognition();
     recognition.continuous = false;
     recognition.interimResults = true;
-    recognition.lang = 'hi-IN'; // Default to Hindi / Indian English context
+    recognition.lang = 'en-IN'; // Default to English context
 
     recognition.onstart = function() {
         isListening = true;
@@ -365,10 +365,10 @@ function parseSpeechText(text) {
         document.getElementById('resParty').innerText = matchedParty.party_name;
         document.getElementById('resPartyConf').innerText = "Matched Party Database";
     } else {
-        const koMatch = lower.match(/([a-z0-9]+)\s+ko/i);
-        if (koMatch) {
-            detectedData.partyName = koMatch[1];
-            document.getElementById('resParty').innerText = koMatch[1] + " (Unregistered)";
+        const partyMatch = lower.match(/(?:to|for|customer|party)\s+([a-z0-9]+)/i) || lower.match(/([a-z0-9]+)\s+ko/i);
+        if (partyMatch) {
+            detectedData.partyName = partyMatch[1];
+            document.getElementById('resParty').innerText = partyMatch[1] + " (Unregistered)";
             document.getElementById('resPartyConf').innerText = "NLP Extracted";
         }
     }
