@@ -30,46 +30,43 @@ $partiesList = $stmtParties->fetchAll(PDO::FETCH_ASSOC);
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Voice-to-Invoice Assistant | ERP SOFTWARE v4.0 PRO</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI Voice-to-Invoice Assistant — ERP SOFTWARE v4.0 PRO</title>
+    <link href="theme.css?v=<?php echo time(); ?>" rel="stylesheet">
+    <link href="app-layout.css?v=<?php echo time(); ?>" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --ai-glow: #6366f1;
-            --ai-accent: #a855f7;
-            --bg-dark: #0f172a;
-            --card-dark: #1e293b;
-        }
-        body {
-            background-color: var(--bg-dark);
-            color: #f8fafc;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            min-height: 100vh;
+        .modal-overlay { display: none !important; }
+        .modal-overlay.open { display: flex !important; }
+
+        .voice-page-wrapper {
+            padding: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
         }
         .voice-card {
-            background: rgba(30, 41, 59, 0.85);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 24px;
         }
         .mic-btn-container {
             position: relative;
-            width: 140px;
-            height: 140px;
-            margin: 0 auto;
+            width: 130px;
+            height: 130px;
+            margin: 20px auto;
         }
         .mic-btn {
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--ai-glow), var(--ai-accent));
+            background: linear-gradient(135deg, #6366f1, #a855f7);
             border: none;
             color: white;
-            font-size: 3rem;
+            font-size: 2.8rem;
             cursor: pointer;
-            box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
@@ -77,142 +74,200 @@ $partiesList = $stmtParties->fetchAll(PDO::FETCH_ASSOC);
         }
         .mic-btn:hover {
             transform: scale(1.05);
-            box-shadow: 0 0 50px rgba(168, 85, 247, 0.7);
+            box-shadow: 0 15px 35px rgba(168, 85, 247, 0.5);
         }
         .mic-btn.listening {
             animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
             background: linear-gradient(135deg, #ef4444, #f97316);
         }
         @keyframes pulse-ring {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
-            }
-            70% {
-                box-shadow: 0 0 0 35px rgba(239, 68, 68, 0);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
-            }
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 30px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
         .transcript-box {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px dashed rgba(99, 102, 241, 0.4);
-            border-radius: 12px;
-            padding: 1.25rem;
-            font-size: 1.1rem;
+            background: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 14px;
+            color: #1e293b;
             min-height: 80px;
         }
         .parsed-table {
-            background: rgba(15, 23, 42, 0.4);
-            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
             overflow: hidden;
+            background: #fff;
         }
         .parsed-table th {
-            background: rgba(99, 102, 241, 0.2);
-            color: #c7d2fe;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
         }
-        .badge-ai {
-            background: linear-gradient(135deg, #6366f1, #a855f7);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+        .parsed-table td {
+            padding: 12px 16px;
+            font-size: 13.5px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .grid-voice-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 24px;
+        }
+        .manual-input-box {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .manual-input-box input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13.5px;
+            outline: none;
+        }
+        .btn-parse-ai {
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-send-invoice {
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-send-invoice:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .grid-voice-layout { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-<div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <a href="sale_invoice_new.php" class="btn btn-outline-light btn-sm mb-2"><i class="fas fa-arrow-left me-1"></i> Back to Invoice</a>
-            <h2 class="fw-bold"><i class="fas fa-microphone-alt text-primary me-2"></i> AI Voice-to-Invoice POS Assistant</h2>
-            <p class="text-secondary mb-0">Speak natural commands in Hindi or English (e.g., "Ramesh ko 50 bag cement 350 me do 18% GST")</p>
-        </div>
-        <div>
-            <span class="badge-ai"><i class="fas fa-bolt me-1"></i> AI Speech Engine v4.0 Active</span>
-        </div>
-    </div>
+<div class="app">
+    <?php include 'includes/sidebar.php'; ?>
 
-    <div class="row g-4">
-        <div class="col-lg-5">
-            <div class="voice-card p-4 text-center h-100 d-flex flex-column justify-content-between">
-                <div>
-                    <h5 class="fw-bold text-light mb-3">Voice Command Control</h5>
-                    <p class="text-muted small">Click the microphone button and speak clearly into your mic</p>
-                    
-                    <div class="mic-btn-container my-4">
-                        <button id="micBtn" class="mic-btn" onclick="toggleListening()">
-                            <i class="fas fa-microphone" id="micIcon"></i>
-                        </button>
-                    </div>
-
-                    <div id="statusText" class="text-info font-monospace mb-3">Status: Ready to listen</div>
-                </div>
-
-                <div>
-                    <label class="form-label text-start w-100 text-secondary small fw-bold">OR TYPE NATURAL COMMAND:</label>
-                    <div class="input-group mb-3">
-                        <input type="text" id="manualTextInput" class="form-control bg-dark text-light border-secondary" placeholder="e.g. Ramesh ko 10 laptop 45000 rate par 18% GST me do">
-                        <button class="btn btn-primary" onclick="parseManualText()"><i class="fas fa-magic me-1"></i> Parse AI</button>
-                    </div>
-                </div>
+    <div class="main">
+        <div class="topbar">
+            <div class="topbar-title">Sale &gt; 🎙️ AI Voice POS Assistant</div>
+            <div class="topbar-actions">
+                <a href="sale_invoice_new.php" class="btn btn-outline" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">← Back to Sale Invoice</a>
             </div>
         </div>
 
-        <div class="col-lg-7">
-            <div class="voice-card p-4 h-100">
-                <h5 class="fw-bold text-light mb-3"><i class="fas fa-quote-left text-warning me-2"></i> Recognized Speech Transcript</h5>
-                <div id="transcriptBox" class="transcript-box text-light mb-4">
-                    <span class="text-muted italic">Waiting for your voice input... Try saying: "Customer Suresh ko 20 bag cement 380 rate me 18 tax me becho"</span>
+        <div class="content" style="padding:0;">
+            <div class="voice-page-wrapper">
+                
+                <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0;"><i class="fas fa-microphone-alt text-primary me-2"></i> AI Voice-to-Invoice POS Assistant</h2>
+                        <p style="font-size: 13px; color: #64748b; margin: 4px 0 0 0;">Speak natural commands in Hindi or English (e.g. <em>"Ramesh ko 50 bag cement 350 me do 18% GST"</em>)</p>
+                    </div>
+                    <div>
+                        <span style="background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;"><i class="fas fa-bolt me-1"></i> AI Speech Engine v4.0 Active</span>
+                    </div>
                 </div>
 
-                <h5 class="fw-bold text-light mb-3"><i class="fas fa-robot text-success me-2"></i> AI Extracted Invoice Parameters</h5>
-                <div class="parsed-table mb-4">
-                    <table class="table table-dark table-hover mb-0">
-                        <thead>
-                            <tr>
-                                <th>Param</th>
-                                <th>Detected Value</th>
-                                <th>Confidence / Source</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Customer / Party</td>
-                                <td id="resParty" class="fw-bold text-warning">-- Not Detected --</td>
-                                <td id="resPartyConf" class="small text-muted">-</td>
-                            </tr>
-                            <tr>
-                                <td>Item Name</td>
-                                <td id="resItem" class="fw-bold text-info">-- Not Detected --</td>
-                                <td id="resItemConf" class="small text-muted">-</td>
-                            </tr>
-                            <tr>
-                                <td>Quantity</td>
-                                <td id="resQty" class="fw-bold text-success">0</td>
-                                <td id="resQtyConf" class="small text-muted">-</td>
-                            </tr>
-                            <tr>
-                                <td>Price / Rate</td>
-                                <td id="resRate" class="fw-bold text-light">₹0.00</td>
-                                <td id="resRateConf" class="small text-muted">-</td>
-                            </tr>
-                            <tr>
-                                <td>GST / Tax Rate</td>
-                                <td id="resTax" class="fw-bold text-primary">0%</td>
-                                <td id="resTaxConf" class="small text-muted">-</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="grid-voice-layout">
+                    <!-- LEFT COLUMN: MIC & INPUT -->
+                    <div class="voice-card" style="display: flex; flex-direction: column; justify-content: space-between; text-align: center;">
+                        <div>
+                            <h4 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Voice Command Control</h4>
+                            <p style="font-size: 12.5px; color: #64748b;">Click the microphone button and speak clearly into your mic</p>
+
+                            <div class="mic-btn-container">
+                                <button id="micBtn" class="mic-btn" onclick="toggleListening()">
+                                    <i class="fas fa-microphone" id="micIcon"></i>
+                                </button>
+                            </div>
+
+                            <div id="statusText" style="font-family: monospace; font-size: 13px; color: #2563eb; font-weight: 700; margin-bottom: 16px;">Status: Ready to listen</div>
+                        </div>
+
+                        <div>
+                            <label style="display: block; text-align: left; font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 4px;">OR TYPE NATURAL COMMAND:</label>
+                            <div class="manual-input-box">
+                                <input type="text" id="manualTextInput" placeholder="e.g. Ramesh ko 10 laptop 45000 rate par 18% GST me do">
+                                <button class="btn-parse-ai" onclick="parseManualText()"><i class="fas fa-magic me-1"></i> Parse AI</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: TRANSCRIPT & PARSED DATA -->
+                    <div class="voice-card">
+                        <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px;"><i class="fas fa-quote-left text-warning me-2"></i> Recognized Speech Transcript</h4>
+                        <div id="transcriptBox" class="transcript-box mb-4">
+                            <span style="color: #94a3b8; font-style: italic;">Waiting for your voice input... Try saying: "Customer Suresh ko 20 bag cement 380 rate me 18 tax me becho"</span>
+                        </div>
+
+                        <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px;"><i class="fas fa-robot text-success me-2"></i> AI Extracted Invoice Parameters</h4>
+                        <div class="parsed-table mb-4">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr>
+                                        <th>Param</th>
+                                        <th>Detected Value</th>
+                                        <th>Confidence / Source</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Customer / Party</td>
+                                        <td id="resParty" style="font-weight: 700; color: #d97706;">-- Not Detected --</td>
+                                        <td id="resPartyConf" style="font-size: 12px; color: #64748b;">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Item Name</td>
+                                        <td id="resItem" style="font-weight: 700; color: #0284c7;">-- Not Detected --</td>
+                                        <td id="resItemConf" style="font-size: 12px; color: #64748b;">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Quantity</td>
+                                        <td id="resQty" style="font-weight: 700; color: #16a34a;">0</td>
+                                        <td id="resQtyConf" style="font-size: 12px; color: #64748b;">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Price / Rate</td>
+                                        <td id="resRate" style="font-weight: 700; color: #0f172a;">₹0.00</td>
+                                        <td id="resRateConf" style="font-size: 12px; color: #64748b;">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>GST / Tax Rate</td>
+                                        <td id="resTax" style="font-weight: 700; color: #2563eb;">0%</td>
+                                        <td id="resTaxConf" style="font-size: 12px; color: #64748b;">-</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
+                            <button class="btn btn-outline" onclick="resetForm()"><i class="fas fa-redo me-1"></i> Clear</button>
+                            <button id="sendToInvoiceBtn" class="btn-send-invoice" onclick="applyToInvoice()" disabled>
+                                <i class="fas fa-file-invoice-dollar me-1"></i> Send to Sale Invoice
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="d-flex gap-2 justify-content-end">
-                    <button class="btn btn-outline-secondary" onclick="resetForm()"><i class="fas fa-redo me-1"></i> Clear</button>
-                    <button id="sendToInvoiceBtn" class="btn btn-success fw-bold px-4" onclick="applyToInvoice()" disabled>
-                        <i class="fas fa-file-invoice-dollar me-1"></i> Send to Sale Invoice
-                    </button>
-                </div>
             </div>
         </div>
     </div>
@@ -303,14 +358,13 @@ function parseSpeechText(text) {
             break;
         }
     }
-    // Simple fallback word matching for party if "ko" or "customer" precedes
+
     if (matchedParty) {
         detectedData.partyId = matchedParty.id;
         detectedData.partyName = matchedParty.party_name;
         document.getElementById('resParty').innerText = matchedParty.party_name;
         document.getElementById('resPartyConf').innerText = "Matched Party Database";
     } else {
-        // Look for word before "ko"
         const koMatch = lower.match(/([a-z0-9]+)\s+ko/i);
         if (koMatch) {
             detectedData.partyName = koMatch[1];
@@ -337,7 +391,6 @@ function parseSpeechText(text) {
         document.getElementById('resItem').innerText = matchedItem.item_name;
         document.getElementById('resItemConf').innerText = "Matched Catalog Item";
     } else {
-        // Fallback item detection
         const itemWords = lower.match(/(?:bag|kg|piece|box|laptop|cement|steel|unit|item)\s*([a-z0-9]+)/i);
         if (itemWords) {
             detectedData.itemName = itemWords[0];
