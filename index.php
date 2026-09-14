@@ -464,6 +464,45 @@ $contact = [
                 <p class="text-slate-400 text-base sm:text-lg">Clean, responsive dashboard built for maximum speed and daily ease of use.</p>
             </div>
 
+            <!-- Live Dashboard Quick Metrics Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl text-left">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-semibold text-slate-400">Today's Total Revenue</span>
+                        <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">+14.2%</span>
+                    </div>
+                    <div class="text-2xl font-black text-white">₹ 1,48,500</div>
+                    <div class="text-[11px] text-slate-500 mt-1">412 Paid Invoices</div>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl text-left">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-semibold text-slate-400">Inventory Items</span>
+                        <span class="text-[10px] font-bold text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-full">Live Sync</span>
+                    </div>
+                    <div class="text-2xl font-black text-white">2,840 Items</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Multi-Warehouse Stock</div>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl text-left">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-semibold text-slate-400">GPS Salesmen Active</span>
+                        <span class="text-[10px] font-bold text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full">Live Track</span>
+                    </div>
+                    <div class="text-2xl font-black text-white">18 On Field</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Real-time GPS Tracking</div>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl text-left">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-semibold text-slate-400">AI Fraud Protection</span>
+                        <span class="text-[10px] font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-full">100% Active</span>
+                    </div>
+                    <div class="text-2xl font-black text-white">0 Anomalies</div>
+                    <div class="text-[11px] text-slate-500 mt-1">SHA-256 Block Ledger</div>
+                </div>
+            </div>
+
             <!-- Software Mockup Window -->
             <div class="relative w-full mx-auto rounded-3xl shadow-2xl border border-slate-800 bg-slate-900 overflow-hidden">
                 <div class="h-11 bg-slate-800/90 border-b border-slate-700/80 flex items-center px-5 gap-2.5 w-full">
