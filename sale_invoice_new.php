@@ -2492,41 +2492,80 @@ function previewAttachedImage(input, imgId){
 // EDIT / PREFILL DATA INJECTION
 // ══════════════════════════════════════════════
 const EXISTING_ITEMS = <?php echo json_encode($existingItems); ?>;
-if (EXISTING_ITEMS.length > 0) {
-    EXISTING_ITEMS.forEach(function(existingItem){
-        addItemRow();
-        const lastRow = document.querySelector('#itemsTbody tr:last-child');
-        lastRow.querySelector('.item-name-input').value = existingItem.item_name || '';
-        lastRow.querySelector('.item-name-hidden').value = existingItem.item_name || '';
-        lastRow.querySelector('.item-id-input').value = existingItem.item_id || '';
-        lastRow.querySelector('.qty-input').value = existingItem.qty || 0;
-        lastRow.querySelector('.unit-input').value = existingItem.unit || 'NONE';
-        lastRow.querySelector('.price-input').value = existingItem.price_per_unit || 0;
-        lastRow.querySelector('.price-tax-select').value = existingItem.price_tax_type || 'Without Tax';
-        lastRow.querySelector('.disc-pct-input').value = existingItem.discount_percent || 0;
-        
-        let savedTax = existingItem.tax_rate || 'NONE';
-        let selectEl = lastRow.querySelector('.tax-input');
-        
-        selectEl.value = savedTax;
-        
-        if (selectEl.value !== savedTax && savedTax !== 'NONE') {
-            let numMatch = savedTax.toString().match(/[\d.]+/);
-            if (numMatch) {
-                let num = parseFloat(numMatch[0]);
-                let isIgst = savedTax.toString().toUpperCase().includes('IGST');
-                let searchStr = isIgst ? ('IGST@' + num) : ('GST@' + num);
-                
-                let found = Array.from(selectEl.options).find(o => o.value.includes(searchStr));
-                if (!found) found = Array.from(selectEl.options).find(o => parseFloat(o.value.match(/[\d.]+/)?.[0]) === num);
-                if (found) selectEl.value = found.value;
+
+function loadPrefilledItems() {
+    const tbody = document.getElementById('itemsTbody');
+    if (!tbody) return;
+    tbody.innerHTML = ''; // Clear default rows
+    rowCounter = 0;
+
+    if (EXISTING_ITEMS && EXISTING_ITEMS.length > 0) {
+        EXISTING_ITEMS.forEach(function(existingItem){
+            addItemRow();
+            const lastRow = document.querySelector('#itemsTbody tr:last-child');
+            if (!lastRow) return;
+
+            const rowId = parseInt(lastRow.id.replace('row-', ''));
+            const nameInput = lastRow.querySelector('.item-name-input');
+            const nameHidden = lastRow.querySelector('.item-name-hidden');
+            const idInput = lastRow.querySelector('.item-id-input');
+            const qtyInput = lastRow.querySelector('.qty-input');
+            const unitSelect = lastRow.querySelector('.unit-input');
+            const priceInput = lastRow.querySelector('.price-input');
+            const priceTaxSelect = lastRow.querySelector('.price-tax-select');
+            const discPctInput = lastRow.querySelector('.disc-pct-input');
+            const taxSelect = lastRow.querySelector('.tax-input');
+
+            if (nameInput) nameInput.value = existingItem.item_name || '';
+            if (nameHidden) nameHidden.value = existingItem.item_name || '';
+            if (idInput) idInput.value = existingItem.item_id || '';
+            if (qtyInput) qtyInput.value = existingItem.qty || 1;
+            if (priceInput) priceInput.value = existingItem.price_per_unit || 0;
+            if (priceTaxSelect) priceTaxSelect.value = existingItem.price_tax_type || 'Without Tax';
+            if (discPctInput) discPctInput.value = existingItem.discount_percent || 0;
+
+            if (unitSelect && existingItem.unit) {
+                let targetUnit = existingItem.unit.toString().trim().toUpperCase();
+                let foundUnit = Array.from(unitSelect.options).find(o => o.value.toUpperCase() === targetUnit || o.text.toUpperCase().includes(targetUnit));
+                if (foundUnit) {
+                    unitSelect.value = foundUnit.value;
+                } else if (targetUnit && targetUnit !== 'NONE') {
+                    let opt = document.createElement('option');
+                    opt.value = targetUnit;
+                    opt.textContent = targetUnit;
+                    unitSelect.appendChild(opt);
+                    unitSelect.value = targetUnit;
+                }
             }
-        }
-        
-        calcRow(parseInt(lastRow.id.replace('row-', '')));
-    });
-} else { 
-    addItemRow(); 
+
+            if (taxSelect && existingItem.tax_rate) {
+                let savedTax = existingItem.tax_rate.toString().trim();
+                let foundTax = Array.from(taxSelect.options).find(o => o.value === savedTax || o.value.toLowerCase() === savedTax.toLowerCase());
+                if (foundTax) {
+                    taxSelect.value = foundTax.value;
+                } else if (savedTax !== 'NONE') {
+                    let numMatch = savedTax.match(/[\d.]+/);
+                    if (numMatch) {
+                        let num = parseFloat(numMatch[0]);
+                        let isIgst = savedTax.toUpperCase().includes('IGST');
+                        let searchStr = isIgst ? ('IGST@' + num) : ('GST@' + num);
+                        let fallback = Array.from(taxSelect.options).find(o => o.value.includes(searchStr) || parseFloat(o.value.match(/[\d.]+/)?.[0]) === num);
+                        if (fallback) taxSelect.value = fallback.value;
+                    }
+                }
+            }
+
+            calcRow(rowId);
+        });
+    } else {
+        addItemRow();
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadPrefilledItems);
+} else {
+    loadPrefilledItems();
 }
 
 <?php if ($prefillMode): ?>
