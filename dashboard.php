@@ -1809,7 +1809,7 @@ $maxCred = empty($topCreditors) ? 0 : (float)$topCreditors[0]['due'];
 
 </head>
 <body>
-<?php include 'includes/announcement_banner.php'; ?>
+<?php if (file_exists(__DIR__ . '/includes/announcement_banner.php')) include __DIR__ . '/includes/announcement_banner.php'; ?>
 <?php include 'overdue_payment_alert_render.php'; ?>
 <div class="app">
     <?php include 'includes/sidebar.php'; ?>
