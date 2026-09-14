@@ -228,7 +228,77 @@ if (isset($_GET['from_proforma']) && (int)$_GET['from_proforma'] > 0) {
     }
 }
 
-$prefillMode = $editMode || $duplicateMode || $fromProductionMode || $fromOrderMode || $fromEstimateMode || $fromProformaMode;
+$fromAiVoiceMode = false;
+if (isset($_GET['ai_voice']) && (int)$_GET['ai_voice'] === 1) {
+    $fromAiVoiceMode = true;
+    $aiPartyId = !empty($_GET['party_id']) ? (int)$_GET['party_id'] : null;
+    $aiPartyName = trim($_GET['party_name'] ?? '');
+    
+    $aiPhone = trim($_GET['phone_no'] ?? '');
+    if ($aiPartyId > 0 && empty($aiPhone)) {
+        $stmtParty = $pdo->prepare("SELECT phone_number, party_name FROM parties WHERE id = ? AND company_id = ?");
+        $stmtParty->execute([$aiPartyId, $company_id]);
+        $pRes = $stmtParty->fetch(PDO::FETCH_ASSOC);
+        if ($pRes) {
+            $aiPhone = $pRes['phone_number'] ?? '';
+            $aiPartyName = $pRes['party_name'];
+        }
+    }
+
+    $existingSale = [
+        'party_id' => $aiPartyId,
+        'party_name' => $aiPartyName,
+        'phone_no' => $aiPhone,
+        'invoice_date' => date('Y-m-d'),
+        'state_of_supply' => '',
+        'payment_type' => 'Credit',
+        'billing_name' => '',
+        'billing_address' => '',
+        'description' => 'Generated via AI Voice-to-Invoice POS Assistant',
+        'terms_conditions' => '',
+        'image_path' => '',
+        'document_path' => '',
+        'paid_amount' => 0
+    ];
+
+    $aiItemId = !empty($_GET['item_id']) ? (int)$_GET['item_id'] : null;
+    $aiItemName = trim($_GET['item_name'] ?? 'Voice Item');
+    $aiQty = !empty($_GET['qty']) ? (float)$_GET['qty'] : 1;
+    $aiUnit = !empty($_GET['unit']) ? trim($_GET['unit']) : 'PCS';
+    $aiRate = !empty($_GET['rate']) ? (float)$_GET['rate'] : 0;
+    $aiTaxRate = !empty($_GET['tax_rate']) ? (float)$_GET['tax_rate'] : 0;
+
+    if ($aiItemId > 0) {
+        $stmtItm = $pdo->prepare("SELECT item_name, unit, sale_price, tax_rate FROM items WHERE id = ? AND company_id = ?");
+        $stmtItm->execute([$aiItemId, $company_id]);
+        $iRes = $stmtItm->fetch(PDO::FETCH_ASSOC);
+        if ($iRes) {
+            $aiItemName = $iRes['item_name'];
+            if (empty($_GET['unit']) && !empty($iRes['unit'])) {
+                $aiUnit = $iRes['unit'];
+            }
+            if ($aiRate == 0) $aiRate = (float)$iRes['sale_price'];
+        }
+    }
+
+    $taxRateStr = 'NONE';
+    if ($aiTaxRate > 0) {
+        $taxRateStr = 'GST@' . (int)$aiTaxRate . '%';
+    }
+
+    $existingItems[] = [
+        'item_id' => $aiItemId,
+        'item_name' => $aiItemName,
+        'qty' => $aiQty,
+        'unit' => strtoupper($aiUnit),
+        'price_per_unit' => $aiRate,
+        'price_tax_type' => 'Without Tax',
+        'discount_percent' => 0,
+        'tax_rate' => $taxRateStr,
+    ];
+}
+
+$prefillMode = $editMode || $duplicateMode || $fromProductionMode || $fromOrderMode || $fromEstimateMode || $fromProformaMode || $fromAiVoiceMode;
 
 // ── SMART AUTO-INCREMENT FOR INVOICE NUMBERS ──
 $stmt = $pdo->prepare("SELECT invoice_number FROM sales WHERE company_id = ? ORDER BY id DESC LIMIT 1");
@@ -579,7 +649,8 @@ $indianStates = [
     <div class="main">
         <div class="topbar">
             <div class="topbar-title">Sale &gt; <?php echo $editMode ? 'Edit Invoice' : 'New Invoice'; ?></div>
-            <div class="topbar-actions">
+            <div class="topbar-actions" style="display:flex;gap:10px;">
+                <a href="ai_voice_billing.php" class="btn" style="background:linear-gradient(135deg, #6366f1, #a855f7); border:none; color:white; font-weight:700; border-radius:6px; padding:6px 14px; text-decoration:none;"><i class="fas fa-microphone me-1"></i> 🎙️ AI Voice POS Assistant</a>
                 <a href="sales_list.php" class="btn btn-outline">← Back to List</a>
             </div>
         </div>
@@ -1564,7 +1635,7 @@ function closeQuickAddParty(){
     document.getElementById('quickAddPartyModal').classList.remove('open');
 }
 
-<?php include __DIR__ . '/includes/gstin_autofill.php'; ?>
+<?php if (file_exists(__DIR__ . '/includes/gstin_autofill.php')) { include __DIR__ . '/includes/gstin_autofill.php'; } ?>
 
 function saveQuickParty(){
     const name = document.getElementById('qapName').value.trim();
@@ -1684,59 +1755,97 @@ function toggleReceivedInput() {
 // ══════════════════════════════════════════════
 let rowCounter = 0;
 function unitOptions(selected){
-    return UNITS.map(u => `<option value="${u.unit_name}" ${u.unit_name===selected?'selected':''}>${u.unit_name} (${u.unit_short})</option>`).join('')
-        + `<option value="__add_new__">+ Add New Unit</option>`;
+    const unitsArr = (typeof UNITS !== 'undefined' && Array.isArray(UNITS)) ? UNITS : [];
+    let found = false;
+    let opts = unitsArr.map(u => {
+        const uName = (u && u.unit_name) ? u.unit_name : (typeof u === 'string' ? u : '');
+        const uShort = (u && u.unit_short) ? u.unit_short : uName;
+        if (!uName) return '';
+        const isSel = (selected && uName.toString().toUpperCase() === selected.toString().toUpperCase());
+        if (isSel) found = true;
+        return `<option value="${uName}" ${isSel ? 'selected' : ''}>${uName}${uShort && uShort !== uName ? ' (' + uShort + ')' : ''}</option>`;
+    }).filter(Boolean).join('');
+    
+    if (selected && selected !== 'NONE' && selected !== '__add_new__' && !found) {
+        opts += `<option value="${selected}" selected>${selected}</option>`;
+    }
+    
+    if (!opts) {
+        opts = `<option value="NONE" ${(!selected || selected==='NONE')?'selected':''}>NONE</option>
+                <option value="PCS" ${selected==='PCS'?'selected':''}>PCS</option>
+                <option value="KG" ${selected==='KG'?'selected':''}>KG</option>
+                <option value="BOX" ${selected==='BOX'?'selected':''}>BOX</option>
+                <option value="QTR" ${selected==='QTR'?'selected':''}>QTR</option>`;
+    }
+    
+    return opts + `<option value="__add_new__">+ Add New Unit</option>`;
 }
-function taxOptions(){ return TAX_RATES.map(t => `<option value="${t}">${t}</option>`).join(''); }
+
+function taxOptions(selected){
+    const taxArr = (typeof TAX_RATES !== 'undefined' && Array.isArray(TAX_RATES) && TAX_RATES.length > 0)
+        ? TAX_RATES
+        : ['NONE', 'IGST@0%', 'GST@0%', 'IGST@5%', 'GST@5%', 'IGST@12%', 'GST@12%', 'IGST@18%', 'GST@18%', 'IGST@28%', 'GST@28%'];
+    return taxArr.map(t => {
+        const val = t.toString();
+        const isSel = (selected && val.toUpperCase() === selected.toString().toUpperCase()) ? 'selected' : '';
+        return `<option value="${val}" ${isSel}>${val}</option>`;
+    }).join('');
+}
 
 function addItemRow(){
-    rowCounter++;
-    const id = rowCounter;
-    const tbody = document.getElementById('itemsTbody');
+    try {
+        rowCounter++;
+        const id = rowCounter;
+        const tbody = document.getElementById('itemsTbody');
+        if (!tbody) return;
 
-    let defaultUnit = 'NONE';
-    const existingRows = tbody.querySelectorAll('tr');
-    if (existingRows.length > 0) {
-        const lastRow = existingRows[existingRows.length - 1];
-        const lastUnit = lastRow.querySelector('.unit-input');
-        if (lastUnit && lastUnit.value) {
-            defaultUnit = lastUnit.value;
+        let defaultUnit = 'NONE';
+        const existingRows = tbody.querySelectorAll('tr');
+        if (existingRows.length > 0) {
+            const lastRow = existingRows[existingRows.length - 1];
+            const lastUnit = lastRow.querySelector('.unit-input');
+            if (lastUnit && lastUnit.value) {
+                defaultUnit = lastUnit.value;
+            }
         }
+
+        const tr = document.createElement('tr');
+        tr.id = 'row-' + id;
+        tr.dataset.hsn = '851712'; 
+        
+        tr.innerHTML = `
+            <td>${document.querySelectorAll('#itemsTbody tr').length + 1}</td>
+            <td style="position:relative;">
+                <input type="text" class="item-name-input" placeholder="Item name" autocomplete="off"
+                       oninput="filterItems(${id}, this.value, this)" 
+                       onfocus="filterItems(${id}, this.value, this)" 
+                       onclick="filterItems(${id}, this.value, this)">
+                <input type="hidden" class="item-id-input" name="item_id[]">
+                <input type="hidden" class="item-name-hidden" name="item_name[]">
+
+                <div class="item-dropdown" id="itemDd-${id}"></div>
+            </td>
+            <td><input type="number" step="0.01" class="qty-input" name="qty[]" value="1" oninput="calcRow(${id})"></td>
+            <td><select class="unit-input" name="unit[]" onchange="handleUnitChange(this,${id})">${unitOptions(defaultUnit)}</select></td>
+            <td>
+                <div style="display:flex; flex-direction:column; gap:4px; min-width: 95px;">
+                    <input type="number" step="0.01" class="price-input" name="price_per_unit[]" value="0" oninput="calcRow(${id})" style="width:100%;">
+                    <select class="price-tax-select" name="price_tax_type[]" onchange="calcRow(${id})" style="width:100%; font-size:10.5px; padding:4px;">
+                        <option value="Without Tax">Without Tax</option>
+                        <option value="With Tax">With Tax</option>
+                    </select>
+                </div>
+            </td>
+            <td><input type="number" step="0.01" class="disc-pct-input" name="discount_percent[]" placeholder="%" value="0" oninput="calcRow(${id})"></td>
+            <td><select class="tax-input" name="tax_rate[]" onchange="calcRow(${id})">${taxOptions()}</select></td>
+            <td class="row-amount" id="amt-${id}">0.00</td>
+            <td style="text-align:center;"><button type="button" class="del-row-btn" onclick="removeRow(${id})">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+        calcRow(id);
+    } catch(err) {
+        console.error('Error in addItemRow:', err);
     }
-
-    const tr = document.createElement('tr');
-    tr.id = 'row-' + id;
-    tr.dataset.hsn = '851712'; 
-    
-    tr.innerHTML = `
-        <td>${document.querySelectorAll('#itemsTbody tr').length + 1}</td>
-        <td style="position:relative;">
-            <input type="text" class="item-name-input" placeholder="Item name" autocomplete="off"
-                   oninput="filterItems(${id}, this.value, this)" 
-                   onfocus="filterItems(${id}, this.value, this)" 
-                   onclick="filterItems(${id}, this.value, this)">
-            <input type="hidden" class="item-id-input" name="item_id[]">
-            <input type="hidden" class="item-name-hidden" name="item_name[]">
-
-            <div class="item-dropdown" id="itemDd-${id}"></div>
-        </td>
-        <td><input type="number" step="0.01" class="qty-input" name="qty[]" value="0" oninput="calcRow(${id})"></td>
-        <td><select class="unit-input" name="unit[]" onchange="handleUnitChange(this,${id})">${unitOptions(defaultUnit)}</select></td>
-        <td>
-            <div style="display:flex; flex-direction:column; gap:4px; min-width: 95px;">
-                <input type="number" step="0.01" class="price-input" name="price_per_unit[]" value="0" oninput="calcRow(${id})" style="width:100%;">
-                <select class="price-tax-select" name="price_tax_type[]" onchange="calcRow(${id})" style="width:100%; font-size:10.5px; padding:4px;">
-                    <option value="Without Tax">Without Tax</option>
-                    <option value="With Tax">With Tax</option>
-                </select>
-            </div>
-        </td>
-        <td><input type="number" step="0.01" class="disc-pct-input" name="discount_percent[]" placeholder="%" value="0" oninput="calcRow(${id})"></td>
-        <td><select class="tax-input" name="tax_rate[]" onchange="calcRow(${id})">${taxOptions()}</select></td>
-        <td class="row-amount" id="amt-${id}">0.00</td>
-        <td style="text-align:center;"><button type="button" class="del-row-btn" onclick="removeRow(${id})">✕</button></td>
-    `;
-    tbody.appendChild(tr);
 }
 
 const WG_PRESETS = [
@@ -1869,28 +1978,33 @@ function handleUnitChange(sel, id){
 }
 
 function filterItems(id, q, inputEl){
-    const dd = document.getElementById('itemDd-' + id);
-    if (!inputEl || !dd) return;
-    
-    q = (q || '').toLowerCase();
-    const filtered = ITEMS.filter(it => it.item_name.toLowerCase().includes(q));
-    
-    let html = `<div class="item-dd-header" onclick="quickAddItemPrompt(${id}, '${q.replace(/'/g, "\\'")}')">➕ Add New Item</div>`;
-    
-    html += `<div class="item-dd-rows" style="max-height:200px;">`;
-    html += filtered.map(it =>
-        `<div class="item-dd-row" onmousedown='selectItem(event, ${id}, ${JSON.stringify(it).replace(/'/g, "&#39;")})' onclick='selectItem(event, ${id}, ${JSON.stringify(it).replace(/'/g, "&#39;")})'>
-            <span style="font-weight:600;">${it.item_name}</span><span style="color:#8792a2">₹${it.sale_price}</span>
-        </div>`
-    ).join('');
-    
-    if (filtered.length === 0) {
-        html += `<div style="padding:14px;color:#8792a2;font-size:12px;text-align:center;">No items found</div>`;
+    try {
+        const dd = document.getElementById('itemDd-' + id);
+        if (!inputEl || !dd) return;
+        
+        q = (q || '').toLowerCase();
+        const itemsArr = (typeof ITEMS !== 'undefined' && Array.isArray(ITEMS)) ? ITEMS : [];
+        const filtered = itemsArr.filter(it => it && it.item_name && it.item_name.toString().toLowerCase().includes(q));
+        
+        let html = `<div class="item-dd-header" onclick="quickAddItemPrompt(${id}, '${q.replace(/'/g, "\\'")}')">➕ Add New Item</div>`;
+        
+        html += `<div class="item-dd-rows" style="max-height:200px;">`;
+        html += filtered.map(it =>
+            `<div class="item-dd-row" onmousedown='selectItem(event, ${id}, ${JSON.stringify(it).replace(/'/g, "&#39;")})' onclick='selectItem(event, ${id}, ${JSON.stringify(it).replace(/'/g, "&#39;")})'>
+                <span style="font-weight:600;">${it.item_name}</span><span style="color:#8792a2">₹${parseFloat(it.sale_price||0).toFixed(2)}</span>
+            </div>`
+        ).join('');
+        
+        if (filtered.length === 0) {
+            html += `<div style="padding:14px;color:#8792a2;font-size:12px;text-align:center;">No items found</div>`;
+        }
+        html += `</div>`;
+        
+        dd.innerHTML = html;
+        alignDropdown(inputEl, 'itemDd-' + id);
+    } catch(err) {
+        console.error('Error in filterItems:', err);
     }
-    html += `</div>`;
-    
-    dd.innerHTML = html;
-    alignDropdown(inputEl, 'itemDd-' + id);
 }
 
 function selectItem(e, id, it){
@@ -1901,26 +2015,36 @@ function selectItem(e, id, it){
     try {
         const tr = document.getElementById('row-' + id);
         if (!tr) return;
-        tr.querySelector('.item-name-input').value = it.item_name;
-        tr.querySelector('.item-id-input').value = it.id;
-        tr.querySelector('.item-name-hidden').value = it.item_name;
-        tr.querySelector('.price-input').value = it.sale_price || 0;
+        if (tr.querySelector('.item-name-input')) tr.querySelector('.item-name-input').value = it.item_name || '';
+        if (tr.querySelector('.item-id-input')) tr.querySelector('.item-id-input').value = it.id || '';
+        if (tr.querySelector('.item-name-hidden')) tr.querySelector('.item-name-hidden').value = it.item_name || '';
+        if (tr.querySelector('.price-input')) tr.querySelector('.price-input').value = it.sale_price || 0;
         
         let selHsn = (it.hsn_code && it.hsn_code.trim() !== '') ? it.hsn_code.trim() : '851712';
         if (selHsn.length < 6) selHsn = selHsn.padEnd(6, '0'); 
         tr.dataset.hsn = selHsn;
         
         const unitSelect = tr.querySelector('.unit-input');
-        if (unitSelect && unitSelect.value === 'NONE' && it.unit) {
-            unitSelect.value = it.unit;
+        if (unitSelect && it.unit) {
+            let targetUnit = it.unit.toString().trim().toUpperCase();
+            let foundUnit = Array.from(unitSelect.options).find(o => o.value.toUpperCase() === targetUnit || o.text.toUpperCase().includes(targetUnit));
+            if (foundUnit) {
+                unitSelect.value = foundUnit.value;
+            } else if (targetUnit && targetUnit !== 'NONE') {
+                let opt = document.createElement('option');
+                opt.value = targetUnit;
+                opt.textContent = targetUnit;
+                unitSelect.appendChild(opt);
+                unitSelect.value = targetUnit;
+            }
         }
         
         calcRow(id);
-        
         hideAllDropdowns();
-        tr.querySelector('.qty-input').focus();
+        const qtyInp = tr.querySelector('.qty-input');
+        if (qtyInp) focusAndSelect(qtyInp);
     } catch(err) {
-        console.error(err);
+        console.error('Error in selectItem:', err);
     }
 }
 
@@ -1940,99 +2064,168 @@ document.addEventListener('scroll', function(e){
 }, true);
 
 function removeRow(id){ 
-    const row = document.getElementById('row-' + id);
-    if(row) row.remove(); 
-    calcTotals(); 
+    try {
+        const row = document.getElementById('row-' + id);
+        if (row) row.remove(); 
+        
+        // Renumber table row index numbers
+        const rows = document.querySelectorAll('#itemsTbody tr');
+        rows.forEach((r, idx) => {
+            const firstTd = r.querySelector('td:first-child');
+            if (firstTd) firstTd.textContent = idx + 1;
+        });
+
+        // Ensure at least 1 row exists
+        if (rows.length === 0) {
+            addItemRow();
+        } else {
+            calcTotals();
+        }
+    } catch(err) {
+        console.error('Error removing row:', err);
+    }
 }
 
 function calcRow(id){
-    const tr = document.getElementById('row-' + id);
-    if(!tr) return;
-    tr.querySelector('.item-name-hidden').value = tr.querySelector('.item-name-input').value;
-    const qty = parseFloat(tr.querySelector('.qty-input').value) || 0;
-    const price = parseFloat(tr.querySelector('.price-input').value) || 0;
-    const priceTaxType = tr.querySelector('.price-tax-select').value;
-    const discPct = parseFloat(tr.querySelector('.disc-pct-input').value) || 0;
-    const taxRateStr = tr.querySelector('.tax-input').value;
+    try {
+        const tr = document.getElementById('row-' + id);
+        if(!tr) return;
+        
+        const nameInp = tr.querySelector('.item-name-input');
+        const nameHid = tr.querySelector('.item-name-hidden');
+        if (nameInp && nameHid) nameHid.value = nameInp.value;
+        
+        const qty = parseFloat(tr.querySelector('.qty-input')?.value) || 0;
+        const price = parseFloat(tr.querySelector('.price-input')?.value) || 0;
+        const priceTaxType = tr.querySelector('.price-tax-select')?.value || 'Without Tax';
+        const discPct = parseFloat(tr.querySelector('.disc-pct-input')?.value) || 0;
+        const taxRateStr = tr.querySelector('.tax-input')?.value || 'NONE';
 
-    let taxPct = 0; const match = taxRateStr.match(/([\d.]+)%/);
-    if (match) taxPct = parseFloat(match[1]);
+        let taxPct = 0; 
+        const match = taxRateStr.match(/([\d.]+)%/);
+        if (match) taxPct = parseFloat(match[1]) || 0;
 
-    const gross = qty * price;
-    const discAmt = gross * (discPct / 100);
-    const afterDisc = gross - discAmt;
+        const gross = qty * price;
+        const discAmt = gross * (discPct / 100);
+        const afterDisc = gross - discAmt;
 
-    let taxAmt, rowTotal;
-    if (priceTaxType === 'With Tax') {
-        const baseAmount = afterDisc / (1 + (taxPct / 100));
-        taxAmt = afterDisc - baseAmount;
-        rowTotal = afterDisc;
-    } else {
-        taxAmt = afterDisc * (taxPct / 100);
-        rowTotal = afterDisc + taxAmt;
+        let taxAmt = 0, rowTotal = 0;
+        if (priceTaxType === 'With Tax') {
+            const baseAmount = afterDisc / (1 + (taxPct / 100));
+            taxAmt = afterDisc - baseAmount;
+            rowTotal = afterDisc;
+        } else {
+            taxAmt = afterDisc * (taxPct / 100);
+            rowTotal = afterDisc + taxAmt;
+        }
+
+        const amtEl = tr.querySelector('#amt-' + id);
+        if (amtEl) amtEl.textContent = rowTotal.toFixed(2);
+        
+        tr.dataset.grossAmt = gross.toFixed(2);
+        tr.dataset.discAmt = discAmt.toFixed(2);
+        tr.dataset.taxAmt = taxAmt.toFixed(2);
+        tr.dataset.rowTotal = rowTotal.toFixed(2);
+        
+        calcTotals();
+    } catch(err) {
+        console.error('Error in calcRow:', err);
     }
-
-    tr.querySelector('#amt-' + id).textContent = rowTotal.toFixed(2);
-    tr.dataset.grossAmt = gross.toFixed(2);
-    tr.dataset.discAmt = discAmt.toFixed(2);
-    tr.dataset.taxAmt = taxAmt.toFixed(2);
-    tr.dataset.rowTotal = rowTotal.toFixed(2);
-    calcTotals();
 }
 
 function calcTotals(){
-    let totalQty=0, totalDisc=0, totalTax=0, totalAmt=0, totalAssessable=0;
-    let totalIgst=0, totalCgst=0, totalSgst=0; 
-    
-    document.querySelectorAll('#itemsTbody tr').forEach(tr => {
-        totalQty += parseFloat(tr.querySelector('.qty-input')?.value) || 0;
-        totalDisc += parseFloat(tr.dataset.discAmt) || 0;
+    try {
+        let totalQty=0, totalDisc=0, totalTax=0, totalAmt=0, totalAssessable=0;
+        let totalIgst=0, totalCgst=0, totalSgst=0; 
         
-        let tAmt = parseFloat(tr.dataset.taxAmt) || 0;
-        totalTax += tAmt;
-        
-        let taxType = tr.querySelector('.tax-input')?.value || '';
-        if (tAmt > 0) {
-            if (taxType.includes('IGST')) {
-                totalIgst += tAmt;
-            } else {
-                totalCgst += tAmt / 2;
-                totalSgst += tAmt / 2;
+        document.querySelectorAll('#itemsTbody tr').forEach(tr => {
+            totalQty += parseFloat(tr.querySelector('.qty-input')?.value) || 0;
+            totalDisc += parseFloat(tr.dataset.discAmt) || 0;
+            
+            let tAmt = parseFloat(tr.dataset.taxAmt) || 0;
+            totalTax += tAmt;
+            
+            let taxType = tr.querySelector('.tax-input')?.value || '';
+            if (tAmt > 0) {
+                if (taxType.includes('IGST')) {
+                    totalIgst += tAmt;
+                } else {
+                    totalCgst += tAmt / 2;
+                    totalSgst += tAmt / 2;
+                }
             }
+            
+            totalAmt += parseFloat(tr.dataset.rowTotal) || 0;
+            let gross = parseFloat(tr.dataset.grossAmt) || 0;
+            let disc = parseFloat(tr.dataset.discAmt) || 0;
+            totalAssessable += (gross - disc);
+        });
+
+        const totalQtyEl = document.getElementById('totalQty');
+        if (totalQtyEl) totalQtyEl.innerHTML = `<span>${totalQty}</span>`;
+        
+        const totalDiscEl = document.getElementById('totalDiscount');
+        if (totalDiscEl) totalDiscEl.innerHTML = `<span>₹${totalDisc.toFixed(2)}</span>`;
+        
+        const totalTaxEl = document.getElementById('totalTax');
+        if (totalTaxEl) totalTaxEl.innerHTML = `<span>₹${totalTax.toFixed(2)}</span>`;
+        
+        const totalAmtEl = document.getElementById('totalAmount');
+        if (totalAmtEl) totalAmtEl.innerHTML = `<span>₹${totalAmt.toFixed(2)}</span>`;
+
+        let roundOff = 0, finalTotal = totalAmt;
+        const roundChk = document.getElementById('roundOffCheck');
+        if (roundChk && roundChk.checked){ 
+            finalTotal = Math.round(totalAmt); 
+            roundOff = finalTotal - totalAmt; 
         }
         
-        totalAmt += parseFloat(tr.dataset.rowTotal) || 0;
-        let gross = parseFloat(tr.dataset.grossAmt) || 0;
-        let disc = parseFloat(tr.dataset.discAmt) || 0;
-        totalAssessable += (gross - disc);
-    });
+        const roundOffAmt = document.getElementById('roundOffAmt');
+        if (roundOffAmt) roundOffAmt.value = roundOff.toFixed(2);
+        
+        const finalTotalEl = document.getElementById('finalTotal');
+        if (finalTotalEl) finalTotalEl.value = finalTotal.toFixed(2);
+        
+        const hiddenSubtotal = document.getElementById('hiddenSubtotal');
+        if (hiddenSubtotal) hiddenSubtotal.value = totalAssessable.toFixed(2);
+        
+        const hiddenDiscountTotal = document.getElementById('hiddenDiscountTotal');
+        if (hiddenDiscountTotal) hiddenDiscountTotal.value = totalDisc.toFixed(2);
+        
+        const hiddenTaxTotal = document.getElementById('hiddenTaxTotal');
+        if (hiddenTaxTotal) hiddenTaxTotal.value = totalTax.toFixed(2);
+        
+        const hiddenRoundOff = document.getElementById('hiddenRoundOff');
+        if (hiddenRoundOff) hiddenRoundOff.value = roundOff.toFixed(2);
+        
+        const hiddenFinalTotal = document.getElementById('hiddenFinalTotal');
+        if (hiddenFinalTotal) hiddenFinalTotal.value = finalTotal.toFixed(2);
+        
+        const hiddenTotalAmount = document.getElementById('hiddenTotalAmount');
+        if (hiddenTotalAmount) hiddenTotalAmount.value = finalTotal.toFixed(2);
+        
+        const cgstAmt = document.getElementById('cgstAmt');
+        if (cgstAmt) cgstAmt.value = '+ ₹' + totalCgst.toFixed(2);
+        
+        const sgstAmt = document.getElementById('sgstAmt');
+        if (sgstAmt) sgstAmt.value = '+ ₹' + totalSgst.toFixed(2);
+        
+        const igstAmt = document.getElementById('igstAmt');
+        if (igstAmt) igstAmt.value = '+ ₹' + totalIgst.toFixed(2);
 
-    document.getElementById('totalQty').innerHTML = `<span>${totalQty}</span>`;
-    document.getElementById('totalDiscount').innerHTML = `<span>₹${totalDisc.toFixed(2)}</span>`;
-    document.getElementById('totalTax').innerHTML = `<span>₹${totalTax.toFixed(2)}</span>`;
-    document.getElementById('totalAmount').innerHTML = `<span>₹${totalAmt.toFixed(2)}</span>`;
-
-    let roundOff = 0, finalTotal = totalAmt;
-    if (document.getElementById('roundOffCheck').checked){ finalTotal = Math.round(totalAmt); roundOff = finalTotal - totalAmt; }
-    
-    document.getElementById('roundOffAmt').value = roundOff.toFixed(2);
-    document.getElementById('finalTotal').value = finalTotal.toFixed(2);
-    document.getElementById('hiddenSubtotal').value = totalAssessable.toFixed(2);
-    document.getElementById('hiddenDiscountTotal').value = totalDisc.toFixed(2);
-    document.getElementById('hiddenTaxTotal').value = totalTax.toFixed(2);
-    document.getElementById('hiddenRoundOff').value = roundOff.toFixed(2);
-    document.getElementById('hiddenFinalTotal').value = finalTotal.toFixed(2);
-    document.getElementById('hiddenTotalAmount').value = finalTotal.toFixed(2);
-    
-    document.getElementById('cgstAmt').value = '+ ₹' + totalCgst.toFixed(2);
-    document.getElementById('sgstAmt').value = '+ ₹' + totalSgst.toFixed(2);
-    document.getElementById('igstAmt').value = '+ ₹' + totalIgst.toFixed(2);
-
-    document.getElementById('cgstRow').style.display = totalCgst > 0 ? 'flex' : 'none';
-    document.getElementById('sgstRow').style.display = totalSgst > 0 ? 'flex' : 'none';
-    document.getElementById('igstRow').style.display = totalIgst > 0 ? 'flex' : 'none';
-    
-    calcBalance();
+        const cgstRow = document.getElementById('cgstRow');
+        if (cgstRow) cgstRow.style.display = totalCgst > 0 ? 'flex' : 'none';
+        
+        const sgstRow = document.getElementById('sgstRow');
+        if (sgstRow) sgstRow.style.display = totalSgst > 0 ? 'flex' : 'none';
+        
+        const igstRow = document.getElementById('igstRow');
+        if (igstRow) igstRow.style.display = totalIgst > 0 ? 'flex' : 'none';
+        
+        calcBalance();
+    } catch(err) {
+        console.error('Error in calcTotals:', err);
+    }
 }
 
 function calcBalance() {
@@ -2423,44 +2616,100 @@ function previewAttachedImage(input, imgId){
 // EDIT / PREFILL DATA INJECTION
 // ══════════════════════════════════════════════
 const EXISTING_ITEMS = <?php echo json_encode($existingItems); ?>;
-if (EXISTING_ITEMS.length > 0) {
-    EXISTING_ITEMS.forEach(function(existingItem){
-        addItemRow();
-        const lastRow = document.querySelector('#itemsTbody tr:last-child');
-        lastRow.querySelector('.item-name-input').value = existingItem.item_name || '';
-        lastRow.querySelector('.item-name-hidden').value = existingItem.item_name || '';
-        lastRow.querySelector('.item-id-input').value = existingItem.item_id || '';
-        lastRow.querySelector('.qty-input').value = existingItem.qty || 0;
-        lastRow.querySelector('.unit-input').value = existingItem.unit || 'NONE';
-        lastRow.querySelector('.price-input').value = existingItem.price_per_unit || 0;
-        lastRow.querySelector('.price-tax-select').value = existingItem.price_tax_type || 'Without Tax';
-        lastRow.querySelector('.disc-pct-input').value = existingItem.discount_percent || 0;
-        
-        let savedTax = existingItem.tax_rate || 'NONE';
-        let selectEl = lastRow.querySelector('.tax-input');
-        
-        selectEl.value = savedTax;
-        
-        if (selectEl.value !== savedTax && savedTax !== 'NONE') {
-            let numMatch = savedTax.toString().match(/[\d.]+/);
-            if (numMatch) {
-                let num = parseFloat(numMatch[0]);
-                let isIgst = savedTax.toString().toUpperCase().includes('IGST');
-                let searchStr = isIgst ? ('IGST@' + num) : ('GST@' + num);
-                
-                let found = Array.from(selectEl.options).find(o => o.value.includes(searchStr));
-                if (!found) found = Array.from(selectEl.options).find(o => parseFloat(o.value.match(/[\d.]+/)?.[0]) === num);
-                if (found) selectEl.value = found.value;
+
+function loadPrefilledItems() {
+    const tbody = document.getElementById('itemsTbody');
+    if (!tbody) return;
+    tbody.innerHTML = ''; // Clear default rows
+    rowCounter = 0;
+
+    if (typeof EXISTING_ITEMS !== 'undefined' && Array.isArray(EXISTING_ITEMS) && EXISTING_ITEMS.length > 0) {
+        EXISTING_ITEMS.forEach(function(existingItem){
+            addItemRow();
+            const lastRow = document.querySelector('#itemsTbody tr:last-child');
+            if (!lastRow) return;
+
+            const rowId = parseInt(lastRow.id.replace('row-', ''));
+            const nameInput = lastRow.querySelector('.item-name-input');
+            const nameHidden = lastRow.querySelector('.item-name-hidden');
+            const idInput = lastRow.querySelector('.item-id-input');
+            const qtyInput = lastRow.querySelector('.qty-input');
+            const unitSelect = lastRow.querySelector('.unit-input');
+            const priceInput = lastRow.querySelector('.price-input');
+            const priceTaxSelect = lastRow.querySelector('.price-tax-select');
+            const discPctInput = lastRow.querySelector('.disc-pct-input');
+            const taxSelect = lastRow.querySelector('.tax-input');
+
+            if (nameInput) nameInput.value = existingItem.item_name || '';
+            if (nameHidden) nameHidden.value = existingItem.item_name || '';
+            if (idInput) idInput.value = existingItem.item_id || '';
+            if (qtyInput) qtyInput.value = existingItem.qty || 1;
+            if (priceInput) priceInput.value = existingItem.price_per_unit || 0;
+            if (priceTaxSelect) priceTaxSelect.value = existingItem.price_tax_type || 'Without Tax';
+            if (discPctInput) discPctInput.value = existingItem.discount_percent || 0;
+
+            if (unitSelect && existingItem.unit) {
+                let targetUnit = existingItem.unit.toString().trim().toUpperCase();
+                let foundUnit = Array.from(unitSelect.options).find(o => o.value.toUpperCase() === targetUnit || o.text.toUpperCase().includes(targetUnit));
+                if (foundUnit) {
+                    unitSelect.value = foundUnit.value;
+                } else if (targetUnit && targetUnit !== 'NONE') {
+                    let opt = document.createElement('option');
+                    opt.value = targetUnit;
+                    opt.textContent = targetUnit;
+                    unitSelect.appendChild(opt);
+                    unitSelect.value = targetUnit;
+                }
             }
-        }
-        
-        calcRow(parseInt(lastRow.id.replace('row-', '')));
-    });
-} else { 
-    addItemRow(); 
+
+            if (taxSelect && existingItem.tax_rate) {
+                let savedTax = existingItem.tax_rate.toString().trim();
+                let foundTax = Array.from(taxSelect.options).find(o => o.value === savedTax || o.value.toLowerCase() === savedTax.toLowerCase());
+                if (foundTax) {
+                    taxSelect.value = foundTax.value;
+                } else if (savedTax !== 'NONE') {
+                    let numMatch = savedTax.match(/[\d.]+/);
+                    if (numMatch) {
+                        let num = parseFloat(numMatch[0]);
+                        let isIgst = savedTax.toUpperCase().includes('IGST');
+                        let searchStr = isIgst ? ('IGST@' + num) : ('GST@' + num);
+                        let fallback = Array.from(taxSelect.options).find(o => o.value.includes(searchStr) || parseFloat(o.value.match(/[\d.]+/)?.[0]) === num);
+                        if (fallback) taxSelect.value = fallback.value;
+                    }
+                }
+            }
+
+            calcRow(rowId);
+        });
+    }
+    
+    if (tbody.querySelectorAll('tr').length === 0) {
+        addItemRow();
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadPrefilledItems);
+} else {
+    loadPrefilledItems();
 }
 
 <?php if ($prefillMode): ?>
+if (document.getElementById('customerSearch')) {
+    document.getElementById('customerSearch').value = <?php echo json_encode($existingSale['party_name'] ?? ''); ?>;
+}
+if (document.getElementById('partyNameInput')) {
+    document.getElementById('partyNameInput').value = <?php echo json_encode($existingSale['party_name'] ?? ''); ?>;
+}
+if (document.getElementById('partyIdInput')) {
+    document.getElementById('partyIdInput').value = <?php echo json_encode($existingSale['party_id'] ?? ''); ?>;
+}
+if (document.getElementById('phoneNo')) {
+    document.getElementById('phoneNo').value = <?php echo json_encode($existingSale['phone_no'] ?? ''); ?>;
+}
+if (document.getElementById('partyPhoneInput')) {
+    document.getElementById('partyPhoneInput').value = <?php echo json_encode($existingSale['phone_no'] ?? ''); ?>;
+}
 <?php if (strtolower($existingSale['payment_type'] ?? '') === 'cash'): ?>
 document.getElementById('billingName').value = <?php echo json_encode($existingSale['billing_name'] ?? ''); ?>;
 document.getElementById('billingAddress').value = <?php echo json_encode($existingSale['billing_address'] ?? ''); ?>;

@@ -138,13 +138,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         if (!$isKnownLiveHost) {
             header("Location: dashboard.php");
+            echo "<script>window.location.href='dashboard.php';</script>";
             exit();
         } else {
             $targetDomain = $redirectDomains[$businessType] ?? 'app.successworks.in';
             if ($currentHost === strtolower($targetDomain)) {
                 header("Location: dashboard.php");
+                echo "<script>window.location.href='dashboard.php';</script>";
             } else {
                 header("Location: https://" . $targetDomain . "/dashboard.php");
+                echo "<script>window.location.href='https://" . $targetDomain . "/dashboard.php';</script>";
             }
             exit();
         }

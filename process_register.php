@@ -247,6 +247,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $redirectUrl = 'https://' . $redirectDomains[$business_type] . '/dashboard.php';
         }
 
+        header("Location: " . $redirectUrl);
         echo "<script>window.location.href='" . $redirectUrl . "';</script>";
         exit();
     } catch (PDOException $e) {
