@@ -17,12 +17,12 @@ $company_id = $_SESSION['company_id'];
 $activePage = 'sale';
 
 // Fetch items list for fuzzy autocomplete matching
-$stmtItems = $pdo->prepare("SELECT id, item_name, sale_price, tax_rate FROM items WHERE company_id = ? AND item_type = 'Product'");
+$stmtItems = $pdo->prepare("SELECT id, item_name, sale_price, tax_rate FROM items WHERE company_id = ? ORDER BY item_name ASC");
 $stmtItems->execute([$company_id]);
 $itemsList = $stmtItems->fetchAll(PDO::FETCH_ASSOC);
 
 // Fetch parties list for customer matching
-$stmtParties = $pdo->prepare("SELECT id, party_name, phone_number FROM parties WHERE company_id = ? AND party_type IN ('Customer', 'Both')");
+$stmtParties = $pdo->prepare("SELECT id, party_name, phone_number FROM parties WHERE company_id = ? ORDER BY party_name ASC");
 $stmtParties->execute([$company_id]);
 $partiesList = $stmtParties->fetchAll(PDO::FETCH_ASSOC);
 ?>
