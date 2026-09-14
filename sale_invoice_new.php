@@ -264,17 +264,19 @@ if (isset($_GET['ai_voice']) && (int)$_GET['ai_voice'] === 1) {
     $aiItemId = !empty($_GET['item_id']) ? (int)$_GET['item_id'] : null;
     $aiItemName = trim($_GET['item_name'] ?? 'Voice Item');
     $aiQty = !empty($_GET['qty']) ? (float)$_GET['qty'] : 1;
+    $aiUnit = !empty($_GET['unit']) ? trim($_GET['unit']) : 'PCS';
     $aiRate = !empty($_GET['rate']) ? (float)$_GET['rate'] : 0;
     $aiTaxRate = !empty($_GET['tax_rate']) ? (float)$_GET['tax_rate'] : 0;
 
-    $aiUnit = 'PCS';
     if ($aiItemId > 0) {
         $stmtItm = $pdo->prepare("SELECT item_name, unit, sale_price, tax_rate FROM items WHERE id = ? AND company_id = ?");
         $stmtItm->execute([$aiItemId, $company_id]);
         $iRes = $stmtItm->fetch(PDO::FETCH_ASSOC);
         if ($iRes) {
             $aiItemName = $iRes['item_name'];
-            $aiUnit = $iRes['unit'] ?: 'PCS';
+            if (empty($_GET['unit']) && !empty($iRes['unit'])) {
+                $aiUnit = $iRes['unit'];
+            }
             if ($aiRate == 0) $aiRate = (float)$iRes['sale_price'];
         }
     }
@@ -288,7 +290,7 @@ if (isset($_GET['ai_voice']) && (int)$_GET['ai_voice'] === 1) {
         'item_id' => $aiItemId,
         'item_name' => $aiItemName,
         'qty' => $aiQty,
-        'unit' => $aiUnit,
+        'unit' => strtoupper($aiUnit),
         'price_per_unit' => $aiRate,
         'price_tax_type' => 'Without Tax',
         'discount_percent' => 0,
@@ -1754,19 +1756,26 @@ function toggleReceivedInput() {
 let rowCounter = 0;
 function unitOptions(selected){
     const unitsArr = (typeof UNITS !== 'undefined' && Array.isArray(UNITS)) ? UNITS : [];
+    let found = false;
     let opts = unitsArr.map(u => {
         const uName = (u && u.unit_name) ? u.unit_name : (typeof u === 'string' ? u : '');
         const uShort = (u && u.unit_short) ? u.unit_short : uName;
         if (!uName) return '';
-        const isSel = (selected && uName.toString().toUpperCase() === selected.toString().toUpperCase()) ? 'selected' : '';
-        return `<option value="${uName}" ${isSel}>${uName}${uShort && uShort !== uName ? ' (' + uShort + ')' : ''}</option>`;
+        const isSel = (selected && uName.toString().toUpperCase() === selected.toString().toUpperCase());
+        if (isSel) found = true;
+        return `<option value="${uName}" ${isSel ? 'selected' : ''}>${uName}${uShort && uShort !== uName ? ' (' + uShort + ')' : ''}</option>`;
     }).filter(Boolean).join('');
+    
+    if (selected && selected !== 'NONE' && selected !== '__add_new__' && !found) {
+        opts += `<option value="${selected}" selected>${selected}</option>`;
+    }
     
     if (!opts) {
         opts = `<option value="NONE" ${(!selected || selected==='NONE')?'selected':''}>NONE</option>
                 <option value="PCS" ${selected==='PCS'?'selected':''}>PCS</option>
                 <option value="KG" ${selected==='KG'?'selected':''}>KG</option>
-                <option value="BOX" ${selected==='BOX'?'selected':''}>BOX</option>`;
+                <option value="BOX" ${selected==='BOX'?'selected':''}>BOX</option>
+                <option value="QTR" ${selected==='QTR'?'selected':''}>QTR</option>`;
     }
     
     return opts + `<option value="__add_new__">+ Add New Unit</option>`;

@@ -286,6 +286,7 @@ let detectedData = {
     itemId: null,
     itemName: '',
     qty: 1,
+    unit: 'PCS',
     rate: 0,
     taxRate: 0
 };
@@ -353,7 +354,7 @@ function parseSpeechText(text) {
     // 1. Detect Customer / Party Name
     let matchedParty = null;
     for (let p of knownParties) {
-        if (lower.includes(p.party_name.toLowerCase())) {
+        if (p.party_name && lower.includes(p.party_name.toLowerCase())) {
             matchedParty = p;
             break;
         }
@@ -365,10 +366,10 @@ function parseSpeechText(text) {
         document.getElementById('resParty').innerText = matchedParty.party_name;
         document.getElementById('resPartyConf').innerText = "Matched Party Database";
     } else {
-        const partyMatch = lower.match(/(?:to|for|customer|party)\s+([a-z0-9]+)/i) || lower.match(/([a-z0-9]+)\s+ko/i);
-        if (partyMatch) {
-            detectedData.partyName = partyMatch[1];
-            document.getElementById('resParty').innerText = partyMatch[1] + " (Unregistered)";
+        const partyMatch = lower.match(/(?:to|for|customer|party)\s+([a-z0-9\s]+?)(?=\s+(?:item|quantity|qty|rate|price|per|gst|tax|\d+)|$)/i);
+        if (partyMatch && partyMatch[1].trim()) {
+            detectedData.partyName = partyMatch[1].trim();
+            document.getElementById('resParty').innerText = partyMatch[1].trim() + " (Unregistered)";
             document.getElementById('resPartyConf').innerText = "NLP Extracted";
         }
     }
@@ -376,7 +377,7 @@ function parseSpeechText(text) {
     // 2. Detect Item Name
     let matchedItem = null;
     for (let item of knownItems) {
-        if (lower.includes(item.item_name.toLowerCase())) {
+        if (item.item_name && lower.includes(item.item_name.toLowerCase())) {
             matchedItem = item;
             break;
         }
@@ -385,34 +386,47 @@ function parseSpeechText(text) {
     if (matchedItem) {
         detectedData.itemId = matchedItem.id;
         detectedData.itemName = matchedItem.item_name;
-        detectedData.rate = parseFloat(matchedItem.sale_price) || 0;
-        detectedData.taxRate = parseFloat(matchedItem.tax_rate) || 0;
+        if (!detectedData.rate || detectedData.rate === 0) detectedData.rate = parseFloat(matchedItem.sale_price) || 0;
+        if (!detectedData.taxRate || detectedData.taxRate === 0) detectedData.taxRate = parseFloat(matchedItem.tax_rate) || 0;
 
         document.getElementById('resItem').innerText = matchedItem.item_name;
         document.getElementById('resItemConf').innerText = "Matched Catalog Item";
     } else {
-        const itemWords = lower.match(/(?:bag|kg|piece|box|laptop|cement|steel|unit|item)\s*([a-z0-9]+)/i);
-        if (itemWords) {
-            detectedData.itemName = itemWords[0];
-            document.getElementById('resItem').innerText = itemWords[0];
+        const itemMatch = lower.match(/(?:item|product|sell|sale)\s+([a-z0-9\s]+?)(?=\s+(?:quantity|qty|rate|price|per|unit|\d+)|$)/i);
+        if (itemMatch && itemMatch[1].trim()) {
+            detectedData.itemName = itemMatch[1].trim();
+            document.getElementById('resItem').innerText = itemMatch[1].trim();
             document.getElementById('resItemConf').innerText = "Heuristic Extracted";
         } else {
-            detectedData.itemName = "Custom Voice Item";
-            document.getElementById('resItem').innerText = "Custom Voice Item";
+            detectedData.itemName = "Voice Bill Item";
+            document.getElementById('resItem').innerText = "Voice Bill Item";
             document.getElementById('resItemConf').innerText = "Default";
         }
     }
 
-    // 3. Detect Quantity
-    const qtyMatch = lower.match(/(\d+)\s*(?:bag|kg|pc|pcs|piece|pieces|unit|units|box|boxes|nos)?/i);
+    // 3. Detect Unit (e.g. qtr, kg, pcs, box, bag, ltr, meter, unit)
+    const unitMatch = lower.match(/(?:unit|per|in)?\s*(qtr|ltr|kg|pcs|pc|piece|pieces|box|boxes|bag|bags|meter|mtr|sqft|pkt|packet|units|unit|nos)/i);
+    if (unitMatch) {
+        let uStr = unitMatch[1].toUpperCase();
+        if (uStr === 'PC' || uStr === 'PIECE' || uStr === 'PIECES' || uStr === 'UNITS' || uStr === 'UNIT' || uStr === 'NOS') uStr = 'PCS';
+        if (uStr === 'BOXES') uStr = 'BOX';
+        if (uStr === 'BAGS') uStr = 'BAG';
+        detectedData.unit = uStr;
+    } else {
+        detectedData.unit = 'PCS';
+    }
+
+    // 4. Detect Quantity (e.g. quantity 100, qty 100, 100 qtr, 100 pcs)
+    const qtyMatch = lower.match(/(?:quantity|qty|count|num|number)?\s*(\d+(?:\.\d+)?)\s*(?:bag|bags|kg|pc|pcs|piece|pieces|unit|units|box|boxes|qtr|ltr|nos)?/i);
     if (qtyMatch) {
         detectedData.qty = parseFloat(qtyMatch[1]);
-        document.getElementById('resQty').innerText = detectedData.qty;
+        document.getElementById('resQty').innerText = detectedData.qty + " " + detectedData.unit;
         document.getElementById('resQtyConf').innerText = "Extracted Number";
     }
 
-    // 4. Detect Price / Rate
-    const rateMatch = lower.match(/(?:rate|price|me|par|@|at)\s*(\d+(?:\.\d+)?)/i) || lower.match(/(\d+(?:\.\d+)?)\s*(?:rupee|rupees|rs|inr)/i);
+    // 5. Detect Price / Rate (e.g. per unit 100, per unity 100, rate 100, price 100, 100 each, 100 per unit, at 100, @ 100)
+    const rateMatch = lower.match(/(?:rate|price|per\s*unit|per\s*unity|unity|unit|each|me|par|@|at|\/unit|\/pc)\s*(\d+(?:\.\d+)?)/i) 
+                   || lower.match(/(\d+(?:\.\d+)?)\s*(?:rupee|rupees|rs|inr|per\s*unit|each)/i);
     if (rateMatch) {
         detectedData.rate = parseFloat(rateMatch[1]);
         document.getElementById('resRate').innerText = "₹" + detectedData.rate.toFixed(2);
@@ -422,7 +436,7 @@ function parseSpeechText(text) {
         document.getElementById('resRateConf').innerText = "From Master Catalog";
     }
 
-    // 5. Detect Tax / GST
+    // 6. Detect Tax / GST
     const taxMatch = lower.match(/(\d+)\s*%\s*(?:gst|tax)?/i) || lower.match(/(?:gst|tax)\s*(\d+)/i);
     if (taxMatch) {
         detectedData.taxRate = parseFloat(taxMatch[1]);
@@ -454,6 +468,7 @@ function applyToInvoice() {
         item_id: detectedData.itemId || '',
         item_name: detectedData.itemName || '',
         qty: detectedData.qty || 1,
+        unit: detectedData.unit || 'PCS',
         rate: detectedData.rate || 0,
         tax_rate: detectedData.taxRate || 0
     });
