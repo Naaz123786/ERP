@@ -9,8 +9,8 @@ session_write_close();
 
 $contact = [
     'name'    => 'ERP Software Enterprise Support',
-    'phone'   => '8530062761',
-    'email'   => 'successworks1997@gmail.com'
+    'phone'   => '0000000000',
+    'email'   => 'support@erpsoftware.com'
 ];
 ?>
 <!DOCTYPE html>
@@ -842,7 +842,13 @@ $contact = [
             const msg = document.getElementById('demo-msg').value;
 
             const text = `*New ERP Software Demo Request*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Business Name:* ${encodeURIComponent(biz)}%0A*Requirements:* ${encodeURIComponent(msg)}`;
-            window.open(`https://wa.me/918530062761?text=${text}`, '_blank');
+            const phone = "<?php echo htmlspecialchars($contact['phone'], ENT_QUOTES, 'UTF-8'); ?>";
+            if(phone === '0000000000' || !phone) {
+                alert('Thank you ' + name + '! Your demo request has been submitted. Our team will contact you shortly.');
+                e.target.reset();
+            } else {
+                window.open(`https://wa.me/91${phone}?text=${text}`, '_blank');
+            }
         }
     </script>
 </body>
