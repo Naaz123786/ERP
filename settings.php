@@ -103,241 +103,294 @@ $indianStates = [
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Company & System Settings | ERP SOFTWARE v4.0 PRO</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Company & System Settings — ERP SOFTWARE v4.0 PRO</title>
+    <link href="theme.css?v=<?php echo time(); ?>" rel="stylesheet">
+    <link href="app-layout.css?v=<?php echo time(); ?>" rel="stylesheet">
     <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --bg-slate: #f8fafc;
-            --card-bg: #ffffff;
-            --text-dark: #0f172a;
-            --border-color: #e2e8f0;
-        }
-        body {
-            background-color: var(--bg-slate);
-            color: var(--text-dark);
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-        .main-wrapper {
-            display: flex;
-            min-height: 100vh;
-        }
-        .content-area {
-            flex: 1;
-            padding: 30px;
-            max-width: 1200px;
+        .modal-overlay { display: none !important; }
+        .modal-overlay.open { display: flex !important; }
+
+        .settings-wrapper {
+            max-width: 960px;
             margin: 0 auto;
+            padding: 24px;
         }
         .settings-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            padding: 28px;
-            margin-bottom: 24px;
-        }
-        .settings-header {
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 16px;
-            margin-bottom: 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo-preview-box {
-            width: 140px;
-            height: 90px;
-            border: 2px dashed #cbd5e1;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            background: #f8fafc;
-        }
-        .logo-preview-box img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-        .ai-feature-pill {
-            background: linear-gradient(135deg, #eff6ff, #e0e7ff);
-            border: 1px solid #c7d2fe;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: 12px;
-            padding: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .settings-card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-group-full {
+            grid-column: span 2;
+        }
+        .form-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        .form-control-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13.5px;
+            color: #1e293b;
+            background: #fff;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+        .form-control-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .logo-upload-wrap {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px dashed #cbd5e1;
+        }
+        .logo-preview-img {
+            width: 120px;
+            height: 80px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            padding: 4px;
+        }
+        .ai-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 14px;
+        }
+        .ai-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .alert-banner {
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .alert-success { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+        .alert-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+        .btn-save-submit {
+            background: #2563eb;
+            color: #fff;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 28px;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+            transition: all 0.2s;
+        }
+        .btn-save-submit:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .form-grid, .ai-grid { grid-template-columns: 1fr; }
+            .form-group-full { grid-column: span 1; }
         }
     </style>
 </head>
 <body>
 
-<div class="main-wrapper">
-    <?php if (file_exists('includes/sidebar.php')) include 'includes/sidebar.php'; ?>
+<div class="app">
+    <?php include 'includes/sidebar.php'; ?>
 
-    <div class="content-area">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
-                <a href="dashboard.php" class="text-decoration-none text-secondary small fw-bold"><i class="fas fa-arrow-left me-1"></i> Back to Dashboard</a>
-                <h2 class="fw-bold mt-1 mb-0"><i class="fas fa-sliders-h text-primary me-2"></i> Company & System Settings</h2>
-                <p class="text-muted mb-0">Manage your business profile, GST details, branding logo, and AI engine preferences</p>
-            </div>
-            <div>
-                <span class="badge bg-primary px-3 py-2 rounded-pill"><i class="fas fa-check-circle me-1"></i> ERP SOFTWARE v4.0 PRO</span>
+    <div class="main">
+        <div class="topbar">
+            <div class="topbar-title">Settings &gt; Company & System Settings</div>
+            <div class="topbar-actions">
+                <a href="dashboard.php" class="btn btn-outline" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">← Back to Dashboard</a>
             </div>
         </div>
 
-        <?php if (!empty($message)): ?>
-            <div class="alert alert-<?php echo $messageType; ?> alert-dismissible fade show fw-semibold" role="alert">
-                <i class="fas <?php echo $messageType === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'; ?> me-2"></i>
-                <?php echo htmlspecialchars($message); ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        <?php endif; ?>
+        <div class="content" style="padding:0;">
+            <div class="settings-wrapper">
 
-        <form action="settings.php" method="POST" enctype="multipart/form-data">
-            <!-- 🏢 COMPANY PROFILE CARD -->
-            <div class="settings-card">
-                <div class="settings-header">
-                    <h4 class="fw-bold mb-0 text-primary"><i class="fas fa-building me-2"></i> Business Profile & Contact Details</h4>
-                    <span class="text-muted small">Company ID: #<?php echo $company_id; ?></span>
-                </div>
-
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label fw-bold">Company / Business Name <span class="text-danger">*</span></label>
-                        <input type="text" name="company_name" class="form-control" value="<?php echo htmlspecialchars($comp['company_name'] ?? ''); ?>" required>
+                <?php if (!empty($message)): ?>
+                    <div class="alert-banner alert-<?php echo $messageType; ?>">
+                        <?php echo htmlspecialchars($message); ?>
                     </div>
+                <?php endif; ?>
 
-                    <div class="col-md-6">
-                        <label class="form-label fw-bold">Business Category / Type</label>
-                        <input type="text" name="business_type" class="form-control" placeholder="e.g. Retail, Wholesale, Manufacturing, Electronics" value="<?php echo htmlspecialchars($comp['business_type'] ?? ''); ?>">
-                    </div>
+                <form action="settings.php" method="POST" enctype="multipart/form-data">
+                    
+                    <!-- 🏢 BUSINESS PROFILE CARD -->
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <span>🏢 Business Profile & Contact Details</span>
+                            <span style="font-size:12px; font-weight:600; color:#64748b;">Company ID: #<?php echo $company_id; ?></span>
+                        </div>
 
-                    <div class="col-md-6">
-                        <label class="form-label fw-bold">Phone Number</label>
-                        <input type="text" name="phone_number" class="form-control" value="<?php echo htmlspecialchars($comp['phone_number'] ?? ''); ?>">
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label fw-bold">Official Email Address</label>
-                        <input type="email" name="email" class="form-control" placeholder="support@yourcompany.com" value="<?php echo htmlspecialchars($comp['email'] ?? ''); ?>">
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label fw-bold">GSTIN (GST Number)</label>
-                        <input type="text" name="gstin" class="form-control text-uppercase" placeholder="22AAAAA0000A1Z5" value="<?php echo htmlspecialchars($comp['gstin'] ?? ''); ?>">
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label fw-bold">State of Supply</label>
-                        <select name="state" class="form-select">
-                            <option value="">-- Select State --</option>
-                            <?php foreach ($indianStates as $st): ?>
-                                <option value="<?php echo $st; ?>" <?php echo (isset($comp['state']) && $comp['state'] === $st) ? 'selected' : ''; ?>><?php echo $st; ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label fw-bold">Authorized Signatory Name</label>
-                        <input type="text" name="signatory_name" class="form-control" placeholder="Owner / Director Name for Bills" value="<?php echo htmlspecialchars($comp['signatory_name'] ?? ''); ?>">
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label fw-bold">Business Address</label>
-                        <textarea name="address" class="form-control" rows="2" placeholder="Full street address, city, and pincode"><?php echo htmlspecialchars($comp['address'] ?? ''); ?></textarea>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 🖼️ BRANDING & LOGO UPLOAD CARD -->
-            <div class="settings-card">
-                <div class="settings-header">
-                    <h4 class="fw-bold mb-0 text-primary"><i class="fas fa-image me-2"></i> Invoice Logo & Branding</h4>
-                    <span class="text-muted small">JPG, PNG, WEBP, SVG</span>
-                </div>
-
-                <div class="d-flex align-items-center gap-4">
-                    <div class="logo-preview-box">
-                        <?php if (!empty($comp['logo_path']) && file_exists($comp['logo_path'])): ?>
-                            <img src="<?php echo htmlspecialchars($comp['logo_path']); ?>" alt="Company Logo">
-                        <?php else: ?>
-                            <span class="text-muted small text-center"><i class="fas fa-image fa-2x mb-1 block"></i><br>No Logo</span>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="flex-grow-1">
-                        <label class="form-label fw-bold">Upload New Company Logo</label>
-                        <input type="file" name="company_logo" class="form-control mb-1" accept="image/*">
-                        <div class="form-text">Upload your business logo to automatically embed it on all printed sale invoices, proformas, and quotes.</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 🤖 AI & NEXT-GEN ENGINE STATUS CARD -->
-            <div class="settings-card">
-                <div class="settings-header">
-                    <h4 class="fw-bold mb-0 text-primary"><i class="fas fa-robot me-2"></i> Next-Gen AI & Cryptographic Features</h4>
-                    <span class="badge bg-success">All Engines Active</span>
-                </div>
-
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <div class="ai-feature-pill">
-                            <i class="fas fa-microphone-alt fa-2x text-primary"></i>
+                        <div class="form-grid">
                             <div>
-                                <h6 class="fw-bold mb-1">🎙️ AI Voice POS Assistant</h6>
-                                <p class="small text-muted mb-0">Web Speech API natural Hindi & English voice-to-invoice parser.</p>
+                                <label class="form-label">Company / Business Name <span style="color:#ef4444;">*</span></label>
+                                <input type="text" name="company_name" class="form-control-input" value="<?php echo htmlspecialchars($comp['company_name'] ?? ''); ?>" required>
+                            </div>
+
+                            <div>
+                                <label class="form-label">Business Category / Type</label>
+                                <input type="text" name="business_type" class="form-control-input" placeholder="e.g. Manufacturing, Retail, Wholesale" value="<?php echo htmlspecialchars($comp['business_type'] ?? ''); ?>">
+                            </div>
+
+                            <div>
+                                <label class="form-label">Phone Number</label>
+                                <input type="text" name="phone_number" class="form-control-input" value="<?php echo htmlspecialchars($comp['phone_number'] ?? ''); ?>">
+                            </div>
+
+                            <div>
+                                <label class="form-label">Official Email Address</label>
+                                <input type="email" name="email" class="form-control-input" placeholder="support@yourcompany.com" value="<?php echo htmlspecialchars($comp['email'] ?? ''); ?>">
+                            </div>
+
+                            <div>
+                                <label class="form-label">GSTIN (GST Number)</label>
+                                <input type="text" name="gstin" class="form-control-input" style="text-transform:uppercase;" placeholder="22AAAAA0000A1Z5" value="<?php echo htmlspecialchars($comp['gstin'] ?? ''); ?>">
+                            </div>
+
+                            <div>
+                                <label class="form-label">State of Supply</label>
+                                <select name="state" class="form-control-input">
+                                    <option value="">-- Select State --</option>
+                                    <?php foreach ($indianStates as $st): ?>
+                                        <option value="<?php echo $st; ?>" <?php echo (isset($comp['state']) && $comp['state'] === $st) ? 'selected' : ''; ?>><?php echo $st; ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="form-label">Authorized Signatory Name</label>
+                                <input type="text" name="signatory_name" class="form-control-input" placeholder="Owner / Director Name for Bills" value="<?php echo htmlspecialchars($comp['signatory_name'] ?? ''); ?>">
+                            </div>
+
+                            <div class="form-group-full">
+                                <label class="form-label">Business Address</label>
+                                <textarea name="address" class="form-control-input" rows="2" placeholder="Full street address, city, and pincode"><?php echo htmlspecialchars($comp['address'] ?? ''); ?></textarea>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-md-6">
-                        <div class="ai-feature-pill">
-                            <i class="fas fa-shield-alt fa-2x text-danger"></i>
+                    <!-- 🖼️ BRANDING & LOGO CARD -->
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <span>🖼️ Invoice Logo & Branding</span>
+                            <span style="font-size:12px; font-weight:600; color:#64748b;">Supported: JPG, PNG, WEBP, SVG</span>
+                        </div>
+
+                        <div class="logo-upload-wrap">
                             <div>
-                                <h6 class="fw-bold mb-1">🛡️ AI Fraud & Anomaly Guard</h6>
-                                <p class="small text-muted mb-0">Pre-save scanner for discount abuse, price drops, and GPS spoofing.</p>
+                                <?php if (!empty($comp['logo_path']) && file_exists($comp['logo_path'])): ?>
+                                    <img src="<?php echo htmlspecialchars($comp['logo_path']); ?>" alt="Company Logo" class="logo-preview-img">
+                                <?php else: ?>
+                                    <div class="logo-preview-img" style="display:flex; align-items:center; justify-content:center; color:#94a3b8; font-size:11px; font-weight:700; text-align:center;">No Logo</div>
+                                <?php endif; ?>
+                            </div>
+
+                            <div style="flex:1;">
+                                <label class="form-label">Upload New Company Logo</label>
+                                <input type="file" name="company_logo" class="form-control-input" accept="image/*">
+                                <span style="font-size:11.5px; color:#64748b; margin-top:4px; display:block;">Your logo will automatically be printed on all invoices, proformas, quotations, and receipts.</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-md-6">
-                        <div class="ai-feature-pill">
-                            <i class="fas fa-link fa-2x text-success"></i>
-                            <div>
-                                <h6 class="fw-bold mb-1">🔐 SHA-256 Crypto Audit Ledger</h6>
-                                <p class="small text-muted mb-0">Zero-Trust blockchain chain ledger for audit-proof verification.</p>
+                    <!-- 🤖 NEXT-GEN AI FEATURES -->
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <span>🤖 Next-Gen AI & Security Safeguards</span>
+                            <span style="background:#dcfce7; color:#15803d; font-size:11px; font-weight:700; padding:2px 8px; border-radius:10px;">ALL ENGINES ACTIVE</span>
+                        </div>
+
+                        <div class="ai-grid">
+                            <div class="ai-box">
+                                <span style="font-size:24px;">🎙️</span>
+                                <div>
+                                    <strong style="display:block; font-size:13.5px; color:#0369a1;">AI Voice POS Assistant</strong>
+                                    <span style="font-size:12px; color:#0284c7;">Natural Hindi & English hands-free voice-to-invoice parser.</span>
+                                </div>
+                            </div>
+
+                            <div class="ai-box">
+                                <span style="font-size:24px;">🛡️</span>
+                                <div>
+                                    <strong style="display:block; font-size:13.5px; color:#0369a1;">AI Fraud & Anomaly Guard</strong>
+                                    <span style="font-size:12px; color:#0284c7;">Pre-save scanner for discount abuse and GPS spoofing.</span>
+                                </div>
+                            </div>
+
+                            <div class="ai-box">
+                                <span style="font-size:24px;">🔐</span>
+                                <div>
+                                    <strong style="display:block; font-size:13.5px; color:#0369a1;">SHA-256 Crypto Audit Ledger</strong>
+                                    <span style="font-size:12px; color:#0284c7;">Zero-Trust blockchain chain for audit-proof verification.</span>
+                                </div>
+                            </div>
+
+                            <div class="ai-box">
+                                <span style="font-size:24px;">🌿</span>
+                                <div>
+                                    <strong style="display:block; font-size:13.5px; color:#0369a1;">ESG Carbon Footprint Meter</strong>
+                                    <span style="font-size:12px; color:#0284c7;">Calculates itemized CO2 footprint and eco offset metrics.</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-md-6">
-                        <div class="ai-feature-pill">
-                            <i class="fas fa-leaf fa-2x text-warning"></i>
-                            <div>
-                                <h6 class="fw-bold mb-1">🌿 ESG Carbon Footprint Meter</h6>
-                                <p class="small text-muted mb-0">Calculates CO2 metrics and appends eco sustainability badges.</p>
-                            </div>
-                        </div>
+                    <div style="display:flex; justify-content:flex-end; gap:12px;">
+                        <a href="dashboard.php" class="btn btn-outline" style="text-decoration:none; padding:12px 24px; font-weight:600;">Cancel</a>
+                        <button type="submit" class="btn-save-submit">💾 Save Company Settings</button>
                     </div>
-                </div>
+
+                </form>
+
             </div>
-
-            <div class="d-flex justify-content-end gap-3 mt-4">
-                <a href="dashboard.php" class="btn btn-outline-secondary px-4 fw-bold">Cancel</a>
-                <button type="submit" class="btn btn-primary px-5 fw-bold"><i class="fas fa-save me-2"></i> Save Settings</button>
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
