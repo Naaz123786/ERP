@@ -371,6 +371,15 @@ try {
 
     $pdo->commit();
 
+    // 6. Record SHA-256 Cryptographic Block into Audit Chain
+    try {
+        require_once __DIR__ . '/crypto_audit_ledger.php';
+        $ledger = new CryptoAuditLedger($pdo, $company_id);
+        $ledger->recordTransaction('SALE_INVOICE', $sale_id, $invoice_number, $invoice_date, $total_amount);
+    } catch (Exception $e) {
+        error_log("Crypto Audit Error: " . $e->getMessage());
+    }
+
     // 7. Redirect
     if ($formAction === 'print') {
         header("Location: invoice_print.php?id=" . $sale_id);

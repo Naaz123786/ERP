@@ -351,6 +351,10 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
             <i class="ph ph-caret-right chev" id="saleChevron" style="<?php echo $activePage=='sale'?'transform:rotate(90deg);':''; ?>"></i>
         </div>
         <div class="sb-sub" id="saleSub" style="<?php echo $activePage=='sale' ? 'display:block;' : 'display:none;'; ?>">
+            <div class="sb-sub-item <?php echo ($currentPage=='ai_voice_billing.php') ? 'active' : ''; ?>" onclick="window.location.href='ai_voice_billing.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; background:rgba(99,102,241,0.1); color:#6366f1; font-weight:700;">
+                <div style="color:inherit;flex:1;">🎙️ AI Voice POS Assistant</div>
+                <span class="badge" style="background:#6366f1; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">AI</span>
+            </div>
             <div class="sb-sub-item <?php echo ($currentPage=='sales_list.php' || $currentPage=='sale_invoice_new.php') ? 'active' : ''; ?>" onclick="window.location.href='sales_list.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Sale Invoices</div>
                 <a href="sale_invoice_new.php" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>

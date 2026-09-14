@@ -579,7 +579,8 @@ $indianStates = [
     <div class="main">
         <div class="topbar">
             <div class="topbar-title">Sale &gt; <?php echo $editMode ? 'Edit Invoice' : 'New Invoice'; ?></div>
-            <div class="topbar-actions">
+            <div class="topbar-actions" style="display:flex;gap:10px;">
+                <a href="ai_voice_billing.php" class="btn" style="background:linear-gradient(135deg, #6366f1, #a855f7); border:none; color:white; font-weight:700; border-radius:6px; padding:6px 14px; text-decoration:none;"><i class="fas fa-microphone me-1"></i> 🎙️ AI Voice POS Assistant</a>
                 <a href="sales_list.php" class="btn btn-outline">← Back to List</a>
             </div>
         </div>
