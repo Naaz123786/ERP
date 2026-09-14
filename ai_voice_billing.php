@@ -283,6 +283,7 @@ let isListening = false;
 let detectedData = {
     partyId: null,
     partyName: '',
+    phone: '',
     itemId: null,
     itemName: '',
     qty: 1,
@@ -351,6 +352,17 @@ function parseManualText() {
 function parseSpeechText(text) {
     const lower = text.toLowerCase();
     
+    // 0. Extract Phone Number first (10-12 digits) so it doesn't pollute quantity or rate
+    let phoneMatch = lower.match(/(?:phone|mobile|number|nuber|no|num)?\s*([6-9]\d{9}|\d{10,12})/i);
+    if (phoneMatch) {
+        detectedData.phone = phoneMatch[1];
+    } else {
+        detectedData.phone = '';
+    }
+
+    // Mask out 10+ digit numbers from text copy used for Qty/Rate extraction
+    const textWithoutPhone = lower.replace(/\b\d{10,12}\b/g, '');
+
     // 1. Detect Customer / Party Name
     let matchedParty = null;
     for (let p of knownParties) {
@@ -363,13 +375,16 @@ function parseSpeechText(text) {
     if (matchedParty) {
         detectedData.partyId = matchedParty.id;
         detectedData.partyName = matchedParty.party_name;
+        if (matchedParty.phone_number) detectedData.phone = matchedParty.phone_number;
         document.getElementById('resParty').innerText = matchedParty.party_name;
         document.getElementById('resPartyConf').innerText = "Matched Party Database";
     } else {
-        const partyMatch = lower.match(/(?:to|for|customer|party)\s+([a-z0-9\s]+?)(?=\s+(?:item|quantity|qty|rate|price|per|gst|tax|\d+)|$)/i);
+        const partyMatch = lower.match(/(?:name|customer\s*name|party\s*name|customer|party|to|for)\s+([a-z0-9\s]+?)(?=\s+(?:and|nuber|number|phone|mobile|item|qty|quantity|rate|price|per|gst|tax|\d{10})|$)/i);
         if (partyMatch && partyMatch[1].trim()) {
-            detectedData.partyName = partyMatch[1].trim();
-            document.getElementById('resParty').innerText = partyMatch[1].trim() + " (Unregistered)";
+            let pName = partyMatch[1].trim();
+            pName = pName.replace(/^(demo|test)\s+and$/i, '$1');
+            detectedData.partyName = pName;
+            document.getElementById('resParty').innerText = pName + " (Unregistered)";
             document.getElementById('resPartyConf').innerText = "NLP Extracted";
         }
     }
@@ -392,7 +407,7 @@ function parseSpeechText(text) {
         document.getElementById('resItem').innerText = matchedItem.item_name;
         document.getElementById('resItemConf').innerText = "Matched Catalog Item";
     } else {
-        const itemMatch = lower.match(/(?:item|product|sell|sale)\s+([a-z0-9\s]+?)(?=\s+(?:quantity|qty|rate|price|per|unit|\d+)|$)/i);
+        const itemMatch = lower.match(/(?:item\s*name|item|product|sell|sale)\s+([a-z0-9\s]+?)(?=\s+(?:quantity|qty|\d+\s*(?:qty|qtr|pcs|unit|kg|box|bag)|rate|price|per|cost)|$)/i);
         if (itemMatch && itemMatch[1].trim()) {
             detectedData.itemName = itemMatch[1].trim();
             document.getElementById('resItem').innerText = itemMatch[1].trim();
@@ -405,10 +420,10 @@ function parseSpeechText(text) {
     }
 
     // 3. Detect Unit (e.g. qtr, kg, pcs, box, bag, ltr, meter, unit)
-    const unitMatch = lower.match(/(?:unit|per|in)?\s*(qtr|ltr|kg|pcs|pc|piece|pieces|box|boxes|bag|bags|meter|mtr|sqft|pkt|packet|units|unit|nos)/i);
+    const unitMatch = lower.match(/(?:unit|per|in)?\s*(qtr|ltr|kg|pcs|pc|piece|pieces|box|boxes|bag|bags|meter|mtr|sqft|pkt|packet|units|unit|unity|nos)/i);
     if (unitMatch) {
         let uStr = unitMatch[1].toUpperCase();
-        if (uStr === 'PC' || uStr === 'PIECE' || uStr === 'PIECES' || uStr === 'UNITS' || uStr === 'UNIT' || uStr === 'NOS') uStr = 'PCS';
+        if (uStr === 'PC' || uStr === 'PIECE' || uStr === 'PIECES' || uStr === 'UNITS' || uStr === 'UNIT' || uStr === 'UNITY' || uStr === 'NOS') uStr = 'PCS';
         if (uStr === 'BOXES') uStr = 'BOX';
         if (uStr === 'BAGS') uStr = 'BAG';
         detectedData.unit = uStr;
@@ -416,17 +431,20 @@ function parseSpeechText(text) {
         detectedData.unit = 'PCS';
     }
 
-    // 4. Detect Quantity (e.g. quantity 100, qty 100, 100 qtr, 100 pcs)
-    const qtyMatch = lower.match(/(?:quantity|qty|count|num|number)?\s*(\d+(?:\.\d+)?)\s*(?:bag|bags|kg|pc|pcs|piece|pieces|unit|units|box|boxes|qtr|ltr|nos)?/i);
+    // 4. Detect Quantity (using textWithoutPhone to ignore 10-digit mobile numbers)
+    const qtyMatch = textWithoutPhone.match(/(\d+(?:\.\d+)?)\s*(?:qty|quantity|qtr|pcs|pc|piece|pieces|unit|units|box|boxes|bag|bags|nos)/i) 
+                  || textWithoutPhone.match(/(?:quantity|qty|count|num|number)\s*(\d+(?:\.\d+)?)/i);
     if (qtyMatch) {
         detectedData.qty = parseFloat(qtyMatch[1]);
-        document.getElementById('resQty').innerText = detectedData.qty + " " + detectedData.unit;
-        document.getElementById('resQtyConf').innerText = "Extracted Number";
+    } else {
+        detectedData.qty = 1;
     }
+    document.getElementById('resQty').innerText = detectedData.qty + " " + detectedData.unit;
+    document.getElementById('resQtyConf').innerText = "Extracted Number";
 
-    // 5. Detect Price / Rate (e.g. per unit 100, per unity 100, rate 100, price 100, 100 each, 100 per unit, at 100, @ 100)
-    const rateMatch = lower.match(/(?:rate|price|per\s*unit|per\s*unity|unity|unit|each|me|par|@|at|\/unit|\/pc)\s*(\d+(?:\.\d+)?)/i) 
-                   || lower.match(/(\d+(?:\.\d+)?)\s*(?:rupee|rupees|rs|inr|per\s*unit|each)/i);
+    // 5. Detect Price / Rate (using textWithoutPhone)
+    const rateMatch = textWithoutPhone.match(/(?:rate|price|per\s*unit|per\s*unity|unity|unit|cost|@|at|\/unit|\/pc)\s*(\d+(?:\.\d+)?)/i) 
+                   || textWithoutPhone.match(/(\d+(?:\.\d+)?)\s*(?:rupess|rupees|rs|inr|per\s*unit|each)/i);
     if (rateMatch) {
         detectedData.rate = parseFloat(rateMatch[1]);
         document.getElementById('resRate').innerText = "₹" + detectedData.rate.toFixed(2);
@@ -465,6 +483,7 @@ function applyToInvoice() {
         ai_voice: 1,
         party_id: detectedData.partyId || '',
         party_name: detectedData.partyName || '',
+        phone_no: detectedData.phone || '',
         item_id: detectedData.itemId || '',
         item_name: detectedData.itemName || '',
         qty: detectedData.qty || 1,

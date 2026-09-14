@@ -234,8 +234,8 @@ if (isset($_GET['ai_voice']) && (int)$_GET['ai_voice'] === 1) {
     $aiPartyId = !empty($_GET['party_id']) ? (int)$_GET['party_id'] : null;
     $aiPartyName = trim($_GET['party_name'] ?? '');
     
-    $aiPhone = '';
-    if ($aiPartyId > 0) {
+    $aiPhone = trim($_GET['phone_no'] ?? '');
+    if ($aiPartyId > 0 && empty($aiPhone)) {
         $stmtParty = $pdo->prepare("SELECT phone_number, party_name FROM parties WHERE id = ? AND company_id = ?");
         $stmtParty->execute([$aiPartyId, $company_id]);
         $pRes = $stmtParty->fetch(PDO::FETCH_ASSOC);
