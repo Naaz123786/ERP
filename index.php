@@ -8,13 +8,13 @@ if (isset($_SESSION['logged_in'])) {
 session_write_close();
 
 $contact = [
-    'name'    => 'ERP Software Support',
+    'name'    => 'ERP Software Enterprise Support',
     'phone'   => '8530062761',
     'email'   => 'successworks1997@gmail.com'
 ];
 ?>
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
 <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18424216908"></script>
@@ -52,6 +52,26 @@ $contact = [
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <!-- FontAwesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Plus Jakarta Sans -->
@@ -60,10 +80,20 @@ $contact = [
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     <style>
-        body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background-color: #0f172a; color: #f8fafc; overflow-x: hidden; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; overflow-x: hidden; transition: background-color 0.3s ease, color 0.3s ease; }
         
-        .bg-brand-dark { background-color: #0f172a; } 
-        .text-brand-dark { color: #0f172a; }
+        /* Dark / Light Theme Styles */
+        html.dark body { background-color: #090d16; color: #f8fafc; }
+        html:not(.dark) body { background-color: #f8fafc; color: #0f172a; }
+
+        html:not(.dark) .nav-glass {
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        html.dark .nav-glass {
+            background: rgba(9, 13, 22, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
         
         /* Ultra Modern Animated Gradient Logo */
         .logo-gradient {
@@ -78,15 +108,16 @@ $contact = [
 
         /* Glassmorphism Navigation */
         .nav-glass {
-            background: rgba(15, 23, 42, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         /* Subtle Hero Glow */
-        .hero-glow {
-            background: radial-gradient(circle at 50% 30%, rgba(59, 130, 246, 0.15) 0%, rgba(99, 102, 241, 0.05) 50%, transparent 80%);
+        html.dark .hero-glow {
+            background: radial-gradient(circle at 50% 30%, rgba(59, 130, 246, 0.18) 0%, rgba(99, 102, 241, 0.06) 50%, transparent 80%);
+        }
+        html:not(.dark) .hero-glow {
+            background: radial-gradient(circle at 50% 30%, rgba(59, 130, 246, 0.12) 0%, rgba(99, 102, 241, 0.04) 50%, transparent 80%);
         }
 
         /* Entrance Animations */
@@ -105,7 +136,6 @@ $contact = [
         }
         .feature-card:hover {
             transform: translateY(-6px);
-            border-color: rgba(59, 130, 246, 0.4);
             box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.3);
         }
 
@@ -118,6 +148,13 @@ $contact = [
             box-shadow: 0 20px 35px -10px rgba(59, 130, 246, 0.25);
         }
 
+        /* AI Glowing Particle Ring */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .animate-float { animation: floatSlow 6s ease-in-out infinite; }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
@@ -126,6 +163,9 @@ $contact = [
     </style>
 </head>
 <body class="antialiased">
+
+    <!-- AI ANIMATED BACKGROUND CANVAS -->
+    <canvas id="aiCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-40 dark:opacity-50 transition-opacity duration-300"></canvas>
 
     <!-- ==================== HEADER / NAVIGATION ==================== -->
     <nav class="nav-glass fixed w-full top-0 z-50 transition-all duration-300">
@@ -141,19 +181,24 @@ $contact = [
             </div>
 
             <!-- Quick Nav Links -->
-            <div class="hidden lg:flex items-center gap-8 text-[14px] font-semibold text-slate-300">
-                <a href="#features" class="hover:text-blue-400 transition">Features</a>
-                <a href="#ai-modules" class="hover:text-blue-400 transition flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span> AI Automation</a>
-                <a href="#dashboard" class="hover:text-blue-400 transition">Live Demo</a>
-                <a href="#pricing" class="hover:text-blue-400 transition">Pricing</a>
-                <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+            <div class="hidden lg:flex items-center gap-8 text-[14px] font-semibold text-slate-600 dark:text-slate-300">
+                <a href="#features" class="hover:text-blue-500 transition">Features</a>
+                <a href="#ai-modules" class="hover:text-blue-500 transition flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span> AI Automation</a>
+                <a href="#dashboard" class="hover:text-blue-500 transition">Live Demo</a>
+                <a href="#pricing" class="hover:text-blue-500 transition">Pricing</a>
+                <a href="#contact" class="hover:text-blue-500 transition">Contact</a>
             </div>
 
             <div class="flex items-center gap-3">
-                <a href="login.php" class="px-5 py-2.5 border border-slate-700 text-slate-200 font-bold rounded-xl hover:bg-slate-800 hover:text-white transition text-xs sm:text-sm whitespace-nowrap">
-                    <i class="fa-solid fa-right-to-bracket mr-1.5 text-blue-400"></i> Login
+                <!-- LIGHT / DARK MODE TOGGLE SWITCH -->
+                <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Light Dark Theme" class="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-amber-400 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-lg hover:scale-105 transition">
+                    <i id="themeIcon" class="fa-solid fa-moon"></i>
+                </button>
+
+                <a href="login.php" class="px-4 sm:px-5 py-2.5 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition text-xs sm:text-sm whitespace-nowrap">
+                    <i class="fa-solid fa-right-to-bracket mr-1.5 text-blue-500"></i> Login
                 </a>
-                <a href="select_business_type.php" class="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold rounded-xl hover:from-blue-500 hover:to-indigo-500 transition text-xs sm:text-sm shadow-lg shadow-blue-600/30 whitespace-nowrap">
+                <a href="select_business_type.php" class="px-4 sm:px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold rounded-xl hover:from-blue-500 hover:to-indigo-500 transition text-xs sm:text-sm shadow-lg shadow-blue-600/30 whitespace-nowrap">
                     Start Free Trial <i class="fa-solid fa-rocket ml-1.5"></i>
                 </a>
             </div>
@@ -161,20 +206,20 @@ $contact = [
     </nav>
 
     <!-- ==================== HERO SECTION ==================== -->
-    <header class="hero-glow pt-32 pb-20 lg:pt-44 lg:pb-32 relative overflow-hidden min-h-[90vh] flex items-center">
+    <header class="hero-glow pt-32 pb-20 lg:pt-44 lg:pb-32 relative overflow-hidden min-h-[90vh] flex items-center z-10">
         <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center justify-between gap-12 w-full relative z-10">
             
             <div class="lg:w-7/12 flex flex-col justify-center animate-entrance delay-100">
-                <div class="inline-flex items-center gap-2 bg-slate-800/90 border border-blue-500/30 text-blue-400 text-xs font-bold px-4 py-2 rounded-full shadow-lg mb-6 w-max backdrop-blur">
+                <div class="inline-flex items-center gap-2 bg-blue-500/10 dark:bg-slate-800/90 border border-blue-500/30 text-blue-600 dark:text-blue-400 text-xs font-bold px-4 py-2 rounded-full shadow-lg mb-6 w-max backdrop-blur">
                     <i class="fa-solid fa-bolt-lightning text-amber-400"></i> Next-Gen Enterprise Billing & Production Engine
                 </div>
 
-                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-tight mb-6 tracking-tight">
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-900 dark:text-white leading-tight mb-6 tracking-tight">
                     Smart ERP Software <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-sky-400">Built for Growth.</span>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-indigo-500 to-sky-400">Built for Growth.</span>
                 </h1>
                 
-                <p class="text-slate-300 text-lg sm:text-xl mb-8 leading-relaxed max-w-2xl font-normal">
+                <p class="text-slate-600 dark:text-slate-300 text-lg sm:text-xl mb-8 leading-relaxed max-w-2xl font-normal">
                     Unify your entire business operations in one powerful platform: <b>GST Invoicing, Multi-Warehouse Inventory, Production BOM, Live GPS Salesmen Tracking</b>, and AI-powered Financial Fraud Protection.
                 </p>
                 
@@ -183,41 +228,41 @@ $contact = [
                         Start 10-Day Free Trial <i class="fa-solid fa-arrow-right"></i>
                     </a>
                     
-                    <a href="#dashboard" class="px-8 py-4 bg-slate-800/80 border border-slate-700 text-slate-200 font-bold rounded-2xl text-base hover:bg-slate-700/80 transition text-center flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-circle-play text-blue-400"></i> Watch Live Demo
+                    <a href="#dashboard" class="px-8 py-4 bg-slate-200 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold rounded-2xl text-base hover:bg-slate-300 dark:hover:bg-slate-700/80 transition text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-play text-blue-500"></i> Watch Live Demo
                     </a>
                 </div>
 
                 <!-- Metrics & Badges -->
-                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-800 max-w-xl">
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200 dark:border-slate-800 max-w-xl">
                     <div>
-                        <div class="text-2xl sm:text-3xl font-black text-white">10,000+</div>
-                        <div class="text-xs text-slate-400 font-semibold mt-1">Active Companies</div>
+                        <div class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">10,000+</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-1">Active Companies</div>
                     </div>
                     <div>
-                        <div class="text-2xl sm:text-3xl font-black text-blue-400">99.99%</div>
-                        <div class="text-xs text-slate-400 font-semibold mt-1">Cloud Uptime</div>
+                        <div class="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400">99.99%</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-1">Cloud Uptime</div>
                     </div>
                     <div>
-                        <div class="text-2xl sm:text-3xl font-black text-indigo-400">₹500Cr+</div>
-                        <div class="text-xs text-slate-400 font-semibold mt-1">Billed Annually</div>
+                        <div class="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400">₹500Cr+</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-1">Billed Annually</div>
                     </div>
                 </div>
             </div>
 
             <!-- Hero Action Login/Register Card -->
             <div class="lg:w-5/12 w-full relative z-10 animate-entrance delay-300 flex justify-center lg:justify-end">
-                <div class="bg-slate-900/90 backdrop-blur-xl rounded-3xl p-8 border border-slate-800 shadow-2xl w-full max-w-[440px] relative">
+                <div class="bg-white dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-[440px] relative">
                     <div class="absolute -top-4 -right-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-[11px] font-black px-3.5 py-1 rounded-full uppercase tracking-wider shadow-lg">
                         10 Days Free Access
                     </div>
                     <div class="flex items-center gap-3 mb-6">
-                        <div class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center justify-center text-lg">
+                        <div class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-500 dark:text-blue-400 border border-blue-500/30 flex items-center justify-center text-lg">
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-white">Get Started Instantly</h3>
-                            <p class="text-xs text-slate-400">Zero credit card required for trial.</p>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Get Started Instantly</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Zero credit card required for trial.</p>
                         </div>
                     </div>
 
@@ -225,15 +270,15 @@ $contact = [
                         <a href="select_business_type.php" class="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-extrabold rounded-2xl flex items-center justify-center gap-3 shadow-lg shadow-blue-600/25 transition">
                             <i class="fa-solid fa-user-plus"></i> Create New Business Account
                         </a>
-                        <a href="login.php" class="w-full py-4 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold rounded-2xl flex items-center justify-center gap-3 transition">
-                            <i class="fa-solid fa-right-to-bracket text-blue-400"></i> Login to Existing Workspace
+                        <a href="login.php" class="w-full py-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold rounded-2xl flex items-center justify-center gap-3 transition">
+                            <i class="fa-solid fa-right-to-bracket text-blue-500"></i> Login to Existing Workspace
                         </a>
                     </div>
 
-                    <div class="flex items-center justify-between text-xs text-slate-400 pt-4 border-t border-slate-800">
-                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-green-400"></i> GST Ready</span>
-                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-green-400"></i> E-Invoicing API</span>
-                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-green-400"></i> PWA App</span>
+                    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-4 border-t border-slate-200 dark:border-slate-800">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-green-500"></i> GST Ready</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-green-500"></i> E-Invoicing API</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check text-green-500"></i> PWA App</span>
                     </div>
                 </div>
             </div>
@@ -241,104 +286,104 @@ $contact = [
     </header>
 
     <!-- ==================== CORE MODULES BENTO GRID ==================== -->
-    <section id="features" class="py-24 bg-slate-950 border-t border-slate-800">
+    <section id="features" class="py-24 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 relative z-10">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16">
-                <span class="bg-indigo-500/20 text-indigo-400 text-xs font-bold px-4 py-1.5 rounded-full border border-indigo-500/30 uppercase tracking-widest inline-block mb-3">
+                <span class="bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-bold px-4 py-1.5 rounded-full border border-indigo-500/30 uppercase tracking-widest inline-block mb-3">
                     Complete Enterprise Stack
                 </span>
-                <h2 class="text-3xl sm:text-5xl font-black text-white mb-4">All Your Business Modules in One ERP</h2>
-                <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">Seamlessly connected modules ensuring 100% data sync between sales, stock, accounting, and field teams.</p>
+                <h2 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white mb-4">All Your Business Modules in One ERP</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">Seamlessly connected modules ensuring 100% data sync between sales, stock, accounting, and field teams.</p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Module 1: Sales & POS -->
-                <div class="feature-card bg-slate-900 p-8 rounded-3xl border border-slate-800 flex flex-col justify-between">
+                <!-- Module 1 -->
+                <div class="feature-card bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-sm">
                     <div>
-                        <div class="w-14 h-14 bg-blue-600/20 text-blue-400 border border-blue-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <div class="w-14 h-14 bg-blue-600/20 text-blue-600 dark:text-blue-400 border border-blue-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6">
                             <i class="fa-solid fa-cash-register"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-white mb-3">Sales & POS Billing</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Ultra-fast GST sale invoices, proforma quotes, delivery challans, and credit notes with HSN code auto-search.</p>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Sales & POS Billing</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Ultra-fast GST sale invoices, proforma quotes, delivery challans, and credit notes with HSN code auto-search.</p>
                     </div>
-                    <ul class="space-y-2.5 text-xs font-semibold text-slate-300 pt-4 border-t border-slate-800/80">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-400"></i> E-Way & E-Invoice Integration</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-400"></i> WhatsApp Bill Sharing & Thermal Printing</li>
+                    <ul class="space-y-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 pt-4 border-t border-slate-200 dark:border-slate-800/80">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-500"></i> E-Way & E-Invoice Integration</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-blue-500"></i> WhatsApp Bill Sharing & Thermal Printing</li>
                     </ul>
                 </div>
 
-                <!-- Module 2: Manufacturing BOM -->
-                <div class="feature-card bg-slate-900 p-8 rounded-3xl border border-slate-800 flex flex-col justify-between">
+                <!-- Module 2 -->
+                <div class="feature-card bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-sm">
                     <div>
-                        <div class="w-14 h-14 bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <div class="w-14 h-14 bg-indigo-600/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6">
                             <i class="fa-solid fa-industry"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-white mb-3">Manufacturing & BOM</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Manage multi-stage production lines, Bill of Materials (BOM), raw material depletion, and finished goods costing.</p>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Manufacturing & BOM</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Manage multi-stage production lines, Bill of Materials (BOM), raw material depletion, and finished goods costing.</p>
                     </div>
-                    <ul class="space-y-2.5 text-xs font-semibold text-slate-300 pt-4 border-t border-slate-800/80">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-400"></i> Automatic Raw Material Deduction</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-400"></i> Product Unit Cost Calculator</li>
+                    <ul class="space-y-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 pt-4 border-t border-slate-200 dark:border-slate-800/80">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-500"></i> Automatic Raw Material Deduction</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-500"></i> Product Unit Cost Calculator</li>
                     </ul>
                 </div>
 
-                <!-- Module 3: GPS Salesman Tracking -->
-                <div class="feature-card bg-slate-900 p-8 rounded-3xl border border-slate-800 flex flex-col justify-between">
+                <!-- Module 3 -->
+                <div class="feature-card bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-sm">
                     <div>
-                        <div class="w-14 h-14 bg-purple-600/20 text-purple-400 border border-purple-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <div class="w-14 h-14 bg-purple-600/20 text-purple-600 dark:text-purple-400 border border-purple-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6">
                             <i class="fa-solid fa-location-dot"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-white mb-3">GPS Salesman Tracking</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Track field salesmen live on GPS map, monitor route history, daily order collection, and salesman attendance.</p>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">GPS Salesman Tracking</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Track field salesmen live on GPS map, monitor route history, daily order collection, and salesman attendance.</p>
                     </div>
-                    <ul class="space-y-2.5 text-xs font-semibold text-slate-300 pt-4 border-t border-slate-800/80">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-400"></i> Live GPS Location Map</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-400"></i> Salesman Mobile App Portal</li>
+                    <ul class="space-y-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 pt-4 border-t border-slate-200 dark:border-slate-800/80">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-500"></i> Live GPS Location Map</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-500"></i> Salesman Mobile App Portal</li>
                     </ul>
                 </div>
 
-                <!-- Module 4: Purchase & Expenses -->
-                <div class="feature-card bg-slate-900 p-8 rounded-3xl border border-slate-800 flex flex-col justify-between">
+                <!-- Module 4 -->
+                <div class="feature-card bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-sm">
                     <div>
-                        <div class="w-14 h-14 bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <div class="w-14 h-14 bg-emerald-600/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6">
                             <i class="fa-solid fa-boxes-packing"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-white mb-3">Purchase & Vendor Management</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Log vendor purchase bills, purchase orders, debit notes, and track operational expenditure by category.</p>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Purchase & Vendor</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Log vendor purchase bills, purchase orders, debit notes, and track operational expenditure by category.</p>
                     </div>
-                    <ul class="space-y-2.5 text-xs font-semibold text-slate-300 pt-4 border-t border-slate-800/80">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Vendor Ledger Reconciliation</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Vyapar / Excel Bulk Importer</li>
+                    <ul class="space-y-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 pt-4 border-t border-slate-200 dark:border-slate-800/80">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Vendor Ledger Reconciliation</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Vyapar / Excel Bulk Importer</li>
                     </ul>
                 </div>
 
-                <!-- Module 5: Banking & Cash Flow -->
-                <div class="feature-card bg-slate-900 p-8 rounded-3xl border border-slate-800 flex flex-col justify-between">
+                <!-- Module 5 -->
+                <div class="feature-card bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-sm">
                     <div>
-                        <div class="w-14 h-14 bg-sky-600/20 text-sky-400 border border-sky-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <div class="w-14 h-14 bg-sky-600/20 text-sky-600 dark:text-sky-400 border border-sky-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6">
                             <i class="fa-solid fa-building-columns"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-white mb-3">Cash & Bank Accounts</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Track cash-in-hand, multiple bank account ledgers, PDC cheques clearance, and business loan accounts.</p>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Cash & Bank Accounts</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Track cash-in-hand, multiple bank account ledgers, PDC cheques clearance, and business loan accounts.</p>
                     </div>
-                    <ul class="space-y-2.5 text-xs font-semibold text-slate-300 pt-4 border-t border-slate-800/80">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-sky-400"></i> Cheque Clearance Log</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-sky-400"></i> Real-time Cash Register Sync</li>
+                    <ul class="space-y-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 pt-4 border-t border-slate-200 dark:border-slate-800/80">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-sky-500"></i> Cheque Clearance Log</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-sky-500"></i> Real-time Cash Register Sync</li>
                     </ul>
                 </div>
 
-                <!-- Module 6: HR & Staff Payroll -->
-                <div class="feature-card bg-slate-900 p-8 rounded-3xl border border-slate-800 flex flex-col justify-between">
+                <!-- Module 6 -->
+                <div class="feature-card bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-sm">
                     <div>
-                        <div class="w-14 h-14 bg-amber-600/20 text-amber-400 border border-amber-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <div class="w-14 h-14 bg-amber-600/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 rounded-2xl flex items-center justify-center text-2xl mb-6">
                             <i class="fa-solid fa-users-gear"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-white mb-3">HR & Staff Payroll</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Manage employee profiles, daily attendance logs, salary payment calculations, and staff advance loans.</p>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">HR & Staff Payroll</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Manage employee profiles, daily attendance logs, salary payment calculations, and staff advance loans.</p>
                     </div>
-                    <ul class="space-y-2.5 text-xs font-semibold text-slate-300 pt-4 border-t border-slate-800/80">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> Daily Attendance Register</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> Salary Advance Deductions</li>
+                    <ul class="space-y-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 pt-4 border-t border-slate-200 dark:border-slate-800/80">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-500"></i> Daily Attendance Register</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-500"></i> Salary Advance Deductions</li>
                     </ul>
                 </div>
             </div>
@@ -346,7 +391,7 @@ $contact = [
     </section>
 
     <!-- ==================== NEXT-GEN AI FEATURES SECTION ==================== -->
-    <section id="ai-modules" class="py-24 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-hidden">
+    <section id="ai-modules" class="py-24 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-hidden z-10">
         <div class="max-w-7xl mx-auto px-6 relative z-10">
             <div class="text-center mb-16">
                 <span class="bg-blue-500/20 text-blue-400 text-xs font-bold px-4 py-1.5 rounded-full border border-blue-500/30 uppercase tracking-widest inline-block mb-3">
@@ -409,7 +454,7 @@ $contact = [
     </section>
 
     <!-- ==================== LIVE DASHBOARD PREVIEW SECTION ==================== -->
-    <section id="dashboard" class="py-24 bg-slate-950 border-t border-slate-800 overflow-hidden">
+    <section id="dashboard" class="py-24 bg-slate-950 border-t border-slate-800 overflow-hidden relative z-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-14">
                 <span class="bg-blue-500/20 text-blue-400 text-xs font-bold px-4 py-1.5 rounded-full border border-blue-500/30 uppercase tracking-widest inline-block mb-3">
@@ -438,46 +483,46 @@ $contact = [
     </section>
 
     <!-- ==================== PRICING SECTION ==================== -->
-    <section id="pricing" class="py-24 bg-slate-900 border-t border-slate-800">
+    <section id="pricing" class="py-24 bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 relative z-10">
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-14">
-                <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-4 py-1.5 rounded-full border border-emerald-500/30 uppercase tracking-widest inline-block mb-3">
+                <span class="bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold px-4 py-1.5 rounded-full border border-emerald-500/30 uppercase tracking-widest inline-block mb-3">
                     Transparent Plans
                 </span>
-                <h2 class="text-3xl sm:text-5xl font-black text-white mb-4">Transparent Pricing for Every Scale</h2>
-                <p class="text-slate-400 text-base sm:text-lg">Start with your 10-day full access free trial. Choose your plan when ready.</p>
+                <h2 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white mb-4">Transparent Pricing for Every Scale</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg">Start with your 10-day full access free trial. Choose your plan when ready.</p>
                 
                 <!-- Duration Switcher Tabs -->
-                <div class="inline-flex bg-slate-800 p-1.5 rounded-full mt-8 border border-slate-700 shadow-inner">
+                <div class="inline-flex bg-white dark:bg-slate-800 p-1.5 rounded-full mt-8 border border-slate-200 dark:border-slate-700 shadow-inner">
                     <button onclick="setPricingPlan('1')" id="btn-plan-1" class="px-7 py-2.5 rounded-full font-bold text-sm transition-all bg-blue-600 text-white shadow-md">1 Year</button>
-                    <button onclick="setPricingPlan('2')" id="btn-plan-2" class="px-7 py-2.5 rounded-full font-bold text-sm transition-all text-slate-400 hover:text-white">2 Years</button>
-                    <button onclick="setPricingPlan('3')" id="btn-plan-3" class="px-7 py-2.5 rounded-full font-bold text-sm transition-all text-slate-400 hover:text-white">3 Years</button>
+                    <button onclick="setPricingPlan('2')" id="btn-plan-2" class="px-7 py-2.5 rounded-full font-bold text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-white">2 Years</button>
+                    <button onclick="setPricingPlan('3')" id="btn-plan-3" class="px-7 py-2.5 rounded-full font-bold text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-white">3 Years</button>
                 </div>
             </div>
 
             <div class="space-y-5 max-w-4xl mx-auto">
-                <!-- Plan 1: Mobile Only -->
-                <div class="pricing-card bg-slate-950 rounded-3xl border border-slate-800 p-7 flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Plan 1 -->
+                <div class="pricing-card bg-white dark:bg-slate-950 rounded-3xl border border-slate-200 dark:border-slate-800 p-7 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
                     <div class="flex items-center gap-5 w-full md:w-auto">
-                        <div class="w-14 h-14 bg-blue-600/20 text-blue-400 border border-blue-500/30 rounded-2xl flex items-center justify-center text-2xl shrink-0">
+                        <div class="w-14 h-14 bg-blue-600/20 text-blue-600 dark:text-blue-400 border border-blue-500/30 rounded-2xl flex items-center justify-center text-2xl shrink-0">
                             <i class="fa-solid fa-mobile-screen-button"></i>
                         </div>
                         <div>
-                            <h3 class="text-2xl font-bold text-white">Mobile Only Plan</h3>
-                            <p class="text-slate-400 text-xs mt-1">For mobile cashiers and smartphone field sales.</p>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Mobile Only Plan</h3>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">For mobile cashiers and smartphone field sales.</p>
                         </div>
                     </div>
                     <div class="text-center md:text-right w-full md:w-auto">
-                        <div class="text-3xl font-black text-white" id="m1-price">₹ 1,499 <span class="text-xs font-normal text-slate-500 line-through" id="m1-strike">₹ 3,499</span></div>
-                        <div class="text-xs text-slate-400 mt-1" id="m1-desc">per year (plus GST) • <span class="text-emerald-400 font-bold" id="m1-save">Save ₹1</span></div>
+                        <div class="text-3xl font-black text-slate-900 dark:text-white" id="m1-price">₹ 1,499 <span class="text-xs font-normal text-slate-400 line-through" id="m1-strike">₹ 3,499</span></div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1" id="m1-desc">per year (plus GST) • <span class="text-emerald-500 font-bold" id="m1-save">Save ₹1</span></div>
                     </div>
-                    <a href="select_business_type.php" class="w-full md:w-auto px-7 py-3.5 text-center border-2 border-blue-500 text-blue-400 font-extrabold rounded-2xl hover:bg-blue-600 hover:text-white transition text-sm whitespace-nowrap">
+                    <a href="select_business_type.php" class="w-full md:w-auto px-7 py-3.5 text-center border-2 border-blue-500 text-blue-600 dark:text-blue-400 font-extrabold rounded-2xl hover:bg-blue-600 hover:text-white transition text-sm whitespace-nowrap">
                         Start Trial
                     </a>
                 </div>
 
-                <!-- Plan 2: Desktop + Mobile (Popular Choice) -->
-                <div class="pricing-card bg-slate-950 rounded-3xl border-2 border-blue-500 p-7 flex flex-col md:flex-row items-center justify-between gap-6 relative shadow-xl shadow-blue-500/10">
+                <!-- Plan 2 -->
+                <div class="pricing-card bg-white dark:bg-slate-950 rounded-3xl border-2 border-blue-500 p-7 flex flex-col md:flex-row items-center justify-between gap-6 relative shadow-xl shadow-blue-500/10">
                     <div class="absolute -top-3.5 left-8 bg-blue-600 text-white text-[11px] font-black px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">
                         ⭐ Most Popular Choice
                     </div>
@@ -486,36 +531,36 @@ $contact = [
                             <i class="fa-solid fa-laptop-code"></i>
                         </div>
                         <div>
-                            <h3 class="text-2xl font-bold text-white">Desktop + Mobile ERP</h3>
-                            <p class="text-slate-400 text-xs mt-1">Full web dashboard, multi-user role access, and printing.</p>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Desktop + Mobile ERP</h3>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">Full web dashboard, multi-user role access, and printing.</p>
                         </div>
                     </div>
                     <div class="text-center md:text-right w-full md:w-auto">
-                        <div class="text-3xl font-black text-white" id="m2-price">₹ 2,999 <span class="text-xs font-normal text-slate-500 line-through" id="m2-strike">₹ 5,999</span></div>
-                        <div class="text-xs text-slate-400 mt-1" id="m2-desc">per year (plus GST) • <span class="text-emerald-400 font-bold" id="m2-save">Save 9%</span></div>
+                        <div class="text-3xl font-black text-slate-900 dark:text-white" id="m2-price">₹ 2,999 <span class="text-xs font-normal text-slate-400 line-through" id="m2-strike">₹ 5,999</span></div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1" id="m2-desc">per year (plus GST) • <span class="text-emerald-500 font-bold" id="m2-save">Save 9%</span></div>
                     </div>
                     <a href="select_business_type.php" class="w-full md:w-auto px-8 py-3.5 text-center bg-blue-600 hover:bg-blue-500 text-white font-extrabold rounded-2xl transition text-sm shadow-lg shadow-blue-600/30 whitespace-nowrap">
                         Get Started
                     </a>
                 </div>
 
-                <!-- Plan 3: Platinum Enterprise -->
-                <div class="pricing-card bg-slate-950 rounded-3xl border border-amber-500/40 p-7 flex flex-col md:flex-row items-center justify-between gap-6 relative">
+                <!-- Plan 3 -->
+                <div class="pricing-card bg-white dark:bg-slate-950 rounded-3xl border border-amber-500/40 p-7 flex flex-col md:flex-row items-center justify-between gap-6 relative shadow-sm">
                     <div class="absolute -top-3.5 left-8 bg-amber-500 text-white text-[11px] font-black px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">
                         👑 Platinum Enterprise
                     </div>
                     <div class="flex items-center gap-5 w-full md:w-auto mt-2 md:mt-0">
-                        <div class="w-14 h-14 bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-2xl flex items-center justify-center text-2xl shrink-0">
+                        <div class="w-14 h-14 bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 rounded-2xl flex items-center justify-center text-2xl shrink-0">
                             <i class="fa-solid fa-crown"></i>
                         </div>
                         <div>
-                            <h3 class="text-2xl font-bold text-white">Platinum Suite</h3>
-                            <p class="text-slate-400 text-xs mt-1">E-Invoicing API, E-Way bills, AI Fraud Guard & WhatsApp Bot.</p>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Platinum Suite</h3>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">E-Invoicing API, E-Way bills, AI Fraud Guard & WhatsApp Bot.</p>
                         </div>
                     </div>
                     <div class="text-center md:text-right w-full md:w-auto">
-                        <div class="text-3xl font-black text-white" id="m3-price">₹ 5,382 <span class="text-xs font-normal text-slate-500 line-through" id="m3-strike">₹ 10,999</span></div>
-                        <div class="text-xs text-slate-400 mt-1" id="m3-desc">per year (plus GST) • <span class="text-emerald-400 font-bold" id="m3-save">Save 10%</span></div>
+                        <div class="text-3xl font-black text-slate-900 dark:text-white" id="m3-price">₹ 5,382 <span class="text-xs font-normal text-slate-400 line-through" id="m3-strike">₹ 10,999</span></div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1" id="m3-desc">per year (plus GST) • <span class="text-emerald-500 font-bold" id="m3-save">Save 10%</span></div>
                     </div>
                     <a href="select_business_type.php" class="w-full md:w-auto px-7 py-3.5 text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold rounded-2xl transition text-sm shadow-lg shadow-amber-500/20 whitespace-nowrap">
                         Upgrade Platinum
@@ -525,44 +570,77 @@ $contact = [
         </div>
     </section>
 
-    <!-- ==================== CONTACT SECTION ==================== -->
-    <section id="contact" class="py-24 bg-slate-950 border-t border-slate-800">
-        <div class="max-w-5xl mx-auto px-6 text-center">
-            <h2 class="text-4xl sm:text-5xl font-black text-white mb-4">Need Personalized Assistance?</h2>
-            <p class="text-slate-400 text-lg mb-12 max-w-2xl mx-auto">Connect directly with our ERP Software support team for live demo and setup support.</p>
+    <!-- ==================== UPGRADED CONTACT SECTION ==================== -->
+    <section id="contact" class="py-24 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 relative z-10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <span class="bg-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-bold px-4 py-1.5 rounded-full border border-blue-500/30 uppercase tracking-widest inline-block mb-3">
+                    24/7 Priority Support
+                </span>
+                <h2 class="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white mb-4">Contact ERP Software Support</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">Get in touch with our expert team for live product demo, custom enterprise setup, or onboarding help.</p>
+            </div>
             
-            <div class="flex flex-col md:flex-row justify-center items-center gap-6 bg-slate-900 p-8 rounded-3xl border border-slate-800 shadow-2xl">
-                <div class="flex items-center gap-4 text-left w-full md:w-auto">
-                    <div class="w-12 h-12 bg-blue-600/20 text-blue-400 rounded-2xl flex items-center justify-center text-xl border border-blue-500/30">
-                        <i class="fa-solid fa-phone"></i>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Phone Card -->
+                <div class="bg-slate-50 dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center text-center">
+                    <div class="w-14 h-14 bg-blue-600/20 text-blue-500 dark:text-blue-400 rounded-2xl flex items-center justify-center text-2xl border border-blue-500/30 mb-6">
+                        <i class="fa-solid fa-headset"></i>
                     </div>
-                    <div>
-                        <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Direct Phone Support</p>
-                        <p class="text-xl font-bold text-white mt-0.5"><a href="tel:+91<?php echo htmlspecialchars($contact['phone'], ENT_QUOTES, 'UTF-8'); ?>" class="hover:text-blue-400 transition"><?php echo htmlspecialchars($contact['phone']); ?></a></p>
-                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Direct Phone Support</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Call us anytime for urgent onboarding</p>
+                    <a href="tel:+91<?php echo htmlspecialchars($contact['phone'], ENT_QUOTES, 'UTF-8'); ?>" class="text-2xl font-black text-blue-600 dark:text-blue-400 hover:underline">
+                        +91 <?php echo htmlspecialchars($contact['phone']); ?>
+                    </a>
                 </div>
 
-                <div class="hidden md:block w-px h-12 bg-slate-800"></div>
-
-                <div class="flex items-center gap-4 text-left w-full md:w-auto">
-                    <div class="w-12 h-12 bg-emerald-600/20 text-emerald-400 rounded-2xl flex items-center justify-center text-xl border border-emerald-500/30">
+                <!-- WhatsApp Card -->
+                <div class="bg-slate-50 dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center text-center">
+                    <div class="w-14 h-14 bg-emerald-600/20 text-emerald-500 dark:text-emerald-400 rounded-2xl flex items-center justify-center text-2xl border border-emerald-500/30 mb-6">
                         <i class="fa-brands fa-whatsapp"></i>
                     </div>
-                    <div>
-                        <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">WhatsApp Connect</p>
-                        <p class="text-xl font-bold text-white mt-0.5"><a href="https://wa.me/91<?php echo htmlspecialchars($contact['phone'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">Chat on WhatsApp</a></p>
-                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">WhatsApp Chat</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Instant messaging & demo videos</p>
+                    <a href="https://wa.me/91<?php echo htmlspecialchars($contact['phone'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-2xl transition shadow-md inline-flex items-center gap-2 text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Chat on WhatsApp
+                    </a>
                 </div>
 
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=<?php echo htmlspecialchars(urlencode($contact['email']), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto bg-blue-600 hover:bg-blue-500 text-white font-extrabold px-8 py-4 rounded-2xl shadow-lg shadow-blue-600/30 transition text-center whitespace-nowrap">
-                    Email Support <i class="fa-solid fa-paper-plane ml-2"></i>
-                </a>
+                <!-- Email Card -->
+                <div class="bg-slate-50 dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center text-center">
+                    <div class="w-14 h-14 bg-indigo-600/20 text-indigo-500 dark:text-indigo-400 rounded-2xl flex items-center justify-center text-2xl border border-indigo-500/30 mb-6">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Email Support</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Official billing & custom queries</p>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=<?php echo htmlspecialchars(urlencode($contact['email']), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="text-sm font-extrabold text-blue-600 dark:text-blue-400 hover:underline break-all">
+                        <?php echo htmlspecialchars($contact['email']); ?>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Instant WhatsApp Inquiry Box -->
+            <div class="bg-gradient-to-r from-blue-900/40 via-indigo-900/40 to-slate-900 p-8 sm:p-10 rounded-3xl border border-blue-500/30 shadow-2xl max-w-3xl mx-auto">
+                <h3 class="text-2xl font-bold text-white text-center mb-2">Request a Personalized Live Demo</h3>
+                <p class="text-sm text-slate-300 text-center mb-6">Fill in your business details and send directly to WhatsApp in 1 click!</p>
+                
+                <form onsubmit="sendDemoWhatsApp(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" id="demo-name" placeholder="Your Full Name" required class="w-full px-5 py-3.5 rounded-2xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm">
+                        <input type="text" id="demo-biz" placeholder="Company / Shop Name" required class="w-full px-5 py-3.5 rounded-2xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm">
+                    </div>
+                    <textarea id="demo-msg" rows="3" placeholder="Tell us your requirements (e.g. Retail POS, Production BOM, Salesman GPS)" class="w-full px-5 py-3.5 rounded-2xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm"></textarea>
+                    
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-extrabold rounded-2xl shadow-xl shadow-blue-600/30 transition text-center flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Send Demo Request via WhatsApp
+                    </button>
+                </form>
             </div>
         </div>
     </section>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-800/80">
+    <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-800/80 relative z-10">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid md:grid-cols-12 gap-10 mb-12">
                 <div class="md:col-span-12 lg:col-span-6">
@@ -619,8 +697,105 @@ $contact = [
         </div>
     </footer>
 
-    <!-- Pricing Switch Script -->
+    <!-- JS LOGIC: THEME TOGGLE, AI CANVAS ANIMATION, PRICING & DEMO SCRIPT -->
     <script>
+        // 1. LIGHT / DARK MODE THEME TOGGLE
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('themeIcon');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                if (themeIcon) themeIcon.className = "fa-solid fa-sun text-amber-500";
+            } else {
+                document.documentElement.classList.add('dark');
+                if (themeIcon) themeIcon.className = "fa-solid fa-moon text-amber-400";
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            const themeIcon = document.getElementById('themeIcon');
+            if (isDark) {
+                localStorage.setItem('theme', 'dark');
+                if (themeIcon) themeIcon.className = "fa-solid fa-moon text-amber-400";
+            } else {
+                localStorage.setItem('theme', 'light');
+                if (themeIcon) themeIcon.className = "fa-solid fa-sun text-amber-500";
+            }
+        }
+        initTheme();
+
+        // 2. AI ANIMATED CANVAS BACKGROUND
+        (function() {
+            const canvas = document.getElementById('aiCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const particleCount = Math.min(60, Math.floor(width / 25));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    vy: (Math.random() - 0.5) * 0.6,
+                    radius: Math.random() * 2 + 1.5,
+                    color: i % 3 === 0 ? '#38bdf8' : (i % 3 === 1 ? '#6366f1' : '#3b82f6')
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Draw connecting lines
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 140) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(59, 130, 246, ${0.15 * (1 - dist / 140)})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Draw moving particles
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // 3. PRICING DURATION SWITCHER
         const pricingData = {
             '1': {
                 m1: { price: '₹ 1,499', strike: '₹ 3,499', desc: 'per year (plus GST)', save: 'Save ₹1' },
@@ -645,18 +820,29 @@ $contact = [
                 if (y === years) {
                     btn.className = "px-7 py-2.5 rounded-full font-bold text-sm transition-all bg-blue-600 text-white shadow-md";
                 } else {
-                    btn.className = "px-7 py-2.5 rounded-full font-bold text-sm transition-all text-slate-400 hover:text-white";
+                    btn.className = "px-7 py-2.5 rounded-full font-bold text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-white";
                 }
             });
 
-            document.getElementById('m1-price').innerHTML = `${pricingData[years].m1.price} <span class="text-xs font-normal text-slate-500 line-through">${pricingData[years].m1.strike}</span>`;
-            document.getElementById('m1-desc').innerHTML = `${pricingData[years].m1.desc} • <span class="text-emerald-400 font-bold">${pricingData[years].m1.save}</span>`;
+            document.getElementById('m1-price').innerHTML = `${pricingData[years].m1.price} <span class="text-xs font-normal text-slate-400 line-through">${pricingData[years].m1.strike}</span>`;
+            document.getElementById('m1-desc').innerHTML = `${pricingData[years].m1.desc} • <span class="text-emerald-500 font-bold">${pricingData[years].m1.save}</span>`;
 
-            document.getElementById('m2-price').innerHTML = `${pricingData[years].m2.price} <span class="text-xs font-normal text-slate-500 line-through">${pricingData[years].m2.strike}</span>`;
-            document.getElementById('m2-desc').innerHTML = `${pricingData[years].m2.desc} • <span class="text-emerald-400 font-bold">${pricingData[years].m2.save}</span>`;
+            document.getElementById('m2-price').innerHTML = `${pricingData[years].m2.price} <span class="text-xs font-normal text-slate-400 line-through">${pricingData[years].m2.strike}</span>`;
+            document.getElementById('m2-desc').innerHTML = `${pricingData[years].m2.desc} • <span class="text-emerald-500 font-bold">${pricingData[years].m2.save}</span>`;
 
-            document.getElementById('m3-price').innerHTML = `${pricingData[years].m3.price} <span class="text-xs font-normal text-slate-500 line-through">${pricingData[years].m3.strike}</span>`;
-            document.getElementById('m3-desc').innerHTML = `${pricingData[years].m3.desc} • <span class="text-emerald-400 font-bold">${pricingData[years].m3.save}</span>`;
+            document.getElementById('m3-price').innerHTML = `${pricingData[years].m3.price} <span class="text-xs font-normal text-slate-400 line-through">${pricingData[years].m3.strike}</span>`;
+            document.getElementById('m3-desc').innerHTML = `${pricingData[years].m3.desc} • <span class="text-emerald-500 font-bold">${pricingData[years].m3.save}</span>`;
+        }
+
+        // 4. DEMO REQUEST WHATSAPP SUBMISSION
+        function sendDemoWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('demo-name').value;
+            const biz = document.getElementById('demo-biz').value;
+            const msg = document.getElementById('demo-msg').value;
+
+            const text = `*New ERP Software Demo Request*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Business Name:* ${encodeURIComponent(biz)}%0A*Requirements:* ${encodeURIComponent(msg)}`;
+            window.open(`https://wa.me/918530062761?text=${text}`, '_blank');
         }
     </script>
 </body>
