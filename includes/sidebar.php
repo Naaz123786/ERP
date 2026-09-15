@@ -251,8 +251,16 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
     </div>
     
     <nav class="sb-nav" aria-label="Main Navigation" style="padding-top: 10px;">
-        <a href="dashboard.php" class="sb-item <?php echo $activePage=='home'?'active':''; ?>" style="touch-action: manipulation !important;" title="Dashboard">
+        <a href="dashboard.php" class="sb-item <?php echo ($activePage=='home' && $currentPage=='dashboard.php')?'active':''; ?>" style="touch-action: manipulation !important;" title="Dashboard">
             <span class="ic"><i class="ph ph-squares-four"></i></span> <span class="sb-txt">Home</span>
+        </a>
+        <a href="ceo_dashboard.php" class="sb-item <?php echo ($currentPage=='ceo_dashboard.php')?'active':''; ?>" style="touch-action: manipulation !important;" title="CEO Command Center">
+            <span class="ic"><i class="ph ph-chart-donut"></i></span> <span class="sb-txt">CEO Command Center</span>
+            <span class="badge" style="background:#6366f1; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:auto;">Live</span>
+        </a>
+        <a href="business_health_score.php" class="sb-item <?php echo ($currentPage=='business_health_score.php')?'active':''; ?>" style="touch-action: manipulation !important;" title="AI Health Score">
+            <span class="ic"><i class="ph ph-sparkle"></i></span> <span class="sb-txt">AI Health Score</span>
+            <span class="badge" style="background:#10b981; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:auto;">AI</span>
         </a>
 
         <?php
@@ -302,7 +310,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
             </div>
             <i class="ph ph-caret-right chev" id="partiesChevron" style="<?php echo ($activePage=='partydetails')?'transform:rotate(90deg);':''; ?>"></i>
         </div>
-        <div class="sb-sub" id="partiesSub" style="<?php echo ($activePage=='partydetails' || $currentPage=='party_ledger.php') ? 'display:block;' : 'display:none;'; ?>">
+        <div class="sb-sub" id="partiesSub" style="<?php echo ($activePage=='partydetails' || $currentPage=='party_ledger.php' || $currentPage=='customer_credit_score.php') ? 'display:block;' : 'display:none;'; ?>">
             <div class="sb-sub-item <?php echo $currentPage=='parties.php' ? 'active' : ''; ?>" onclick="window.location.href='parties.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Party Details</div>
                 <a href="parties.php?action=add" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
@@ -310,6 +318,10 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
             <div class="sb-sub-item <?php echo ($currentPage=='party_ledger.php') ? 'active' : ''; ?>" onclick="window.location.href='party_ledger.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">📒 Party Ledger Statement</div>
                 <span class="badge" style="background:#6366f1; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">Ledger</span>
+            </div>
+            <div class="sb-sub-item <?php echo ($currentPage=='customer_credit_score.php') ? 'active' : ''; ?>" onclick="window.location.href='customer_credit_score.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
+                <div style="color:inherit;flex:1;">🛡️ Customer Credit Rating</div>
+                <span class="badge" style="background:#3b82f6; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">Risk</span>
             </div>
         </div>
         
@@ -631,7 +643,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
             <span class="sb-txt">Salesman Tracking</span>
         </a>
 
-        <div class="sb-item <?php echo ($activePage=='reports' || $currentPage=='reports.php' || $currentPage=='trial_balance_pl.php' || $currentPage=='gst_return_summary.php' || $currentPage=='aging_report.php' || $currentPage=='day_book.php' || $currentPage=='item_profit_report.php') ? 'active' : ''; ?>" style="touch-action: manipulation !important; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding-right:14px;" 
+        <div class="sb-item <?php echo ($activePage=='reports' || $currentPage=='reports.php' || $currentPage=='trial_balance_pl.php' || $currentPage=='gst_return_summary.php' || $currentPage=='aging_report.php' || $currentPage=='day_book.php' || $currentPage=='item_profit_report.php' || $currentPage=='kpi_scorecard.php') ? 'active' : ''; ?>" style="touch-action: manipulation !important; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding-right:14px;" 
         <?php if(isSidebarPageLocked('reports')): ?>
             onclick="openSidebarLockPopup('reports', null)"
         <?php else: ?>
@@ -644,9 +656,9 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
                 <button type="button" class="sb-lock-btn" title="Page is protected - click to unlock"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width: 18px; height: 18px; display: inline-block; vertical-align: middle;"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></button>
                 <?php endif; ?>
             </div>
-            <i class="ph ph-caret-right chev" id="reportsChevron" style="<?php echo ($activePage=='reports' || $currentPage=='reports.php' || $currentPage=='trial_balance_pl.php' || $currentPage=='gst_return_summary.php' || $currentPage=='aging_report.php' || $currentPage=='day_book.php' || $currentPage=='item_profit_report.php') ? 'transform:rotate(90deg);' : ''; ?>"></i>
+            <i class="ph ph-caret-right chev" id="reportsChevron" style="<?php echo ($activePage=='reports' || $currentPage=='reports.php' || $currentPage=='trial_balance_pl.php' || $currentPage=='gst_return_summary.php' || $currentPage=='aging_report.php' || $currentPage=='day_book.php' || $currentPage=='item_profit_report.php' || $currentPage=='kpi_scorecard.php') ? 'transform:rotate(90deg);' : ''; ?>"></i>
         </div>
-        <div class="sb-sub" id="reportsSub" style="<?php echo ($activePage=='reports' || $currentPage=='reports.php' || $currentPage=='trial_balance_pl.php' || $currentPage=='gst_return_summary.php' || $currentPage=='aging_report.php' || $currentPage=='day_book.php' || $currentPage=='item_profit_report.php') ? 'display:block;' : 'display:none;'; ?>">
+        <div class="sb-sub" id="reportsSub" style="<?php echo ($activePage=='reports' || $currentPage=='reports.php' || $currentPage=='trial_balance_pl.php' || $currentPage=='gst_return_summary.php' || $currentPage=='aging_report.php' || $currentPage=='day_book.php' || $currentPage=='item_profit_report.php' || $currentPage=='kpi_scorecard.php') ? 'display:block;' : 'display:none;'; ?>">
             <a href="reports.php" class="sb-sub-item <?php echo $currentPage=='reports.php' ? 'active' : ''; ?>" style="display:block; text-decoration:none; color:inherit; touch-action: manipulation !important;">📈 All Reports Hub</a>
             <div class="sb-sub-item <?php echo ($currentPage=='trial_balance_pl.php') ? 'active' : ''; ?>" onclick="window.location.href='trial_balance_pl.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">⚖️ Trial Balance &amp; P&amp;L</div>
@@ -667,6 +679,10 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
             <div class="sb-sub-item <?php echo ($currentPage=='item_profit_report.php') ? 'active' : ''; ?>" onclick="window.location.href='item_profit_report.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">🎯 Item-wise Profit &amp; Margins</div>
                 <span class="badge" style="background:#10b981; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">Margin</span>
+            </div>
+            <div class="sb-sub-item <?php echo ($currentPage=='kpi_scorecard.php') ? 'active' : ''; ?>" onclick="window.location.href='kpi_scorecard.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
+                <div style="color:inherit;flex:1;">🎯 Monthly KPI Scorecard</div>
+                <span class="badge" style="background:#06b6d4; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">Goals</span>
             </div>
         </div>
 
