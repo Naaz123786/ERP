@@ -30,7 +30,7 @@ $totalSgst = 0;
 $totalIgst = 0;
 
 foreach ($sales as $s) {
-    $taxable = (float)$s['taxable_amount'] ?: (float)$s['subtotal'];
+    $taxable = (float)($s['taxable_amount'] ?? 0) ?: max(0, (float)($s['total_amount'] ?? 0) - (float)($s['tax_total'] ?? 0));
     $tax = (float)$s['tax_total'];
     $state = strtolower($s['state_of_supply'] ?? '');
 
@@ -145,7 +145,7 @@ $totalTaxLiability = $totalCgst + $totalSgst + $totalIgst;
                                 <?php else: ?>
                                     <?php foreach ($sales as $s): 
                                         $isB2b = !empty($s['gstin']);
-                                        $taxable = (float)$s['taxable_amount'] ?: (float)$s['subtotal'];
+                                        $taxable = (float)($s['taxable_amount'] ?? 0) ?: max(0, (float)($s['total_amount'] ?? 0) - (float)($s['tax_total'] ?? 0));
                                     ?>
                                     <tr>
                                         <td>

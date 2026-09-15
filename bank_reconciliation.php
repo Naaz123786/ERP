@@ -17,8 +17,8 @@ $company_id = $_SESSION['company_id'];
 $activePage = 'cash_bank';
 
 // Fetch recent sales and payments to simulate bank statement reconciliation
-$stmtSales = $pdo->prepare("SELECT id, party_name, total_amount, paid_amount, invoice_date, payment_type FROM sales WHERE company_id = ? ORDER BY id DESC LIMIT 10");
-$stmtSales.execute([$company_id]);
+$stmtSales = $pdo->prepare("SELECT s.id, COALESCE(p.party_name, 'Cash Customer') AS party_name, s.total_amount, s.paid_amount, s.invoice_date, s.payment_type FROM sales s LEFT JOIN parties p ON p.id = s.party_id WHERE s.company_id = ? ORDER BY s.id DESC LIMIT 10");
+$stmtSales->execute([$company_id]);
 $sales = $stmtSales->fetchAll(PDO::FETCH_ASSOC);
 
 // Calculate bank metrics

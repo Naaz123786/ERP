@@ -27,7 +27,7 @@ $stmtPur = $pdo->prepare("SELECT SUM(total_amount) AS total_purchases FROM purch
 $stmtPur->execute([$company_id]);
 $totalPurchases = (float)($stmtPur->fetchColumn() ?? 0);
 
-$stmtExp = $pdo->prepare("SELECT SUM(amount) AS total_expenses FROM expenses WHERE company_id = ?");
+$stmtExp = $pdo->prepare("SELECT SUM(total_amount) AS total_expenses FROM expenses WHERE company_id = ?");
 $stmtExp->execute([$company_id]);
 $totalExpenses = (float)($stmtExp->fetchColumn() ?? 0);
 
