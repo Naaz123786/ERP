@@ -339,7 +339,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
                 <div style="color:inherit;flex:1;">📦 Inventory Items Master</div>
                 <a href="items.php?action=add" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
-            <div class="sb-sub-item <?php echo ($currentPage=='ai_demand_forecasting.php') ? 'active' : ''; ?>" onclick="window.location.href='ai_demand_forecasting.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; background:rgba(99,102,241,0.1); color:#6366f1; font-weight:700;">
+            <div class="sb-sub-item <?php echo ($currentPage=='ai_demand_forecasting.php') ? 'active' : ''; ?>" onclick="window.location.href='ai_demand_forecasting.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">📊 AI Demand Forecasting</div>
                 <span class="badge" style="background:#6366f1; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">AI</span>
             </div>
@@ -365,23 +365,23 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
             <i class="ph ph-caret-right chev" id="saleChevron" style="<?php echo $activePage=='sale'?'transform:rotate(90deg);':''; ?>"></i>
         </div>
         <div class="sb-sub" id="saleSub" style="<?php echo $activePage=='sale' ? 'display:block;' : 'display:none;'; ?>">
-            <div class="sb-sub-item <?php echo ($currentPage=='ai_voice_billing.php') ? 'active' : ''; ?>" onclick="window.location.href='ai_voice_billing.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; background:rgba(99,102,241,0.1); color:#6366f1; font-weight:700;">
+            <div class="sb-sub-item <?php echo ($currentPage=='ai_voice_billing.php') ? 'active' : ''; ?>" onclick="window.location.href='ai_voice_billing.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">🎙️ AI Voice POS Assistant</div>
                 <span class="badge" style="background:#6366f1; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">AI</span>
             </div>
-            <div class="sb-sub-item <?php echo ($currentPage=='ai_smart_pricing.php') ? 'active' : ''; ?>" onclick="window.location.href='ai_smart_pricing.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; background:rgba(16,185,129,0.1); color:#10b981; font-weight:700;">
+            <div class="sb-sub-item <?php echo ($currentPage=='ai_smart_pricing.php') ? 'active' : ''; ?>" onclick="window.location.href='ai_smart_pricing.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">🧠 Smart Pricing Optimizer</div>
                 <span class="badge" style="background:#10b981; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">AI</span>
             </div>
-            <div class="sb-sub-item <?php echo ($currentPage=='recurring_billing.php') ? 'active' : ''; ?>" onclick="window.location.href='recurring_billing.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer;">
+            <div class="sb-sub-item <?php echo ($currentPage=='recurring_billing.php') ? 'active' : ''; ?>" onclick="window.location.href='recurring_billing.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">🔄 Recurring Invoices</div>
                 <span class="badge" style="background:#8b5cf6; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">Auto</span>
             </div>
-            <div class="sb-sub-item <?php echo ($currentPage=='multi_currency.php') ? 'active' : ''; ?>" onclick="window.location.href='multi_currency.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer;">
+            <div class="sb-sub-item <?php echo ($currentPage=='multi_currency.php') ? 'active' : ''; ?>" onclick="window.location.href='multi_currency.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">🌐 Multi-Currency FX</div>
                 <span class="badge" style="background:#06b6d4; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">FX</span>
             </div>
-            <div class="sb-sub-item <?php echo ($currentPage=='tally_voucher_entry.php') ? 'active' : ''; ?>" onclick="window.location.href='tally_voucher_entry.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; background:rgba(245,158,11,0.1); color:#f59e0b; font-weight:700;">
+            <div class="sb-sub-item <?php echo ($currentPage=='tally_voucher_entry.php') ? 'active' : ''; ?>" onclick="window.location.href='tally_voucher_entry.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">⌨️ Tally Voucher Entry Studio</div>
                 <span class="badge" style="background:#f59e0b; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">F4-F9</span>
             </div>
@@ -473,7 +473,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
                 <div style="color:inherit;flex:1;">Bank Accounts</div>
                 <a href="bank_accounts_list.php?add=1" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
-            <div class="sb-sub-item <?php echo ($currentPage=='bank_reconciliation.php') ? 'active' : ''; ?>" onclick="window.location.href='bank_reconciliation.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; background:rgba(16,185,129,0.1); color:#10b981; font-weight:700;">
+            <div class="sb-sub-item <?php echo ($currentPage=='bank_reconciliation.php') ? 'active' : ''; ?>" onclick="window.location.href='bank_reconciliation.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">🏦 AI Bank Reconciliation</div>
                 <span class="badge" style="background:#10b981; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">AI</span>
             </div>
@@ -637,11 +637,11 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
         </div>
         <div class="sb-sub" id="reportsSub" style="<?php echo ($activePage=='reports' || $currentPage=='reports.php' || $currentPage=='trial_balance_pl.php' || $currentPage=='gst_return_summary.php') ? 'display:block;' : 'display:none;'; ?>">
             <a href="reports.php" class="sb-sub-item <?php echo $currentPage=='reports.php' ? 'active' : ''; ?>" style="display:block; text-decoration:none; color:inherit; touch-action: manipulation !important;">📈 All Reports Hub</a>
-            <div class="sb-sub-item <?php echo ($currentPage=='trial_balance_pl.php') ? 'active' : ''; ?>" onclick="window.location.href='trial_balance_pl.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; background:rgba(59,130,246,0.1); color:#3b82f6; font-weight:700;">
+            <div class="sb-sub-item <?php echo ($currentPage=='trial_balance_pl.php') ? 'active' : ''; ?>" onclick="window.location.href='trial_balance_pl.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">⚖️ Trial Balance &amp; P&amp;L</div>
                 <span class="badge" style="background:#3b82f6; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">Live</span>
             </div>
-            <div class="sb-sub-item <?php echo ($currentPage=='gst_return_summary.php') ? 'active' : ''; ?>" onclick="window.location.href='gst_return_summary.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; background:rgba(234,179,8,0.1); color:#ca8a04; font-weight:700;">
+            <div class="sb-sub-item <?php echo ($currentPage=='gst_return_summary.php') ? 'active' : ''; ?>" onclick="window.location.href='gst_return_summary.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">🧾 GSTR-1 &amp; GSTR-3B Summary</div>
                 <span class="badge" style="background:#eab308; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">GST</span>
             </div>

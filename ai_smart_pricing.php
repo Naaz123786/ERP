@@ -36,7 +36,7 @@ $stmtItems->execute([$company_id]);
 $itemsList = $stmtItems->fetchAll(PDO::FETCH_ASSOC);
 
 // Fetch parties list
-$stmtParties = $pdo->prepare("SELECT id, party_name, phone_number, net_balance FROM parties WHERE company_id = ? ORDER BY party_name ASC");
+$stmtParties = $pdo->prepare("SELECT id, party_name, phone_number, COALESCE(opening_balance, 0) AS net_balance FROM parties WHERE company_id = ? ORDER BY party_name ASC");
 $stmtParties->execute([$company_id]);
 $partiesList = $stmtParties->fetchAll(PDO::FETCH_ASSOC);
 
