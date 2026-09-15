@@ -397,7 +397,6 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
                 <div style="color:inherit;flex:1;">Proforma Invoice</div>
                 <a href="proforma_new.php" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
-            <a href="payments_in_list.php" class="sb-sub-item <?php echo ($currentPage=='payments_in_list.php' || $currentPage=='payment_in_new.php') ? 'active' : ''; ?>" style="display:block; text-decoration:none; color:inherit; touch-action: manipulation !important;">Payment-In</a>
             <div class="sb-sub-item <?php echo ($currentPage=='sale_orders_list.php' || $currentPage=='sale_order_new.php') ? 'active' : ''; ?>" onclick="window.location.href='sale_orders_list.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Sale Order</div>
                 <a href="sale_order_new.php" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
@@ -437,6 +436,10 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
             <div class="sb-sub-item <?php echo ($currentPage=='payment_out_list.php' || $currentPage=='payment_out_new.php') ? 'active' : ''; ?>" onclick="window.location.href='payment_out_list.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Payment-Out</div>
                 <a href="payment_out_new.php" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+            </div>
+            <div class="sb-sub-item <?php echo ($currentPage=='payments_in_list.php' || $currentPage=='payment_in_new.php') ? 'active' : ''; ?>" onclick="window.location.href='payments_in_list.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
+                <div style="color:inherit;flex:1;">Payment-In</div>
+                <a href="payment_in_new.php" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='expenses_list.php' || $currentPage=='expense_new.php') ? 'active' : ''; ?>" onclick="window.location.href='expenses_list.php'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Expenses</div>
