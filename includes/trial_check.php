@@ -45,6 +45,8 @@ $trialUser = $stmt->fetch(PDO::FETCH_ASSOC);
 // These pages are whitelisted so the user can actually pay without getting stuck in a loop
 $exemptPages = [
     'dashboard.php',
+    'ceo_dashboard.php',
+    'business_health_score.php',
     'start_trial.php', 
     'plans_pricing.php',
     'create_subscription_order.php', 
