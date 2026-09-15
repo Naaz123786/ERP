@@ -191,10 +191,11 @@ try {
     </style>
 </head>
 <body>
-<div class="app-layout">
+<div class="app">
     <?php include 'includes/sidebar.php'; ?>
-    <div class="app-main">
-        <div class="ceo-container">
+    <div class="main">
+        <div class="content" style="overflow-y:auto; padding:20px 28px; height:100vh;">
+            <div class="ceo-container">
             
             <!-- Page Header -->
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;" class="no-print">
@@ -293,7 +294,6 @@ try {
                 </div>
 
             </div>
-
         </div>
     </div>
 </div>

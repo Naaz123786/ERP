@@ -187,10 +187,11 @@ $overallMargin = ($totalRevenue > 0) ? ($totalGrossProfit / $totalRevenue) * 100
     </style>
 </head>
 <body>
-<div class="app-layout">
+<div class="app">
     <?php include 'includes/sidebar.php'; ?>
-    <div class="app-main">
-        <div class="profit-container">
+    <div class="main">
+        <div class="content" style="overflow-y:auto; padding:20px 28px; height:100vh;">
+            <div class="profit-container">
             
             <!-- Header -->
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;" class="no-print">
@@ -380,7 +381,6 @@ $overallMargin = ($totalRevenue > 0) ? ($totalGrossProfit / $totalRevenue) * 100
                     </table>
                 </div>
             </div>
-
         </div>
     </div>
 </div>

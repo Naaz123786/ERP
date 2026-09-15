@@ -169,10 +169,11 @@ $forecastedColl = $dailyCollRate * $daysInMonth;
     </style>
 </head>
 <body>
-<div class="app-layout">
+<div class="app">
     <?php include 'includes/sidebar.php'; ?>
-    <div class="app-main">
-        <div class="kpi-container">
+    <div class="main">
+        <div class="content" style="overflow-y:auto; padding:20px 28px; height:100vh;">
+            <div class="kpi-container">
             
             <!-- Page Header -->
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;" class="no-print">
@@ -321,6 +322,7 @@ $forecastedColl = $dailyCollRate * $daysInMonth;
                 </form>
             </div>
 
+            </div>
         </div>
     </div>
 </div>

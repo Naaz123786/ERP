@@ -250,10 +250,11 @@ if ($selectedParty) {
     </style>
 </head>
 <body>
-<div class="app-layout">
+<div class="app">
     <?php include 'includes/sidebar.php'; ?>
-    <div class="app-main">
-        <div class="ledger-container">
+    <div class="main">
+        <div class="content" style="overflow-y:auto; padding:20px 28px; height:100vh;">
+            <div class="ledger-container">
             
             <!-- Page Header -->
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;" class="no-print">
@@ -481,10 +482,8 @@ if ($selectedParty) {
             <div style="text-align:center; padding:80px 20px; background:var(--card-bg, #fff); border-radius:12px; border:1px solid var(--border, #e2e8f0);">
                 <i class="ph ph-user-circle-gear" style="font-size:48px; color:#94a3b8; display:block; margin-bottom:12px;"></i>
                 <h3 style="font-size:18px; font-weight:700; color:#0f172a;">No Party Selected</h3>
-                <p style="font-size:13px; color:#64748b; margin-top:4px;">Please select a party from the dropdown above to view their ledger statement.</p>
             </div>
             <?php endif; ?>
-
         </div>
     </div>
 </div>

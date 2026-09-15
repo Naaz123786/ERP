@@ -249,10 +249,11 @@ if ($totalHealthScore < 50) {
     </style>
 </head>
 <body>
-<div class="app-layout">
+<div class="app">
     <?php include 'includes/sidebar.php'; ?>
-    <div class="app-main">
-        <div class="health-container">
+    <div class="main">
+        <div class="content" style="overflow-y:auto; padding:20px 28px; height:100vh;">
+            <div class="health-container">
             
             <!-- Page Header -->
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;" class="no-print">
@@ -415,6 +416,7 @@ if ($totalHealthScore < 50) {
                 </div>
             </div>
 
+            </div>
         </div>
     </div>
 </div>
