@@ -1,0 +1,3524 @@
+/* SUCCESSWORKS Business Manager - Claymorphism UI
+   Theme: Clay White & Light Orange — Soft, Puffy, Inflated 3D
+   Clay Edition — October 2026 */
+
+body {
+     font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+     color: #2d1a0e;
+     font-size: 13.5px;
+     background: linear-gradient(145deg, #fff8f2 0%, #fff3e8 40%, #ffeedd 100%);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+:root {
+  --sidebar-w: 240px;
+  --navy: #2d1a0e;          /* deep clay brown for sidebar */
+  --navy-hover: #3d2410;
+  --navy-active: #f97316;
+  --workspace-bg: #fff8f2;  /* soft clay cream workspace */
+  --blue: #f97316;          /* orange — primary action */
+  --blue-d: #ea580c;        /* darker orange */
+  --red: #ef4444;
+  --green: #10b981;
+  --border: rgba(249,115,22,0.14);   /* soft orange border */
+  --muted: #9a7860;         /* warm muted brown */
+  --text: #2d1a0e;          /* deep clay text */
+
+  /* Clay shadow system */
+  --clay-sm: 4px 4px 10px rgba(217,119,6,0.12), inset 0 1px 0 rgba(255,255,255,0.8);
+  --clay-md: 6px 6px 18px rgba(217,119,6,0.14), 0 2px 6px rgba(0,0,0,0.04), inset 0 2px 0 rgba(255,255,255,0.85);
+  --clay-lg: 8px 10px 28px rgba(217,119,6,0.16), 0 4px 12px rgba(0,0,0,0.05), inset 0 2px 0 rgba(255,255,255,0.9);
+  --clay-inset: inset 0 2px 6px rgba(217,119,6,0.10), inset 0 -2px 0 rgba(0,0,0,0.06);
+}
+
+.app { display: flex; height: 100vh; overflow: hidden; width: 100%; min-width: 0; }
+
+/* ════════════════════════════════════════
+   CLAY SIDEBAR
+   ════════════════════════════════════════ */
+.sidebar {
+    width: var(--sidebar-w);
+    background: linear-gradient(175deg, #3d2410 0%, #2d1a0e 60%, #1e1008 100%);
+    color: #f5c99a;
+    display: flex; flex-direction: column; flex-shrink: 0;
+    overflow-y: auto; overflow-x: hidden;
+    box-shadow: 6px 0 24px rgba(217,119,6,0.18), inset -1px 0 0 rgba(249,115,22,0.08);
+    z-index: 10; will-change: transform;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(249,115,22,0.25); border-radius: 10px; }
+.sidebar::-webkit-scrollbar-thumb:hover { background: rgba(249,115,22,0.45); }
+
+.sb-search {
+    margin: 14px 14px 10px;
+    background: rgba(249,115,22,0.08);
+    border: 1px solid rgba(249,115,22,0.18);
+    border-radius: 14px;
+    padding: 10px 12px; font-size: 12.5px; color: #f5c99a;
+    transition: 0.2s; cursor: text; display: flex; align-items: center; gap: 8px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.12);
+}
+.sb-search:hover { background: rgba(249,115,22,0.14); }
+
+.sb-nav { flex: 1; padding: 10px 10px; display: flex; flex-direction: column; }
+.sb-item {
+     display: flex; align-items: center; gap: 12px;
+     padding: 12px 14px;
+     border-radius: 14px; cursor: pointer; font-size: 13px;
+     font-weight: 500; color: #f5c99a; text-decoration: none;
+     margin-bottom: 3px;
+     transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+     user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+     position: relative; z-index: 1;
+}
+.sb-item:hover {
+    background: rgba(249,115,22,0.14);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(249,115,22,0.15);
+    transform: translateX(2px);
+}
+.sb-item:active { background: rgba(249,115,22,0.22); transform: scale(0.98); }
+.sb-item.active {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff; font-weight: 700;
+    box-shadow: 0 4px 14px rgba(249,115,22,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.sb-item .ic {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    font-size: 19px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
+}
+.sb-item:hover .ic {
+    transform: scale(1.12);
+}
+.sb-item.active .ic {
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.chev { margin-left: auto; font-size: 14px; transition: transform 0.2s ease; color: #9a7860; padding: 14px; margin: -14px -10px -14px 0; pointer-events: none; }
+.sb-sub { padding-left: 10px; margin-bottom: 4px; }
+.sb-sub-item {
+     display: flex; align-items: center; gap: 10px; padding: 11px 12px 11px 34px;
+     border-radius: 12px; cursor: pointer; font-size: 12.5px; font-weight: 500;
+     color: #c9a07a; text-decoration: none; transition: 0.15s; margin-bottom: 2px;
+     user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+     position: relative; z-index: 1;
+}
+.sb-sub-item:hover { color: #fff; background: rgba(249,115,22,0.12); border-radius: 10px; }
+.sb-sub-item:active { background: rgba(255,255,255,0.12); }
+.sb-sub-item.active { color: #f97316; font-weight: 600; background: rgba(249,115,22,0.14); }
+.sb-sub-item .ic { pointer-events: none; }
+.mobile-hamburger, .mobile-overlay, .sidebar-close-btn { display: none !important; }
+
+/* ════════════════════════════════════════
+   CLAY MAIN WORKSPACE
+   ════════════════════════════════════════ */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; background-color: var(--workspace-bg) !important; width: 100%; min-width: 0; }
+
+.topbar {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    padding: 14px 28px;
+    border-bottom: 1.5px solid rgba(249,115,22,0.12);
+    flex-shrink: 0; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 16px rgba(217,119,6,0.08), inset 0 -1px 0 rgba(249,115,22,0.08);
+    z-index: 5; flex-wrap: wrap; gap: 12px;
+}
+.topbar-title { font-size: 18px; font-weight: 800; color: var(--text); }
+.topbar-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+/* ════════════════════════════════════════
+   CLAY BUTTONS
+   ════════════════════════════════════════ */
+.btn {
+    padding: 9px 18px;
+    border-radius: 14px; font-size: 13px; font-weight: 700;
+    cursor: pointer; border: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none; transition: all 0.18s ease;
+    position: relative;
+}
+.btn:hover { transform: translateY(-2px); opacity: 0.95; }
+.btn:active { transform: scale(0.97); }
+
+.btn-red {
+    background: linear-gradient(135deg, #f87171, #ef4444);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(239,68,68,0.28), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-blue {
+    background: linear-gradient(135deg, #fb923c, #f97316);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(249,115,22,0.30), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-outline {
+    background: #fff;
+    border: 1.5px solid rgba(249,115,22,0.25);
+    color: var(--text);
+    box-shadow: var(--clay-sm);
+}
+.btn-outline:hover { border-color: #f97316; background: #fff8f2; }
+
+/* ════════════════════════════════════════
+   CLAY EXPORT TOOLBAR
+   ════════════════════════════════════════ */
+.export-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.export-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 16px; border-radius: 14px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; border: 1.5px solid rgba(249,115,22,0.18);
+    background: #fff; color: var(--text);
+    transition: all 0.18s; text-decoration: none; white-space: nowrap;
+    box-shadow: var(--clay-sm);
+}
+.export-btn:hover { border-color: #f97316; background: #fff8f2; transform: translateY(-1px); box-shadow: var(--clay-md); }
+.export-btn .ic { font-size: 15px; line-height: 1; display: inline-flex; }
+.export-btn.export-btn-excel .ic { color: #16a34a; }
+.export-btn.export-btn-print .ic { color: #f97316; }
+
+@media (max-width: 640px) {
+    .export-toolbar { width: 100%; }
+    .export-btn { flex: 1; justify-content: center; }
+}
+
+.content { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 24px 28px; width: 100%; min-width: 0; }
+
+/* ════════════════════════════════════════
+   CLAY DASHBOARD CARDS
+   ════════════════════════════════════════ */
+.dash-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 20px; width: 100%; }
+.card {
+    background: #fff;
+    border: 1.5px solid rgba(249,115,22,0.12);
+    border-radius: 22px;
+    padding: 22px 24px;
+    box-shadow: var(--clay-md);
+    transition: all 0.2s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--clay-lg); }
+.card-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.card-lbl { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+.card-icon { width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 17px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.08); }
+.icon-green { background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #059669; }
+.icon-red { background: linear-gradient(135deg, #fee2e2, #fecaca); color: #dc2626; }
+.card-val { font-size: 26px; font-weight: 800; color: var(--text); margin-bottom: 4px; letter-spacing: -0.5px; }
+.card-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+/* ════════════════════════════════════════
+   CLAY TABLES
+   ════════════════════════════════════════ */
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.tbl th {
+    background: linear-gradient(135deg, #fff8f2, #fff3e8);
+    padding: 13px 16px; text-align: left;
+    border-bottom: 1.5px solid rgba(249,115,22,0.14);
+    color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.6px;
+}
+.tbl td { padding: 14px 16px; border-bottom: 1px solid rgba(249,115,22,0.08); color: var(--text); font-weight: 500; }
+
+/* ════════════════════════════════════════
+   CLAY PARTY LIST LAYOUT
+   ════════════════════════════════════════ */
+.party-layout {
+    display: flex; height: calc(100vh - 120px);
+    background: #fff;
+    border: 1.5px solid rgba(249,115,22,0.14);
+    border-radius: 22px; overflow: hidden;
+    box-shadow: var(--clay-md); width: 100%;
+}
+.party-list { width: 320px; border-right: 1.5px solid rgba(249,115,22,0.10); display: flex; flex-direction: column; background: #fff; flex-shrink: 0; }
+.party-search { padding: 16px; border-bottom: 1px solid rgba(249,115,22,0.10); background: #fff8f2; }
+.party-search input {
+    width: 100%; border: 1.5px solid rgba(249,115,22,0.18); border-radius: 14px;
+    padding: 9px 12px; font-size: 13px; outline: none; transition: 0.2s;
+    font-family: inherit; margin-bottom: 0; background: #fff;
+    box-shadow: var(--clay-inset);
+}
+.party-search input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(249,115,22,0.12); }
+.party-thead { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; border-bottom: 1px solid rgba(249,115,22,0.10); background: #fff8f2; }
+.party-rows { flex: 1; overflow-y: auto; }
+.party-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; cursor: pointer; border-bottom: 1px solid rgba(249,115,22,0.06); font-size: 13px; text-decoration: none; color: var(--text); font-weight: 500; transition: 0.15s; }
+.party-row:hover { background: #fff8f2; }
+.party-row.active { background: #fff3e8; border-left: 3px solid var(--blue); padding-left: 13px; font-weight: 700; }
+.amt-red { color: var(--red); font-weight: 700; }
+.amt-green { color: var(--green); font-weight: 700; }
+.party-detail { flex: 1; display: flex; flex-direction: column; background: #fff; min-width: 0; overflow-y: auto; }
+.party-detail-hd { padding: 24px; border-bottom: 1px solid rgba(249,115,22,0.10); background: #fff; }
+.pd-name { font-size: 20px; font-weight: 800; margin-bottom: 16px; color: var(--text); }
+.pd-meta { display: flex; gap: 40px; flex-wrap: wrap; }
+.pd-meta-item .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+.pd-meta-item .val { font-size: 13.5px; font-weight: 500; color: var(--text); }
+.trans-hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid rgba(249,115,22,0.10); background: #fff8f2; }
+.trans-title { font-size: 14px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ════════════════════════════════════════
+   CLAY MODALS & FORMS
+   ════════════════════════════════════════ */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(45,26,14,0.35); z-index: 99999; align-items: center; justify-content: center; backdrop-filter: blur(8px); padding: 20px; overflow-y: auto; }
+.modal-overlay.open { display: flex !important; }
+.modal-box {
+    background: #fff;
+    border-radius: 24px; width: 100%; max-width: 700px; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(217,119,6,0.18), 0 8px 24px rgba(0,0,0,0.08), inset 0 2px 0 rgba(255,255,255,1);
+    display: flex; flex-direction: column; margin: auto;
+    border: 1.5px solid rgba(249,115,22,0.14);
+}
+.modal-hd {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 28px; border-bottom: 1.5px solid rgba(249,115,22,0.10);
+    background: linear-gradient(135deg, #fff8f2, #fff3e8);
+    border-radius: 24px 24px 0 0; position: sticky; top: 0; z-index: 10;
+}
+.modal-title { font-size: 18px; font-weight: 800; color: var(--text); }
+.modal-close { background: none; border: none; font-size: 20px; color: #9a7860; cursor: pointer; transition: 0.2s; font-weight: 300; }
+.modal-close:hover { color: var(--red); transform: scale(1.1); }
+.modal-body { padding: 24px; flex: 1; background: #fff; }
+.mrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.mgrid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.mfg { display: flex; flex-direction: column; gap: 6px; }
+.mfg label, .modal-body label { font-size: 12.5px; font-weight: 600; color: #78614e; margin-bottom: 2px; }
+.mfg label.req::after { content: ' *'; color: var(--red); }
+
+/* ════════════════════════════════════════
+   CLAY FORM INPUTS
+   ════════════════════════════════════════ */
+input[type="text"], input[type="number"], input[type="email"], input[type="password"], input[type="date"], select, textarea {
+    border: 1.5px solid rgba(249,115,22,0.20);
+    border-radius: 14px; padding: 10px 14px; font-size: 13.5px;
+    font-family: inherit; outline: none; transition: all 0.2s ease;
+    background: #fff; box-sizing: border-box; color: var(--text);
+    box-shadow: inset 0 2px 4px rgba(217,119,6,0.07), inset 0 -1px 0 rgba(255,255,255,0.6);
+    min-width: 0 !important;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249,115,22,0.15), inset 0 2px 4px rgba(217,119,6,0.05);
+}
+
+/* Clean, consistent dropdown arrow */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f97316' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+    padding-right: 30px !important;
+}
+
+.inv-table input, .inv-table select, .modal-body input, .modal-body select, .modal-body textarea, .mfg input, .mfg select {
+    width: 100%;
+}
+
+.msec-title { font-size: 11.5px; font-weight: 700; color: var(--text); margin: 20px 0 10px 0; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Clay tabs */
+.party-tabs, .nav-tabs, .tabs { display: flex; gap: 4px; border-bottom: 1.5px solid rgba(249,115,22,0.14); margin: 10px 0 20px 0; padding: 0; list-style: none; }
+.party-tab, .nav-tabs a, .tabs a, .nav-tabs li { padding: 9px 14px; padding-bottom: 11px; font-size: 13.5px; font-weight: 600; color: #9a7860; cursor: pointer; border-bottom: 3px solid transparent; text-decoration: none; border-radius: 10px 10px 0 0; transition: 0.15s; }
+.party-tab:hover { color: #f97316; background: rgba(249,115,22,0.05); }
+.party-tab.active, .nav-tabs a.active, .tabs a.active, .nav-tabs li.active { color: #f97316; border-bottom-color: #f97316; font-weight: 700; background: rgba(249,115,22,0.06); }
+
+.modal-footer {
+    display: flex; justify-content: flex-end; gap: 12px;
+    padding: 18px 28px;
+    border-top: 1.5px solid rgba(249,115,22,0.10);
+    background: linear-gradient(135deg, #fff8f2, #fff3e8);
+    border-radius: 0 0 24px 24px; position: sticky; bottom: 0; z-index: 10;
+}
+.btn-cancel {
+    background: #fff; color: #78614e; border: 1.5px solid rgba(249,115,22,0.2);
+    padding: 9px 20px; border-radius: 14px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all 0.18s; box-shadow: var(--clay-sm);
+}
+.btn-cancel:hover { background: #fff8f2; color: var(--text); transform: translateY(-1px); }
+.btn-save-new {
+    background: #fff; color: var(--blue); border: 1.5px solid rgba(249,115,22,0.3);
+    padding: 9px 20px; border-radius: 14px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all 0.18s; box-shadow: var(--clay-sm);
+}
+.btn-save-new:hover { background: #fff3e8; transform: translateY(-1px); }
+.btn-save2 {
+    background: linear-gradient(135deg, #fb923c, #f97316);
+    color: #fff; border: none; padding: 9px 26px; border-radius: 14px;
+    font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.18s;
+    box-shadow: 0 4px 14px rgba(249,115,22,0.30), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-save2:hover { background: linear-gradient(135deg, #f97316, #ea580c); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(249,115,22,0.38); }
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/plus-jakarta-sans/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('fonts/plus-jakarta-sans/plus-jakarta-sans-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('fonts/plus-jakarta-sans/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/plus-jakarta-sans/plus-jakarta-sans-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('fonts/plus-jakarta-sans/plus-jakarta-sans-latin-800-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: "Phosphor";
+  src: url("fonts/phosphor/Phosphor.woff2") format("woff2"),
+    url("fonts/phosphor/Phosphor.woff") format("woff"),
+    url("fonts/phosphor/Phosphor.ttf") format("truetype"),
+    url("fonts/phosphor/Phosphor.svg#Phosphor") format("svg");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.ph {
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph.ph-address-book:before { content: "\e900"; }
+.ph.ph-airplane:before { content: "\e901"; }
+.ph.ph-caret-right:before { content: "\ea00"; }
+.ph.ph-chart-line-up:before { content: "\ea1c"; }
+.ph.ph-gear:before { content: "\eb43"; }
+.ph.ph-users:before { content: "\edab"; }
+.ph.ph-package:before { content: "\ec3c"; }
+.ph.ph-receipt:before { content: "\eca9"; }
+.ph.ph-shopping-cart:before { content: "\ecde"; }
+.ph.ph-bank:before { content: "\e992"; }
+.ph.ph-factory:before { content: "\eada"; }
+.ph.ph-database:before { content: "\ea8f"; }
+.ph.ph-identification-badge:before { content: "\eba0"; }
+.ph.ph-credit-card:before { content: "\ea73"; }
+.ph.ph-phone-call:before { content: "\ec6b"; }
+.ph.ph-sign-out:before { content: "\ecea"; }
+.ph.ph-list:before { content: "\ebca"; }
+.ph.ph-x:before { content: "\eddb"; }
+.ph.ph-buildings:before { content: "\e9dd"; }
+.ph.ph-storefront:before { content: "\ed34"; }
+.ph.ph-magnifying-glass:before { content: "\ebdd"; }
+.ph.ph-squares-four:before { content: "\ed20"; }
+.ph.ph-plus-circle:before { content: "\ec87"; }
+.ph.ph-file-csv:before { content: "\eaea"; }
+.ph.ph-file-pdf:before { content: "\eaf5"; }
+.ph.ph-printer:before { content: "\ec93"; }
+
+html, body {
+     width: 100vw;
+     max-width: 100vw;
+     overflow-x: hidden !important;
+}
+
+@media (max-width: 768px) {
+    html, body, .app, .main {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+    }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+     font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+     color: #1c1917;
+     font-size: 13.5px;
+     background: #FFFDF9;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+:root {
+  --sidebar-w: 240px;
+  --navy: #1c1917;
+  --navy-hover: #292524;
+  --navy-active: #ea580c;
+  --workspace-bg: #fffbf7;
+  --blue: #f97316;         
+  --blue-d: #ea580c;
+  --red: #ef4444;
+  --green: #10b981;
+  --border: #f3eae1;       
+  --muted: #78716c;
+  --text: #1c1917;
+}
+
+.app { display: flex; height: 100vh; overflow: hidden; width: 100%; min-width: 0; }
+
+/* SIDEBAR (Desktop) */
+.sidebar { width: var(--sidebar-w); background: var(--navy); color: #cbd5e1; display: flex; flex-direction: column; flex-shrink: 0; overflow-y: auto; overflow-x: hidden; box-shadow: 4px 0 15px rgba(0,0,0,0.05); z-index: 10; will-change: transform; }
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-track { background: var(--navy); }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 10px; }
+.sidebar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+.sb-search { margin: 14px 14px 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 10px 12px; font-size: 12.5px; color: #94a3b8; transition: 0.2s; cursor: text; display: flex; align-items: center; gap: 8px;}
+.sb-search:hover { background: rgba(255,255,255,0.1); }
+
+.sb-nav { flex: 1; padding: 10px 12px; display: flex; flex-direction: column; }
+.sb-item {
+     display: flex; align-items: center; gap: 12px;
+     padding: 13px 16px;
+     border-radius: 6px; cursor: pointer; font-size: 13.5px;
+     font-weight: 500; color: #cbd5e1; text-decoration: none;
+     margin-bottom: 2px; transition: background 0.15s ease, color 0.15s ease;
+    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    position: relative; z-index: 1;
+}
+.sb-item:hover { background: var(--navy-hover); color: #fff; }
+.sb-item:active { background: rgba(249, 115, 22, 0.2); }
+.sb-item.active { background: var(--blue); color: #fff; font-weight: 600; }
+
+.sb-item .ic { width: 22px; text-align: center; font-size: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.chev { margin-left: auto; font-size: 14px; transition: transform 0.2s ease; color: #64748b; padding: 14px; margin: -14px -10px -14px 0; pointer-events: none; }
+.sb-sub { padding-left: 10px; margin-bottom: 6px; }
+.sb-sub-item {
+     display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 34px;
+     border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;
+     color: #94a3b8; text-decoration: none; transition: 0.15s; margin-bottom: 2px;
+     user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    position: relative; z-index: 1;
+}
+.sb-sub-item:hover { color: #fff; background: rgba(255,255,255,0.05); }
+.sb-sub-item:active { background: rgba(255,255,255,0.12); }
+.sb-sub-item.active { color: var(--blue); font-weight: 600; background: rgba(249, 115, 22, 0.1); }
+.sb-sub-item .ic { pointer-events: none; }
+.mobile-hamburger, .mobile-overlay, .sidebar-close-btn { display: none !important; }
+
+/* MAIN WORKSPACE */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; background-color: var(--workspace-bg) !important; width: 100%; min-width: 0; }
+.topbar { background: #fff; padding: 14px 28px; border-bottom: 1px solid var(--border); flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 2px rgba(0,0,0,0.02); z-index: 5; flex-wrap: wrap; gap: 12px; }
+.topbar-title { font-size: 18px; font-weight: 700; color: var(--text); }
+.topbar-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.btn { padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: 0.2s; }
+.btn:hover { opacity: 0.9; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-outline { background: #fff; border: 1px solid #cbd5e1; color: var(--text); }
+
+/* STANDARD EXPORT TOOLBAR (Excel + Print) - used across every list module */
+.export-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.export-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: #fff; color: var(--text); transition: 0.2s; text-decoration: none; white-space: nowrap; }
+.export-btn:hover { border-color: #94a3b8; background: #f8fafc; }
+.export-btn .ic { font-size: 15px; line-height: 1; display: inline-flex; }
+.export-btn.export-btn-excel .ic { color: #16a34a; }
+.export-btn.export-btn-print .ic { color: #475569; }
+
+@media (max-width: 640px) {
+    .export-toolbar { width: 100%; }
+    .export-btn { flex: 1; justify-content: center; }
+}
+
+.content { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 24px 28px; width: 100%; min-width: 0; }
+
+/* DASHBOARD CARDS */
+.dash-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 20px; width: 100%; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: 0.2s; }
+.card-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.card-lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.card-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.icon-green { background: #dcfce7; color: #16a34a; }
+.icon-red { background: #fee2e2; color: #dc2626; }
+.card-val { font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: 4px; letter-spacing: -0.5px; }
+.card-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+/* TABLE METRICS */
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.tbl th { background: #f8fafc; padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
+.tbl td { padding: 14px 16px; border-bottom: 1px solid #f1f5f9; color: var(--text); font-weight: 500; }
+
+/* FIXED SIDE-BY-SIDE PARTY & ITEM DETAILS VIEW */
+.party-layout { display: flex; height: calc(100vh - 120px); background: #fff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); width: 100%; }
+.party-list { width: 320px; border-right: 1px solid var(--border); display: flex; flex-direction: column; background: #fff; flex-shrink: 0; }
+.party-search { padding: 16px; border-bottom: 1px solid var(--border); background: #fff; }
+.party-search input { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 9px 12px; font-size: 13px; outline: none; transition: 0.2s; font-family: inherit; margin-bottom: 0; }
+.party-search input:focus { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.party-thead { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; border-bottom: 1px solid var(--border); background: #f8fafc; }
+.party-rows { flex: 1; overflow-y: auto; }
+.party-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; cursor: pointer; border-bottom: 1px solid #f1f5f9; font-size: 13px; text-decoration: none; color: var(--text); font-weight: 500; }
+.party-row:hover { background: #f8fafc; }
+.party-row.active { background: #eff6ff; border-left: 3px solid var(--blue); padding-left: 13px; font-weight: 600; }
+.amt-red { color: var(--red); font-weight: 600; }
+.amt-green { color: var(--green); font-weight: 600; }
+.party-detail { flex: 1; display: flex; flex-direction: column; background: #fff; min-width: 0; overflow-y: auto; }
+.party-detail-hd { padding: 24px; border-bottom: 1px solid var(--border); background: #fff; }
+.pd-name { font-size: 20px; font-weight: 700; margin-bottom: 16px; color: var(--text); }
+.pd-meta { display: flex; gap: 40px; flex-wrap: wrap; }
+.pd-meta-item .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+.pd-meta-item .val { font-size: 13.5px; font-weight: 500; color: var(--text); }
+.trans-hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--border); background: #f8fafc;}
+.trans-title { font-size: 14px; font-weight: 600; color: var(--text); text-transform: uppercase; letter-spacing: 0.5px;}
+
+/* MODERN SAAS FORM & MODAL DESIGN */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); z-index: 99999; align-items: center; justify-content: center; backdrop-filter: blur(2px); padding: 20px; overflow-y: auto; }
+.modal-overlay.open { display: flex !important; }
+.modal-box { background: #fff; border-radius: 10px; width: 100%; max-width: 700px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1); display: flex; flex-direction: column; margin: auto; }
+.modal-hd { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--border); background: #fff; border-radius: 10px 10px 0 0; position: sticky; top: 0; z-index: 10; }
+.modal-title { font-size: 18px; font-weight: 700; color: var(--text); }
+.modal-close { background: none; border: none; font-size: 20px; color: #94a3b8; cursor: pointer; transition: 0.2s; font-weight: 300; }
+.modal-close:hover { color: var(--red); }
+.modal-body { padding: 24px; flex: 1; background: #fff; }
+.mrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.mgrid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.mfg { display: flex; flex-direction: column; gap: 6px; }
+.mfg label, .modal-body label { font-size: 12.5px; font-weight: 500; color: #475569; margin-bottom: 2px; }
+.mfg label.req::after { content: ' *'; color: var(--red); }
+input[type="text"], input[type="number"], input[type="email"], input[type="password"], input[type="date"], select, textarea {
+    border: 1px solid var(--border); border-radius: 6px; padding: 9px 12px; font-size: 13.5px; font-family: inherit; outline: none; transition: all 0.2s ease; background: #fff; box-sizing: border-box; color: var(--text);
+    min-width: 0 !important;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+
+/* Clean, consistent dropdown arrow */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+    padding-right: 30px !important;
+}
+
+.inv-table input, .inv-table select, .modal-body input, .modal-body select, .modal-body textarea, .mfg input, .mfg select {
+    width: 100%;
+}
+
+.msec-title { font-size: 11.5px; font-weight: 700; color: var(--text); margin: 20px 0 10px 0; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.party-tabs, .nav-tabs, .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); margin: 10px 0 20px 0; padding: 0; list-style: none; }
+.party-tab, .nav-tabs a, .tabs a, .nav-tabs li { padding-bottom: 10px; font-size: 13.5px; font-weight: 500; color: #64748b; cursor: pointer; border-bottom: 2px solid transparent; text-decoration: none; }
+.party-tab:hover { color: #0f172a; }
+.party-tab.active, .nav-tabs a.active, .tabs a.active, .nav-tabs li.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+
+.modal-footer { display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--border); background: #fff; border-radius: 0 0 10px 10px; position: sticky; bottom: 0; z-index: 10; }
+.btn-cancel { background: #fff; color: #475569; border: 1px solid #cbd5e1; padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+.btn-cancel:hover { background: #f8fafc; color: #0f172a; }
+.btn-save-new { background: #fff; color: var(--blue); border: 1px solid var(--blue); padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+.btn-save-new:hover { background: #eff6ff; }
+.btn-save2 { background: var(--blue); color: #fff; border: none; padding: 8px 24px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+.btn-save2:hover { background: var(--blue-d); }
+
+/* EXPORT BUTTON ALIGNMENT FIX */
+a[href*="excel" i], a[href*="export" i], button[onclick*="print" i], a[href*="print" i] {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+    text-decoration: none !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 6px 10px !important;
+    cursor: pointer !important;
+    vertical-align: middle !important;
+    transition: transform 0.15s ease !important;
+}
+
+a[href*="excel" i]:hover, a[href*="export" i]:hover, button[onclick*="print" i]:hover {
+    transform: scale(1.08) !important;
+}
+
+a[href*="excel" i] img, a[href*="export" i] img, a[href*="excel" i] i, .fa-file-excel {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 26px !important;
+    color: #1D7335 !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+}
+
+button[onclick*="print" i] i, a[href*="print" i] i, .fa-print, .ph-printer {
+    font-size: 25px !important;
+    color: #10B981 !important;
+    margin: 0 !important;
+    display: block !important;
+}
+
+/* ==========================================================================
+   OPTIMIZED MOBILE RESPONSIVE ENGINE (Play Store APK Ready)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+
+    /* --- GLOBAL TOUCH RESPONSIVENESS (APK / mobile web) ---
+       touch-action: manipulation removes the ~300ms tap-delay browsers use
+       to detect double-tap-to-zoom, and disables pinch/double-tap-zoom
+       gestures on interactive elements. Without this, EVERY tap on a
+       button/link/row on mobile has a noticeable ~300ms lag before it
+       registers, which reads as "unresponsive" or needing a double-tap.
+       Applied broadly here (not just to the sidebar) so buttons, table
+       rows, form fields, and the 3-dot action menus all feel instant. */
+    a, button, input, select, textarea,
+    .btn, .tb-btn, .am-trigger, .am-item,
+    .party-row, .trans-row, .card, .sb-item, .sb-sub-item,
+    [role="button"], [onclick] {
+        touch-action: manipulation !important;
+        -webkit-tap-highlight-color: rgba(37, 99, 235, 0.10) !important;
+    }
+
+    /* --- BASE RESET --- */
+    html, body, .app, .main {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+    
+    /* Flexbox children default to min-width:auto which lets content blow out
+       the container. min-width:0 here is the root fix for "cut-off" columns. */
+    .app, .main { min-width: 0 !important; }
+
+    /* NOTE: .app's height/overflow rules live in the SECOND mobile media
+       query block below (body-driven scroll: .app grows with content,
+       overflow-y: visible, the window/body scrolls). A duplicate rule used
+       to exist here too, setting overflow-y: auto with a conflicting
+       !important — having both active caused unpredictable/broken
+       scrolling depending on stylesheet parse order. Do not redefine
+       .app's height or overflow here; edit the second block instead. */
+
+    /* Hide Windows download button on mobile */
+    a[href*="windows"], button[id*="windows" i], .windows-download-banner, #installAppBtn { display: none !important; }
+
+    /* --- TOPBAR --- */
+    .topbar { 
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 999 !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        /* Symmetric padding: hamburger is position:fixed so it does NOT
+           consume layout space. This lets the dashboard brand header and all
+           plain-text page titles centre properly in the full viewport width. */
+        padding: 12px 16px 16px 16px !important;
+        gap: 12px !important;
+        background: rgba(255,255,255,0.97) !important;
+        /* backdrop-filter removed — blur re-composites on every scroll frame
+           causing universal jank on mid-range Android phones */
+        border-bottom: 1px solid #e2e8f0 !important;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03) !important;
+    }
+    /* Plain-text page titles: shift right to clear the hamburger */
+    .topbar-title {
+        font-size: 18px !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        text-align: center !important;
+        padding-left: 44px !important;
+        padding-right: 44px !important;
+    }
+    /* Dashboard brand header self-centres — no extra indent needed */
+    .topbar-title:has(.db-header) {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    
+    /* --- TOPBAR ACTIONS: stack export-toolbar above primary action button --- 
+       Using flex-column so the export toolbar sits on its own row and the
+       primary "Add X" button gets a full-width row below it. */
+    .topbar-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 10px !important;
+        align-items: stretch !important;
+    }
+    
+    .topbar-actions .export-toolbar {
+        width: 100% !important;
+        display: flex !important;
+        gap: 8px !important;
+    }
+    
+    .topbar-actions .export-btn {
+        flex: 1 !important;
+        justify-content: center !important;
+        padding: 10px 8px !important;
+        font-size: 13px !important;
+    }
+    
+    /* Primary action button (+ Add Sale, + Add Purchase, etc.) full width */
+    .topbar-actions .btn {
+        width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
+        padding: 12px !important;
+        font-size: 15px !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+    }
+    
+    /* Dashboard "Add Sale" + "Add Purchase" side-by-side grid */
+    .dashboard-actions {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        width: 100% !important;
+        gap: 10px !important;
+    }
+    .dashboard-actions .btn {
+        width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
+        padding: 12px !important;
+        font-size: 14px !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+    }
+
+    /* --- HAMBURGER BUTTON --- 
+       Clean, visible icon button on the light topbar.
+       It is completely hidden when the sidebar is open because the sidebar
+       already has its own X close button. */
+    .mobile-hamburger {
+        display: flex !important;
+        position: fixed !important;
+        top: 16px !important;
+        left: 16px !important;
+        z-index: 10002 !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+        color: #0f172a !important;
+        border: 1px solid rgba(15, 23, 42, 0.08) !important;
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 10px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 24px !important;
+        cursor: pointer !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        transition: background 0.15s ease, transform 0.15s ease, color 0.15s ease !important;
+    }
+    .mobile-hamburger:active { background: #f1f5f9 !important; transform: scale(0.92) !important; }
+    
+    /* Hide hamburger when the sidebar drawer is open */
+    .app:has(.sidebar.open) .mobile-hamburger,
+    body:has(.sidebar.open) .mobile-hamburger {
+        display: none !important;
+    }
+
+    /* --- SIDEBAR (mobile: slide-in drawer) ---
+       Uses transform:translateX() instead of animating `left`. Animating
+       `left` forces the browser to recalculate layout on every single
+       frame of the transition (expensive), which is what caused the
+       visible stutter/"blink" on mid-range Android phones and inside the
+       APK WebView. transform is GPU-composited and never touches layout,
+       so the slide is smooth even on weaker hardware. */
+    .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        transform: translateX(-100%) !important;
+        width: 280px !important;
+        height: 100vh !important;
+        height: 100dvh !important;   /* dvh accounts for the mobile browser's
+                                         address bar; plain vh uses the LARGEST
+                                         possible viewport, which is often
+                                         taller than what's actually visible —
+                                         that mismatch is what cut off Logout
+                                         at the bottom on many Android phones.
+                                         The vh line above is a fallback for
+                                         older browsers without dvh support;
+                                         browsers that understand dvh use this
+                                         line since it comes second. */
+        max-height: 100vh !important;
+        max-height: 100dvh !important;
+        z-index: 10001 !important;
+        transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        will-change: transform !important;
+        box-shadow: 10px 0 30px rgba(0,0,0,0.35) !important;
+        border-bottom: none !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+        /* On mobile the sidebar is out of normal flow (position:fixed), 
+           so it does NOT push the main content */
+    }
+    .sidebar.open {
+        transform: translateX(0) !important;
+    }
+    .sidebar-close-btn {
+        display: flex !important;
+        position: absolute !important;
+        top: 16px !important;
+        right: 16px !important;
+        width: 44px !important;
+        height: 44px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 22px !important;
+        background: rgba(255,255,255,0.15) !important;
+        border-radius: 8px !important;
+        color: #fff !important;
+        cursor: pointer !important;
+        z-index: 1 !important;
+        touch-action: manipulation !important;
+    }
+
+    /* --- TOUCH RESPONSIVENESS ---
+       touch-action: manipulation removes the ~300ms tap-delay browsers use
+       to detect double-tap-to-zoom, which is what made buttons/links feel
+       laggy or need a double-tap to register. Applied to every interactive
+       element in the sidebar and topbar. */
+    .mobile-hamburger,
+    .sb-item,
+    .sb-sub-item,
+    .sb-item a,
+    .sb-sub-item a,
+    .sidebar a,
+    .sidebar [role="button"] {
+        touch-action: manipulation !important;
+        -webkit-tap-highlight-color: rgba(37, 99, 235, 0.12) !important;
+    }
+
+    /* Immediate visual feedback on tap (real native-app feel) instead of
+       waiting for the full click event round-trip */
+    .sb-item:active, .sb-sub-item:active {
+        background: rgba(255,255,255,0.08) !important;
+        transition: background 0.05s ease !important;
+    }
+    .mobile-hamburger:active {
+        transform: scale(0.92) !important;
+    }
+
+    .sb-nav { padding: 16px !important; }
+    .sb-item { font-size: 15px !important; padding: 16px !important; border-radius: 10px !important; margin-bottom: 6px !important; font-weight: 600 !important; }
+    .sb-sub-item { font-size: 14px !important; padding: 14px 16px 14px 48px !important; margin-bottom: 4px !important; border-radius: 8px !important; }
+
+    /* --- MOBILE OVERLAY (darkens main content when sidebar is open) ---
+       backdrop-filter:blur() removed here too - same recompositing-every-
+       frame cost as the topbar blur that was already fixed. A plain
+       translucent background gives the same visual dimming effect at a
+       fraction of the GPU cost, which matters a lot in an embedded APK
+       WebView with no hardware acceleration headroom to spare. */
+    .mobile-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        background: rgba(15, 23, 42, 0.55) !important;
+        z-index: 10000 !important;
+        display: none !important;
+        cursor: pointer !important;
+        touch-action: manipulation !important;
+    }
+    .mobile-overlay.open {
+        display: block !important;
+    }
+
+    /* --- CONTENT AREA ---
+       NOTE: The authoritative .content rules (padding, overflow, scroll
+       ownership) live in the SECOND mobile media query block below, using
+       the body-driven scroll architecture (overflow-y: visible here,
+       window/body handles the actual scrolling). A duplicate block used to
+       exist here with overflow-y implied scrollable via
+       -webkit-overflow-scrolling — having BOTH active at once left the
+       browser with contradictory instructions about which element owns
+       the scroll, which is what caused stuck/janky scrolling on some
+       devices. Do not redefine .content's overflow/scroll behavior here. */
+
+    /* --- CONTAINERS & CARDS --- */
+    .container, .container-fluid, .card, .box, .party-detail, .inv-page {
+        width: 100% !important;
+        max-width: 100vw !important;
+        box-sizing: border-box !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    /* Cards that wrap list tables must allow horizontal scroll, not clip columns.
+       The inline overflow:hidden on these cards is what was hiding left/right columns. */
+    .card {
+        overflow: visible !important;
+    }
+    /* Scoped re-hide: only non-table cards clip overflow (modals, dashboard metrics) */
+    .card:not(:has(table)) {
+        overflow: hidden !important;
+    }
+
+    /* --- BOOTSTRAP-STYLE ROW/COL --- */
+    .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+    }
+    .col, [class*="col-"], .mrow, .mgrid3 {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-bottom: 8px !important;
+    }
+
+    /* --- FLEX WRAPPERS IN FORMS & CARDS --- */
+    .card-body .d-flex, .content .d-flex, form .d-flex, 
+    .card div[style*="display: flex"], .content div[style*="display: flex"] {
+        flex-wrap: wrap !important;
+        width: 100% !important;
+        gap: 10px !important;
+    }
+
+    /* --- INPUTS, SELECTS & TEXTAREAS --- */
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea, .form-control {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: 48px !important;
+        font-size: 15px !important;
+        border-radius: 8px !important;
+        box-sizing: border-box !important;
+    }
+    textarea { height: auto !important; min-height: 80px !important; }
+    
+    /* Input-groups (e.g. prefix + input) should stay single-line */
+    .input-group {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+    }
+    .input-group input, .input-group select {
+        min-width: 0 !important;
+    }
+
+    /* --- FILTER BARS (estimates, purchase, reports, etc.) ---
+       These flex rows have date-pickers + range selects that overflow.
+       Force wrap so each control drops to a new line on narrow screens. */
+    .filter-bar,
+    .vy-top-filter-bar,
+    .rep-filter-group {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 12px !important;
+        align-items: stretch !important;
+    }
+    
+    .filter-bar > *, .vy-top-filter-bar > *, .rep-filter-group > * {
+        flex: 1 1 auto !important;
+        min-width: 140px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    
+    /* Date range pill (contains from + To + to date) - stays on one line,
+       wraps as a unit */
+    .filter-pill {
+        min-width: 0 !important;
+        flex: 1 1 160px !important;
+        font-size: 13px !important;
+        height: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    
+    /* Nested date inputs inside a filter-pill stay natural width */
+    .filter-pill input[type="date"] {
+        width: auto !important;
+        min-width: 0 !important;
+        height: auto !important;
+        font-size: 13px !important;
+        flex: 1 !important;
+    }
+    
+    /* Filter "Filter by:" label - full width on its own line for clarity */
+    .filter-bar > span[style*="color"],
+    .filter-bar > span:first-child {
+        width: 100% !important;
+        font-size: 12px !important;
+        color: var(--muted) !important;
+    }
+
+    /* --- FORM GRIDS - collapse all fixed multi-column grids ---
+       item-form-row, inv-header-grid, stock-row, etc. are all CSS Grid
+       on desktop. None fit narrow screens - force to single column. */
+    .item-form-row, .inv-header-grid, .inv-bottom-grid, .stock-row, 
+    .form-grid, .fi-grid, .price-fields-row, .price-cards-row,
+    .contact-grid, .mgrid3 {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: none !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+    .item-form-row > *, .inv-header-grid > *, .inv-bottom-grid > *, 
+    .stock-row > *, .form-grid > *, .fi-grid > *, 
+    .price-fields-row > *, .price-cards-row > *, .contact-grid > *, .mgrid3 > * {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+    
+    /* Safety net: any inline-style grid that isn't already auto-fit/auto-fill */
+    [style*="display:grid"]:not([style*="auto-fit"]):not([style*="auto-fill"]),
+    [style*="display: grid"]:not([style*="auto-fit"]):not([style*="auto-fill"]) {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    /* --- LIST TABLES (.tbl - used on Sale Invoices, Items, Reports, etc.) ---
+       These tables have 6-8 columns totalling 700px+. On mobile they must
+       scroll horizontally rather than being clipped. The .card parent's
+       inline overflow:hidden was hiding columns; .tbl is made directly
+       scrollable so it works regardless of the wrapper's overflow value. */
+    .tbl {
+        display: block !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        min-width: 0 !important;
+        border-radius: 8px !important;
+        border: 1px solid #e2e8f0 !important;
+    }
+    .tbl thead, .tbl tbody {
+        display: table !important;
+        width: 100% !important;
+        min-width: 640px !important;
+    }
+    .tbl::-webkit-scrollbar { height: 5px !important; }
+    .tbl::-webkit-scrollbar-track { background: #f1f5f9 !important; }
+    .tbl::-webkit-scrollbar-thumb { background: #94a3b8 !important; border-radius: 3px !important; }
+    
+    /* Generic table wrapper rule (catches tables wrapped in a scrollable div) */
+    .table-responsive, .table-responsive-wrapper, 
+    div[style*="overflow: auto"], div[style*="overflow:auto"],
+    div[style*="overflow-x: auto"], div:has(> table), form:has(> table) {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 8px !important;
+        margin-bottom: 16px !important;
+        padding-bottom: 10px !important;
+    }
+    table, .table {
+        min-width: 700px !important;
+        width: 100% !important;
+    }
+
+    /* --- INVOICE-STYLE ITEM-ENTRY TABLES (Sale, Purchase, Estimate, etc.) ---
+       Too many narrow columns with live inputs - make the table itself scroll. */
+    .inv-table, .item-table, .rep-tbl {
+        display: block !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        min-width: 0 !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 8px !important;
+    }
+    .inv-table thead, .item-table thead, .rep-tbl thead,
+    .inv-table tbody, .item-table tbody, .rep-tbl tbody {
+        display: table !important;
+        width: 100% !important;
+        min-width: 640px !important;
+    }
+    /* Inside invoice tables, inputs stay compact - do NOT force full-width */
+    .inv-table input:not([type="checkbox"]), .inv-table select,
+    .item-table input:not([type="checkbox"]), .item-table select {
+        width: 100% !important;
+        min-width: 60px !important;
+        max-width: none !important;
+        height: 40px !important;
+        font-size: 13px !important;
+    }
+    .inv-table::-webkit-scrollbar, .item-table::-webkit-scrollbar,
+    .rep-tbl::-webkit-scrollbar { height: 5px !important; }
+    .inv-table::-webkit-scrollbar-thumb, .item-table::-webkit-scrollbar-thumb,
+    .rep-tbl::-webkit-scrollbar-thumb { background: #94a3b8 !important; border-radius: 3px !important; }
+
+    /* --- PARTY LAYOUT (split-pane): stack list on top of detail --- */
+    .party-layout {
+        flex-direction: column !important;
+        height: auto !important;
+    }
+    .party-list {
+        width: 100% !important;
+        max-height: 300px !important;
+        border-right: none !important;
+        border-bottom: 1px solid var(--border) !important;
+    }
+
+
+    /* --- DASHBOARD CHART CARD --- */
+    .dchart-top { padding: 18px 16px 50px !important; }
+    .dchart-title { font-size: 11px !important; }
+    .dchart-val { font-size: 24px !important; }
+    .dchart-badge { font-size: 11.5px !important; padding: 5px 10px !important; white-space: nowrap !important; }
+    .dchart-canvas-wrap { margin: -38px 6px 0 !important; height: 220px !important; padding: 14px 8px 4px !important; }
+
+    /* --- MODAL: full-screen on mobile --- */
+    .modal-overlay { padding: 0 !important; align-items: flex-end !important; }
+    .modal-box { 
+        max-width: 100% !important; 
+        width: 100% !important; 
+        max-height: 92vh !important; 
+        border-radius: 16px 16px 0 0 !important;
+        margin: 0 !important;
+    }
+
+    /* --- BACK LINK ROW --- */
+    .back-link-row, [style*="Back to"] { padding: 8px 0 !important; }
+
+    /* --- STAT CARDS on report/list pages --- */
+    .stat-card { max-width: 100% !important; }
+    .stat-value { font-size: 20px !important; }
+
+    /* =========================================================================
+       MODULE-SPECIFIC MOBILE FIXES 
+       Fixes: date boxes, payment/credit forms, 3-dot menus
+       ========================================================================= */
+       
+    /* Date inputs never get cut off & look native like Vyapar */
+    input[type="date"],
+    input[type="datetime-local"],
+    input.datepicker,
+    input[type="text"].date,
+    input[name*="date"],
+    input[id*="date"],
+    input[class*="date"],
+    input[class*="Date"],
+    input[placeholder*="date"] {
+        min-width: 130px !important;
+        width: auto !important;
+        max-width: 100% !important;
+        position: relative !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'%3E%3C/rect%3E%3Cline x1='16' y1='2' x2='16' y2='6'%3E%3C/line%3E%3Cline x1='8' y1='2' x2='8' y2='6'%3E%3C/line%3E%3Cline x1='3' y1='10' x2='21' y2='10'%3E%3C/line%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 12px center !important;
+        background-size: 18px !important;
+        padding-right: 36px !important;
+    }
+
+    /* Make the entire input area clickable to open the Android calendar spinner */
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        opacity: 0 !important;
+        cursor: pointer !important;
+        z-index: 10 !important;
+    }
+
+    /* Date filter rows (Sales/Purchase/Reports) align side by side */
+    .date-filter-row,
+    .filter-date-row,
+    .date-range-row,
+    .date-range,
+    [class*="date-filter"],
+    div[class*="date"][class*="range"],
+    form[class*="filter"] {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+    
+    .date-filter-row input,
+    .date-filter-row select,
+    .date-range-row input,
+    .date-range-row select,
+    .date-range input,
+    .date-range select,
+    [class*="date-filter"] input,
+    [class*="date-filter"] select,
+    [class*="date-range"] input,
+    [class*="date-range"] select {
+        flex: 1 1 120px !important;
+        min-width: 120px !important;
+        max-width: 100% !important;
+        height: 42px !important;
+    }
+
+    /* Page header and title rows keep buttons aligned */
+    .page-header,
+    .page-hd,
+    .list-header,
+    .section-header,
+    .top-header,
+    .page-title-row,
+    .content-header,
+    div:has(> h1):has(> .btn),
+    div:has(> h2):has(> .btn),
+    div:has(> h3):has(> .btn),
+    div:has(> .page-title):has(> .btn) {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+    
+    .page-header h1, .page-header h2, .page-header h3,
+    .page-title-row h1, .page-title-row h2, .page-title-row h3,
+    .page-title, .section-title, .list-title, .content-title {
+        flex: 1 1 auto !important;
+        min-width: 140px !important;
+        margin: 0 !important;
+    }
+
+    /* Excel / Print / CSV button groups align */
+    .header-actions,
+    .page-actions,
+    .top-actions,
+    .action-group,
+    .btn-group,
+    div:has(> .btn-excel):has(> .btn-print),
+    div:has(> .btn-csv):has(> .btn-print),
+    div:has(> .btn-export):has(> .btn-print) {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    /* 3-dot / dropdown menus: print icon aligned with text */
+    .dropdown-menu,
+    .dropdown,
+    .menu,
+    .action-menu,
+    .more-menu,
+    .context-menu,
+    .options-menu,
+    .dropdown-list,
+    .menu-list,
+    .popover-menu,
+    .drop-menu {
+        min-width: 160px !important;
+        max-width: 260px !important;
+        width: auto !important;
+    }
+    
+    .dropdown-menu a,
+    .dropdown-menu button,
+    .dropdown-menu li,
+    .dropdown-menu .item,
+    .action-menu a,
+    .action-menu button,
+    .action-menu li,
+    .action-menu .item,
+    .menu a,
+    .menu button,
+    .menu li,
+    .menu .item,
+    .dropdown a,
+    .dropdown button,
+    .dropdown li,
+    .dropdown .item {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 8px !important;
+        text-align: left !important;
+        width: 100% !important;
+        padding: 8px 12px !important;
+        white-space: nowrap !important;
+    }
+    
+    .dropdown-menu .ph,
+    .action-menu .ph,
+    .menu .ph,
+    .dropdown .ph,
+    .dropdown-menu .icon,
+    .action-menu .icon,
+    .menu .icon,
+    .dropdown .icon,
+    .dropdown-menu svg,
+    .action-menu svg,
+    .menu svg,
+    .dropdown svg {
+        flex-shrink: 0 !important;
+        width: 18px !important;
+        text-align: center !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    /* Modal / payment / credit forms: bigger inputs, stacked rows */
+    .modal-box input,
+    .modal-box select,
+    .modal-box textarea,
+    .modal-content input,
+    .modal-content select,
+    .modal-content textarea,
+    .payment-form input,
+    .payment-form select,
+    .payment-form textarea,
+    .credit-form input,
+    .credit-form select,
+    .credit-form textarea,
+    .invoice-modal input,
+    .invoice-modal select,
+    .invoice-modal textarea,
+    .form-modal input,
+    .form-modal select,
+    .form-modal textarea {
+        width: 100% !important;
+        min-height: 42px !important;
+        font-size: 14px !important;
+        padding: 8px 12px !important;
+    }
+    
+    .modal-box .form-row,
+    .modal-box .row,
+    .modal-content .form-row,
+    .modal-content .row,
+    .payment-form .form-row,
+    .payment-form .row,
+    .credit-form .form-row,
+    .credit-form .row,
+    .invoice-modal .form-row,
+    .invoice-modal .row,
+    .form-modal .form-row,
+    .form-modal .row {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+    
+    .modal-box .form-row > *,
+    .modal-box .row > *,
+    .modal-content .form-row > *,
+    .modal-content .row > *,
+    .payment-form .form-row > *,
+    .payment-form .row > *,
+    .credit-form .form-row > *,
+    .credit-form .row > *,
+    .invoice-modal .form-row > *,
+    .invoice-modal .row > *,
+    .form-modal .form-row > *,
+    .form-modal .row > * {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Attendance date picker full width */
+    .attendance-date,
+    .att-date,
+    .date-picker-wrap,
+    .attendance-header input[type="date"],
+    input[type="date"].attendance-date {
+        min-width: 150px !important;
+        width: auto !important;
+        max-width: 100% !important;
+    }
+
+    /* Sales / Purchase / Invoice form rows stack vertically */
+    .sales-form .form-row,
+    .purchase-form .form-row,
+    .invoice-form .form-row,
+    .estimate-form .form-row,
+    .order-form .form-row,
+    .delivery-form .form-row,
+    .sales-form .row,
+    .purchase-form .row,
+    .invoice-form .row,
+    .estimate-form .row,
+    .order-form .row,
+    .delivery-form .row {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+    
+    .sales-form .form-row > *,
+    .purchase-form .form-row > *,
+    .invoice-form .form-row > *,
+    .estimate-form .form-row > *,
+    .order-form .form-row > *,
+    .delivery-form .form-row > *,
+    .sales-form .row > *,
+    .purchase-form .row > *,
+    .invoice-form .row > *,
+    .estimate-form .row > *,
+    .order-form .row > *,
+    .delivery-form .row > * {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* PRINT STYLES */
+@media screen and (max-width: 768px) {
+    /* --- BASE RESET --- */
+    /* On mobile the WINDOW/BODY scrolls vertically — no inner div needs to.
+       Desktop sets .app and .main to overflow:hidden (shorthand clamps BOTH
+       axes). We must explicitly un-clip overflow-y here, otherwise all content
+       taller than the first screenful is silently hidden and the page cannot
+       scroll at all. */
+    html, body {
+        max-width: 100vw !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;          /* window scroll */
+        height: auto !important;
+        min-height: 100vh !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior-x: none !important;
+        touch-action: pan-y !important;
+    }
+    .app {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+        height: auto !important;              /* grow to fit — body scrolls */
+        min-height: 100vh !important;
+        overflow-x: hidden !important;
+        overflow-y: visible !important;       /* don't clip — body handles scroll */
+        background: #f8fafc !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .main {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+        height: auto !important;              /* grow to fit — body scrolls */
+        overflow-x: hidden !important;
+        overflow-y: visible !important;       /* don't clip — body handles scroll */
+        background: #f1f5f9 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        /* NO transform here: transform+overflow:hidden creates a new block
+           formatting context that blocks the body scroll chain */
+        touch-action: pan-y !important;
+    }
+    .content {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;              /* grow to fit — body scrolls */
+        overflow-x: hidden !important;
+        overflow-y: visible !important;       /* don't clip — body handles scroll */
+        padding: 0 0 80px !important;         /* edge-to-edge on mobile, per
+            explicit request — cards now touch the screen's left/right
+            edges exactly. bottom pad = nav bar clearance, kept as-is. */
+        box-sizing: border-box !important;
+        touch-action: pan-y !important;
+    }
+    
+    /* Hide Windows download button on mobile */
+    a[href*="windows"], button[id*="windows" i], .windows-download-banner, #installAppBtn { display: none !important; }
+
+    /* --- TOPBAR --- */
+    .topbar { 
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 999 !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        /* Symmetric padding: the hamburger is position:fixed and does NOT
+           occupy layout flow, so we don't need 72px left indent.
+           Both the dashboard brand header and plain text page titles
+           now centre correctly across the full viewport width. */
+        padding: 12px 16px 16px 16px !important;
+        gap: 12px !important;
+        background: rgba(255,255,255,0.97) !important;
+        /* backdrop-filter removed — blur re-composites on every scroll frame
+           causing universal jank on mid-range Android phones */
+        border-bottom: 1px solid #e2e8f0 !important;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03) !important;
+    }
+    /* Plain-text page titles: indent to stay clear of the hamburger */
+    .topbar-title {
+        font-size: 18px !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        text-align: center !important;
+        padding-left: 44px !important;
+        padding-right: 44px !important;
+    }
+    /* Dashboard brand header self-centres; no extra indent needed */
+    .topbar-title:has(.db-header) {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    
+    /* --- TOPBAR ACTIONS: stack export-toolbar above primary action button --- */
+    .topbar-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 10px !important;
+        align-items: stretch !important;
+    }
+    
+    .topbar-actions .export-toolbar {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 8px !important;
+    }
+    
+    .topbar-actions .export-btn {
+        flex: 1 !important;
+        justify-content: center !important;
+        padding: 10px 8px !important;
+        font-size: 13px !important;
+    }
+    
+    /* Primary action button (+ Add Sale, + Add Purchase, etc.) full width */
+    .topbar-actions .btn {
+        width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
+        padding: 12px !important;
+        font-size: 15px !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+    }
+    
+    /* Dashboard "Add Sale" + "Add Purchase" side-by-side grid */
+    .dashboard-actions {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        width: 100% !important;
+        gap: 10px !important;
+    }
+    .dashboard-actions .btn {
+        width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
+        padding: 12px !important;
+        font-size: 14px !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+    }
+
+    /* --- HAMBURGER BUTTON --- */
+    .mobile-hamburger {
+        display: flex !important;
+        position: fixed !important;
+        top: 16px !important;
+        left: 16px !important;
+        z-index: 10002 !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+        color: #0f172a !important;
+        border: 1px solid rgba(15, 23, 42, 0.08) !important;
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 10px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 24px !important;
+        cursor: pointer !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        transition: background 0.15s ease, transform 0.15s ease, color 0.15s ease !important;
+    }
+    .mobile-hamburger:active { background: #f1f5f9 !important; transform: scale(0.92) !important; }
+    
+    /* Hide hamburger when the sidebar drawer is open */
+    .app:has(.sidebar.open) .mobile-hamburger,
+    body:has(.sidebar.open) .mobile-hamburger {
+        display: none !important;
+    }
+
+    /* --- SIDEBAR (mobile: slide-in drawer) ---
+       NOTE: The actual .sidebar / .sidebar.open / .sidebar-close-btn rules
+       live in the FIRST mobile media query block above (~line 480) using
+       transform:translateX() for smooth GPU-composited animation. A
+       duplicate `left:-300px` version used to exist here too — having BOTH
+       rules active at once (one animating `transform`, one animating `left`)
+       is exactly what caused the sidebar to visibly blink/stutter on open.
+       Do not re-add sidebar positioning rules here; edit the block above. */
+
+    .sb-nav { padding: 16px !important; }
+    .sb-item { font-size: 15px !important; padding: 16px !important; border-radius: 10px !important; margin-bottom: 6px !important; font-weight: 600 !important; }
+    .sb-sub-item { font-size: 14px !important; padding: 14px 16px 14px 48px !important; margin-bottom: 4px !important; border-radius: 8px !important; }
+
+    /* --- MOBILE OVERLAY (darkens main content when sidebar is open) ---
+       NOTE: The real .mobile-overlay rule lives in the FIRST mobile media
+       query block above, deliberately WITHOUT backdrop-filter to save GPU
+       cost in the embedded APK WebView. A duplicate here used to re-add
+       backdrop-filter: blur(3px), silently undoing that optimization and
+       adding to the visible jank on open/close. Do not re-add it here. */
+
+    /* --- MAIN CONTENT --- */
+    /* (Moved to BASE RESET block above for clarity) */
+
+    /* --- TABLES --- */
+    .table-responsive, 
+    .tbl-wrap,
+    .vy-table-container {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+    }
+    .tbl, .vy-table {
+        width: 100% !important;
+        min-width: 640px !important;
+    }
+    .tbl th, .tbl td, .vy-table th, .vy-table td {
+        white-space: nowrap !important;
+    }
+
+    /* --- FORMS --- */
+    .form-row, .form-group, .mfg, .form-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+    .form-row > *, .form-group > *, .mfg > *, .form-grid > *,
+    .form-grid .form-group, .form-grid label + input, .form-grid label + select, .form-grid label + textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .form-grid label { display: block !important; width: 100% !important; }
+    .form-grid input, .form-grid select, .form-grid textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 44px !important;
+        font-size: 14px !important;
+        box-sizing: border-box !important;
+    }
+    .form-grid textarea { height: auto !important; min-height: 80px !important; }
+
+    /* MODALS: full-width on mobile, single column forms */
+    .modal-overlay, .modal-backdrop, .am-overlay {
+        align-items: flex-end !important;
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+    .modal-overlay.open, .modal-backdrop.open, .am-overlay.am-show { padding: 0 !important; }
+    
+    .modal-box, .am-confirm-box, [class*="modal-box"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 16px 16px 0 0 !important;
+        max-height: 90vh !important;
+        overflow-y: auto !important;
+    }
+    .modal-bdy, .modal-body, .am-confirm-box {
+        padding: 16px !important;
+    }
+    .modal-ftr, .modal-footer {
+        padding: 14px 16px !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+    .modal-ftr .btn, .modal-footer .btn, .modal-ftr button, .modal-footer button,
+    .am-confirm-actions .am-btn-cancel, .am-confirm-actions .am-btn-delete {
+        width: 100% !important;
+        justify-content: center !important;
+        height: 44px !important;
+    }
+
+    /* --- VYAPAR-STYLE LIST PAGES (Sales, Purchase, Credit/Debit Note, Payment In/Out) --- */
+    html body .app .main .vy-header-container {
+        padding: 76px 10px 12px !important;
+        background: #f1f5f9 !important;
+    }
+    
+    html body .app .main .vy-top-filter-bar,
+    html body .app .main .vy-sub-filters-row {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        width: 100% !important;
+        padding: 14px !important;
+        border-radius: 12px !important;
+        box-sizing: border-box !important;
+    }
+    
+    html body .app .main .vy-filter-left-group,
+    html body .app .main .vy-filter-center-group,
+    html body .app .main .vy-filter-right-group,
+    html body .app .main .vy-sub-right-group {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+    
+    html body .app .main .vy-filter-right-group .vy-btn-red,
+    html body .app .main .vy-filter-right-group .vy-btn-blue,
+    html body .app .main .vy-sub-filters-row .vy-add-btn,
+    html body .app .main .vy-sub-filters-row > .vy-select,
+    html body .app .main .vy-select.bold-select,
+    html body .app .main .vy-select.all-firms {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 44px !important;
+        font-size: 14px !important;
+        box-sizing: border-box !important;
+    }
+    
+    /* Date pill: full width, row layout with wrapping, labels as buttons */
+    html body .app .main .vy-date-pill {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 44px !important;
+        border-radius: 8px !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        border: 1px solid #ccc !important;
+    }
+    html body .app .main .vy-date-pill .lbl {
+        flex: 0 0 80px !important;
+        height: 44px !important;
+        justify-content: center !important;
+        font-size: 13px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    html body .app .main .vy-date-pill .vy-date-input {
+        flex: 1 1 120px !important;
+        min-width: 120px !important;
+        height: 44px !important;
+        font-size: 14px !important;
+        padding: 0 8px !important;
+        box-sizing: border-box !important;
+        border: none !important;
+        outline: none !important;
+    }
+    
+    /* Export buttons side-by-side */
+    html body .app .main .export-toolbar,
+    html body .app .main .vy-sub-right-group,
+    html body .app .main .filter-right,
+    html body .app .main .topbar-actions .export-toolbar {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+    html body .app .main .export-btn,
+    html body .app .main .vy-sub-right-group .export-btn,
+    html body .app .main .topbar-actions .export-btn {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        flex: 1 1 auto !important;
+        height: 44px !important;
+        font-size: 13px !important;
+        white-space: nowrap !important;
+    }
+    html body .app .main .export-btn .ic,
+    html body .app .main .export-btn i {
+        margin: 0 !important;
+        font-size: 18px !important;
+    }
+    
+    /* Search boxes full width */
+    html body .app .main .vy-search-container,
+    html body .app .main .search-container,
+    html body .app .main .search-box {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    html body .app .main .vy-search-container input,
+    html body .app .main .search-container input,
+    html body .app .main .search-box input {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 44px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Generic filter bar date inputs */
+    html body .app .main .filter-bar,
+    html body .app .main .filter-row,
+    html body .app .main .date-filter,
+    html body .app .main .date-range,
+    html body .app .main .filter-date-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+    html body .app .main .filter-bar input[type="date"],
+    html body .app .main .filter-bar select,
+    html body .app .main .filter-row input[type="date"],
+    html body .app .main .filter-row select,
+    html body .app .main .date-filter input[type="date"],
+    html body .app .main .date-filter select,
+    html body .app .main .date-range input[type="date"],
+    html body .app .main .date-range select,
+    html body .app .main .filter-date-row input[type="date"],
+    html body .app .main .filter-date-row select {
+        flex: 1 1 120px !important;
+        min-width: 120px !important;
+        height: 44px !important;
+        font-size: 14px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* --- SALARY / PAYROLL PAGE --- */
+    html body .app .main .att-datebar {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px !important;
+        padding: 12px !important;
+        border-radius: 12px !important;
+    }
+    html body .app .main .stat-row {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+    html body .app .main .stat-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    html body .app .main .pay-btn {
+        width: 100% !important;
+        height: 36px !important;
+        justify-content: center !important;
+    }
+
+    /* --- LOAN ACCOUNTS & EMPTY HERO PAGES --- */
+    html body .app .main .empty-hero {
+        padding: 28px 14px !important;
+    }
+    html body .app .main .feature-row {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+        width: 100% !important;
+    }
+    html body .app .main .feature-card {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    html body .app .main .feature-card .fi {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 18px !important;
+    }
+
+    /* --- DASHBOARD MOBILE — identical desktop look, only stacked for narrow screens --- */
+
+    /* Header: only stack vertically. Keep desktop logo, gradient, badge exactly as-is. */
+    html body .app .main .db-header {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+    html body .app .main .db-brand {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+    html body .app .main .db-title-group { text-align: center !important; }
+    html body .app .main .db-company {
+        white-space: normal !important;
+        text-align: center !important;
+    }
+    html body .app .main .db-portal-badge { justify-content: center !important; }
+
+    /* Always hide "Install App" button on mobile — it is a desktop PWA prompt */
+    #installAppBtn { display: none !important; }
+
+    /* Action buttons: full-width, stacked layout on mobile */
+    html body .app .main .db-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+        align-items: stretch !important;
+    }
+    /* "Add Sale" + "Add Purchase" wrapper stays side-by-side */
+    html body .app .main .dashboard-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 8px !important;
+        width: 100% !important;
+        flex-wrap: nowrap !important;
+    }
+    html body .app .main .dashboard-actions .btn {
+        flex: 1 1 0 !important;
+        justify-content: center !important;
+        padding: 12px 8px !important;
+        font-size: 13.5px !important;
+    }
+    /* Utility row: keep "+" as its natural 44×44 circle; print icon beside it */
+    html body .app .main .db-utility-row {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 8px !important;
+        align-items: center !important;
+        /* Do NOT stretch — buttons keep their natural compact size */
+        justify-content: flex-start !important;
+    }
+    /* qa-fab stays a circle — do NOT override width/border-radius here */
+    html body .app .main .db-utility-row .db-icon-btn {
+        width: 44px !important;
+        height: 44px !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Stat cards: 2-column grid on mobile. Keep desktop card design intact. */
+    html body .app .main .db-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+    html body .app .main .db-card-val {
+        font-size: 18px !important;
+    }
+
+    /* Bottom activity panels: single column. Keep desktop panel styling. */
+    html body .app .main .db-panels {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    /* Chart body: reasonable height on narrow screens */
+    html body .app .main .db-chart-body {
+        height: 220px !important;
+    }
+
+    /* Quick-Add menu: bottom-sheet on mobile — slides up from the bottom of the
+       screen, never overlaps the sticky topbar no matter how tall it is. */
+    html body .qa-menu {
+        position: fixed !important;
+        bottom: 0 !important;
+        top: auto !important;
+        left: 0 !important;
+        right: 0 !important;
+        transform: none !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        max-height: 72vh !important;
+        border-radius: 20px 20px 0 0 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        z-index: 9999 !important;
+        box-shadow: 0 -8px 32px rgba(0,0,0,0.18) !important;
+    }
+    html body .qa-backdrop {
+        z-index: 9998 !important;
+    }
+    html body .qa-cols { flex-direction: column !important; padding: 16px 18px !important; gap: 18px !important; }
+    html body .qa-col { border-right: none !important; padding: 0 !important; }
+    
+    /* Sales / Purchase / Invoice form rows stack vertically */
+    .sales-form .form-row,
+    .purchase-form .form-row,
+    .invoice-form .form-row,
+    .estimate-form .form-row,
+    .order-form .form-row,
+    .delivery-form .form-row,
+    .sales-form .row,
+    .purchase-form .row,
+    .invoice-form .row,
+    .estimate-form .row,
+    .order-form .row,
+    .delivery-form .row {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+    
+    .sales-form .form-row > *,
+    .purchase-form .form-row > *,
+    .invoice-form .form-row > *,
+    .estimate-form .form-row > *,
+    .order-form .form-row > *,
+    .delivery-form .form-row > *,
+    .sales-form .row > *,
+    .purchase-form .row > *,
+    .invoice-form .row > *,
+    .estimate-form .row > *,
+    .order-form .row > *,
+    .delivery-form .row > * {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+    /* ── SCROLL PERFORMANCE ─────────────────────────────────────────────────
+       1. backdrop-filter on topbar removed above → #1 jank source gone
+       2. will-change: left on sidebar removed above → GPU layer drain gone
+       3. touch-action: pan-y on body → browser starts scroll instantly,
+          without waiting for JS touch handlers
+       4. overscroll-behavior-x: none → stops accidental horizontal bounce
+          that makes vertical swipes feel sticky
+       5. No transform on .main — transform+overflow:hidden blocks body scroll */
+    .sidebar {
+        -webkit-overflow-scrolling: touch !important;
+    }
+    .modal-box, .modal-overlay {
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+    }
+
+    /* ── BULK-ACTIONS FILTER BAR (mobile) ───────────────────────────────────
+       Stack date inputs so they're large enough to show full dates. */
+    .ba-filter-bar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        padding: 12px !important;
+    }
+    .ba-filter-bar select {
+        width: 100% !important;
+        height: 44px !important;
+        font-size: 14px !important;
+        box-sizing: border-box !important;
+    }
+    .ba-date-range {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+    .ba-date-range input[type=date] {
+        flex: 1 1 140px !important;
+        min-width: 140px !important;
+        height: 44px !important;
+        font-size: 14px !important;
+        padding: 8px 10px !important;
+        box-sizing: border-box !important;
+    }
+    .ba-date-range .ba-bulk-btn {
+        height: 44px !important;
+        padding: 0 20px !important;
+        white-space: nowrap !important;
+    }
+    .ba-toolbar {
+        padding: 10px 12px !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+    /* Bulk-actions table: give it a proper scroll wrapper via container class */
+    .ba-table-scroll {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        width: 100% !important;
+    }
+    .ba-table {
+        min-width: 600px !important;
+    }
+    .ba-table th, .ba-table td {
+        white-space: nowrap !important;
+        padding: 10px 10px !important;
+    }
+
+    /* ── GENERIC TABLE DATE / AMOUNT COLUMNS ────────────────────────────────
+       Prevent date/amount text from wrapping or being truncated in any table. */
+    .tbl td, .vy-table td, .ba-table td,
+    table td:first-child, table td:last-child {
+        white-space: nowrap !important;
+    }
+
+
+    /* ── UNIVERSAL FORM & INPUT CONSTRAINTS ─────────────────────────────────
+       Applies consistently to EVERY module form. Prevents inputs, selects,
+       textareas, and flex/grid form rows from overflowing left or right. */
+    /* Every input/select/textarea fills its container and can't overflow */
+    input, select, textarea, button {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    input[type="text"], input[type="number"], input[type="date"],
+    input[type="email"], input[type="tel"], input[type="search"],
+    input[type="password"], select, textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        min-height: 44px !important;
+        font-size: 15px !important;
+        padding: 10px 12px !important;
+        border-radius: 8px !important;
+    }
+    /* Date inputs: ensure full date "DD/MM/YYYY" is always visible */
+    input[type="date"] {
+        min-width: 150px !important;
+        width: 100% !important;
+    }
+    /* Form rows: wrap to new line on narrow screens instead of overflowing */
+    .form-row, .form-group, .field-row, .input-row,
+    form .row, form .d-flex, .form-inline {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    /* Form row children: take full width when wrapping */
+    .form-row > *, .form-group > *, .field-row > *,
+    form .row > *, form .d-flex > * {
+        min-width: 0 !important;
+        flex-shrink: 1 !important;
+    }
+    /* Label+input stacks: full width */
+    .form-col, .form-field, .field-col, .input-col,
+    .form-group label + *, .field-row label + * {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    /* Card / form containers: consistent horizontal padding.
+       .feature-card / .stat-card added — same 24-28px dead-margin pattern
+       found on Loan Accounts and similar pages that ship zero mobile media
+       queries of their own and rely entirely on these generic rules. */
+    .card, .form-card, .section-card, .module-card,
+    .feature-card, .stat-card {
+        padding: 16px 14px !important;
+        box-sizing: border-box !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+    /* Labels: don't shrink below readable size */
+    label, .form-label, .field-label {
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+    }
+    /* Inline button groups: wrap rather than overflow */
+    .btn-group, .action-row, .button-row, .form-actions {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+    .btn-group .btn, .action-row .btn,
+    .button-row .btn, .form-actions .btn {
+        flex: 1 1 auto !important;
+        min-width: 120px !important;
+        text-align: center !important;
+        justify-content: center !important;
+    }
+
+    /* ── CONSISTENT LEFT/RIGHT MODULE PADDING ────────────────────────────────
+       Topbar and content always have the same 16px horizontal inset so
+       nothing feels shifted between pages. */
+    .topbar,
+    .topbar-actions,
+    .topbar-title {
+        box-sizing: border-box !important;
+    }
+    /* Any absolutely-positioned elements must not escape viewport edges */
+    .dropdown, .dropdown-menu, .autocomplete-list, .suggestions-box,
+    .select-dropdown, .picker-panel {
+        max-width: calc(100vw - 24px) !important;
+        box-sizing: border-box !important;
+    }
+
+    /* ── SPLIT-PANEL LAYOUTS (party ledger, receivable/payable lists,
+       expense category list) ────────────────────────────────────────────
+       On desktop these show a list panel beside a detail panel. On mobile
+       they must stack vertically so the detail panel is fully visible. */
+    .split-panel, .panel-layout, .two-col-layout,
+    .party-split, .ledger-layout, .list-detail,
+    .party-layout, .exp-wrap {
+        flex-direction: column !important;
+        width: 100% !important;
+        overflow: visible !important;
+    }
+    .split-panel > *, .panel-layout > *, .two-col-layout > *,
+    .party-split > *, .ledger-layout > *, .list-detail > *,
+    .party-layout > *, .exp-wrap > * {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+    /* Expense category header (Add Expense button + search box) — was
+       still using its desktop 16px inset, which combined with .content's
+       own 12px side padding created the same ~28px dead-margin pattern
+       fixed elsewhere for .item-hero / .party-detail-hd. */
+    .exp-cat-hdr {
+        padding: 12px !important;
+    }
+    /* Party-list panel: capped height + scrollable so it doesn't fill screen */
+    .party-list {
+        max-height: 45vh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        border-right: none !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+
+/* ═══════════════════════════════════════════════════
+   TOUCH-DEVICE OPTIMISATIONS
+   Disable CPU-heavy hover animations on phones/tablets.
+   Touch taps don't hover — these transitions fire as
+   micro-delays that make navigation feel sluggish.
+   ═══════════════════════════════════════════════════ */
+@media (hover: none) {
+    /* Kill any leftover hover-only lift/glow on Share & Print buttons
+       when tapped on a touch device (phone browser or APK WebView) —
+       hover states don't really apply on touch, so without this a tap
+       can briefly show the hover style stuck in place, looking like
+       an unwanted animation. */
+    button[onclick*="shareViaWhatsApp"]:not(.sw-action-btn),
+    button[name="action"][value="print"]:not(.sw-action-btn),
+    button[onclick*="submitForPrint"]:not(.sw-action-btn) {
+        transform: none !important;
+        box-shadow: none !important;
+        transition: none !important;
+    }
+
+    /* Kill transform spring animations on KPI cards */
+    .db-card,
+    .db-card:hover {
+        transform: none !important;
+        box-shadow: 0 2px 8px rgba(15,23,42,0.04) !important;
+        transition: none !important;
+    }
+    .db-card .shimmer { display: none !important; }
+
+    /* Kill icon rotation on card tap */
+    .db-card-icon,
+    .db-card:hover .db-card-icon {
+        transform: none !important;
+        transition: none !important;
+    }
+
+    /* Kill panel hover lift */
+    .db-panel,
+    .db-panel:hover { box-shadow: 0 2px 8px rgba(15,23,42,0.04) !important; transition: none !important; }
+
+    /* Kill activity row hover */
+    .db-act-row:hover { background: transparent !important; }
+    .db-act-row:hover .db-act-ic { transform: none !important; box-shadow: 0 3px 10px rgba(0,0,0,0.08) !important; }
+
+    /* Sidebar item tap — keep active state, kill slow hover transition */
+    .sb-item, .sb-sub-item { transition: background 0.08s ease !important; }
+
+    /* btn hover lift */
+    .btn:hover, .db-actions .btn:hover { transform: none !important; filter: none !important; }
+
+    /* Quick-add fab */
+    .qa-fab:hover { filter: none !important; transform: none !important; }
+}
+
+@media print {
+    .sidebar, .topbar, .mobile-hamburger, .mobile-overlay { display: none !important; }
+    .main { margin: 0 !important; padding: 0 !important; width: 100% !important; background: #fff !important; }
+    .content { padding: 0 !important; overflow: visible !important; }
+    .tbl { display: table !important; overflow: visible !important; }
+    .tbl thead, .tbl tbody { display: table-header-group !important; min-width: 0 !important; }
+    .tbl tbody { display: table-row-group !important; }
+}
+/* Optimized Mobile Responsive Engine */
+@media screen and (max-width: 768px) {
+
+    /* Force the main content container to respect the viewport and allow scrolling */
+    .content, .card {
+        width: 100% !important;
+        max-width: 100vw !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        overflow-x: hidden !important; /* Hide horizontal scroll on the card itself */
+    }
+
+    /* Wrap tables in a scrollable container that enables "fast glide" scrolling */
+    .tbl, .vy-table, table {
+        display: table !important;
+        width: 100% !important;
+        min-width: 800px !important; /* Force width so columns don't compress */
+    }
+
+    .table-responsive, .vy-table-container, .card {
+        display: block !important;
+        width: 100% !important;
+        overflow-x: auto !important; /* This creates the scroll bar */
+        -webkit-overflow-scrolling: touch !important; /* Enables fast swipe scrolling */
+        padding: 0 !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 8px !important;
+    }
+
+    /* Ensure table headers and cells are visible and not hidden by the edge */
+    .tbl th, .tbl td, .vy-table th, .vy-table td {
+        padding: 12px 10px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Fix the Invoice# / Date cutoff */
+    .tbl th:first-child, .tbl td:first-child {
+        padding-left: 14px !important;
+    }
+
+    /* Force the Add Sale / Add Purchase / + / Print icons into a single line */
+    .topbar .db-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        gap: 8px !important;
+    }
+    .topbar .db-actions .btn {
+        flex: 1 !important;
+        white-space: nowrap !important;
+        padding: 8px 4px !important;
+        font-size: 12px !important;
+    }
+    .qa-print-row {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 8px !important;
+        flex-shrink: 0 !important;
+    }
+}
+/* =========================================================================
+   1. ACTION MENU & PRINT BUTTON ALIGNMENT FIX (ALL MODULES)
+   ========================================================================= */
+.action-cell { 
+    display: flex !important; 
+    align-items: center; 
+    justify-content: flex-end; 
+    gap: 12px; 
+}
+.am-print-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    font-size: 22px;
+    transition: color 0.2s;
+    text-decoration: none;
+}
+.am-print-btn:hover { color: #2563eb; }
+.am-wrap { position: relative; display: inline-flex; align-items: center; }
+
+/* Forces the 3-dot menu to float over the table instead of hiding inside the row */
+.am-dropdown {
+    display: none;
+    position: fixed !important; 
+    min-width: 180px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    z-index: 999999 !important;
+    overflow-y: auto;
+    max-height: 300px;
+}
+
+
+/* =========================================================================
+   2. MOBILE TABLE CUT-OFF & FAST SMOOTH SCROLLING FIX
+   ========================================================================= */
+@media screen and (max-width: 768px) {
+    
+    /* Force table wrappers to scroll horizontally and not clip the left side */
+    .card, .inv-page, .vy-table-container, .table-responsive, 
+    div[style*="overflow: auto"], div[style*="overflow:auto"], div[style*="overflow-x: auto"] {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important; /* Fast smooth glide scroll */
+        border-radius: 8px !important;
+        padding: 0 !important; /* Removes padding that causes clipping */
+        border: none !important;
+        box-shadow: none !important;
+    }
+    
+    /* Force the actual table to keep its shape and trigger the scrollbar */
+    .tbl, .inv-table, .vy-table, table {
+        display: table !important; 
+        width: 100% !important;
+        min-width: 800px !important; /* Forces scrollbar to appear so nothing is cut off */
+        white-space: nowrap !important;
+        border-collapse: collapse !important;
+        margin: 0 !important;
+    }
+
+    /* Give cells their padding back so text isn't stuck to the screen edge */
+    .tbl th, .tbl td, .vy-table th, .vy-table td, table th, table td {
+        padding: 14px 16px !important;
+    }
+    
+    /* Add extra padding to the first column (Invoice # / Date) so it is fully visible */
+    .tbl th:first-child, .tbl td:first-child, .vy-table th:first-child, .vy-table td:first-child, table th:first-child, table td:first-child {
+        padding-left: 20px !important;
+    }
+}
+/* =========================================================================
+   1. ACTION MENU & PRINT BUTTON ALIGNMENT FIX (ALL MODULES)
+   ========================================================================= */
+.action-cell { 
+    display: flex !important; 
+    align-items: center; 
+    justify-content: flex-end; 
+    gap: 12px; 
+}
+.am-print-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    font-size: 22px;
+    transition: color 0.2s;
+    text-decoration: none;
+}
+.am-print-btn:hover { color: #2563eb; }
+.am-wrap { position: relative; display: inline-flex; align-items: center; }
+
+/* Forces the 3-dot menu to float over the table instead of hiding inside the row */
+.am-dropdown {
+    display: none;
+    position: fixed !important; 
+    min-width: 180px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    z-index: 999999 !important;
+    overflow-y: auto;
+    max-height: 300px;
+}
+
+
+/* =========================================================================
+   2. MOBILE TABLE CUT-OFF & FAST SMOOTH SCROLLING FIX
+   ========================================================================= */
+@media screen and (max-width: 768px) {
+    
+    /* Force table wrappers to scroll horizontally and not clip the left side */
+    .card, .inv-page, .vy-table-container, .table-responsive, 
+    div[style*="overflow: auto"], div[style*="overflow:auto"], div[style*="overflow-x: auto"] {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important; /* Fast smooth glide scroll */
+        border-radius: 8px !important;
+        padding: 0 !important; /* Removes padding that causes clipping */
+        border: none !important;
+        box-shadow: none !important;
+    }
+    
+    /* Force the actual table to keep its shape and trigger the scrollbar */
+    .tbl, .inv-table, .vy-table, table {
+        display: table !important; 
+        width: 100% !important;
+        min-width: 800px !important; /* Forces scrollbar to appear so nothing is cut off */
+        white-space: nowrap !important;
+        border-collapse: collapse !important;
+        margin: 0 !important;
+    }
+
+    /* Give cells their padding back so text isn't stuck to the screen edge */
+    .tbl th, .tbl td, .vy-table th, .vy-table td, table th, table td {
+        padding: 14px 16px !important;
+    }
+    
+    /* Add extra padding to the first column (Invoice # / Date) so it is fully visible */
+    .tbl th:first-child, .tbl td:first-child, .vy-table th:first-child, .vy-table td:first-child, table th:first-child, table td:first-child {
+        padding-left: 20px !important;
+    }
+}
+/* =========================================================================
+   1. ACTION MENU & PRINT BUTTON ALIGNMENT FIX (ALL MODULES)
+   ========================================================================= */
+.action-cell { 
+    display: flex !important; 
+    align-items: center; 
+    justify-content: flex-end; 
+    gap: 12px; 
+}
+.am-print-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    font-size: 22px;
+    transition: color 0.2s;
+    text-decoration: none;
+}
+.am-print-btn:hover { color: #2563eb; }
+.am-wrap { position: relative; display: inline-flex; align-items: center; }
+
+/* Forces the 3-dot menu to float over the table instead of hiding inside the row */
+.am-dropdown {
+    display: none;
+    position: fixed !important; 
+    min-width: 180px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    z-index: 999999 !important;
+    overflow-y: auto;
+    max-height: 300px;
+}
+
+
+/* =========================================================================
+   2. MOBILE TABLE CUT-OFF & FAST SMOOTH SCROLLING FIX
+   ========================================================================= */
+@media screen and (max-width: 768px) {
+    
+    /* Force table wrappers to scroll horizontally and not clip the left side */
+    .card, .inv-page, .vy-table-container, .table-responsive, 
+    div[style*="overflow: auto"], div[style*="overflow:auto"], div[style*="overflow-x: auto"] {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important; /* Fast smooth glide scroll */
+        border-radius: 8px !important;
+        padding: 0 !important; /* Removes padding that causes clipping */
+        border: none !important;
+        box-shadow: none !important;
+    }
+    
+    /* Force the actual table to keep its shape and trigger the scrollbar */
+    .tbl, .inv-table, .vy-table, table {
+        display: table !important; 
+        width: 100% !important;
+        min-width: 800px !important; /* Forces scrollbar to appear so nothing is cut off */
+        white-space: nowrap !important;
+        border-collapse: collapse !important;
+        margin: 0 !important;
+    }
+
+    /* Give cells their padding back so text isn't stuck to the screen edge */
+    .tbl th, .tbl td, .vy-table th, .vy-table td, table th, table td {
+        padding: 14px 16px !important;
+    }
+    
+    /* Add extra padding to the first column (Invoice # / Date) so it is fully visible */
+    .tbl th:first-child, .tbl td:first-child, .vy-table th:first-child, .vy-table td:first-child, table th:first-child, table td:first-child {
+        padding-left: 20px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════
+   DESKTOP ALIGNMENT FIX (Add Sale/Purchase Buttons)
+   ══════════════════════════════════════════════ */
+@media screen and (min-width: 993px) {
+    /* 1. Force the action buttons back to professional size */
+    .topbar-actions .btn {
+        width: auto !important;
+        flex: 0 1 auto !important;
+        padding: 10px 20px !important;
+        font-size: 13.5px !important;
+    }
+    
+    /* 2. Fix the alignment of the Download App + Plus + Print buttons */
+    .topbar-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        width: auto !important;
+        gap: 10px !important;
+        align-items: center !important;
+    }
+    
+    /* 3. Ensure the 'Add Sale' and 'Add Purchase' sit nicely with icons */
+    #installAppBtn {
+        width: auto !important;
+        padding: 10px 16px !important;
+        font-size: 13px !important;
+    }
+}
+
+/* 4. Fix alignment of the extra action buttons (Plus/Print) */
+.topbar-actions div:has(.btn-outline),
+.topbar-actions .btn-outline {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+}
+
+/* ═════════════════════════════════════════════════════════
+   DESKTOP OVERRIDE: RESTORE PARTY SIDE-BY-SIDE LAYOUT
+   ═════════════════════════════════════════════════════════ */
+@media screen and (min-width: 769px) {
+    /* 1. Restore the side-by-side flex row container */
+    .party-layout {
+        flex-direction: row !important;
+        height: calc(100vh - 120px) !important;
+    }
+    
+    /* 2. Lock the Party List to the left side (320px width) */
+    .party-list {
+        width: 320px !important;
+        border-right: 1px solid var(--border) !important;
+        border-bottom: none !important;
+        max-height: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    
+    /* 3. Allow the Party Details to fill the remaining right side */
+    .party-detail {
+        flex: 1 !important;
+        width: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+}
+
+/* ========================================================
+   MOBILE BUTTON & FORM SIZING FIX (ALL MODULES)
+   ======================================================== */
+@media (max-width: 768px) {
+    /* 1. Force the Topbar container to put the button in the middle */
+    .topbar-actions {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important; /* THIS PUSHES THE BUTTON TO THE MIDDLE */
+        align-items: center !important;
+        margin-top: 5px !important;
+    }
+
+    /* 2. Shrink buttons and center them */
+    .btn,
+    .topbar-actions .btn,
+    a.btn,
+    button.btn {
+        width: max-content !important;
+        min-width: unset !important;
+        max-width: 100% !important;
+        padding: 8px 24px !important; /* Slightly wider padding looks better centered */
+        font-size: 13.5px !important;
+        height: auto !important;
+        min-height: 36px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        margin: 0 auto 10px auto !important; /* Auto left/right margins guarantee centering */
+    }
+
+    /* 3. Fix the Date box and other inputs getting cut off on the right edge */
+    .form-row,
+    .form-group,
+    .row {
+        flex-wrap: wrap !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Ensure inputs CANNOT stretch past the screen width */
+    input,
+    select,
+    textarea,
+    .flatpickr-input {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Safeguard the main containers so they don't cause horizontal scrolling */
+    .content,
+    .main {
+        box-sizing: border-box !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+/* ==========================================================================
+   ULTIMATE MOBILE OVERRIDE (Fixes Desktop-on-Mobile, White Space & Sidebar)
+   ========================================================================== */
+@media screen and (max-width: 900px) {
+    html body .app {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+    html body .app .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        transform: translateX(-100%) !important;
+        width: 280px !important;
+        max-width: 85% !important;
+        height: 100vh !important;
+        z-index: 10001 !important;
+        background: #0B1121 !important;
+        overflow-y: auto !important;
+        border-right: none !important;
+        transition: transform 0.25s ease !important;
+    }
+    html body .app .sidebar.open {
+        transform: translateX(0) !important;
+    }
+    html body .app .main {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        min-width: 0 !important;
+        overflow-x: hidden !important;
+        padding: 0 !important;
+    }
+    html body .app .main .content {
+        padding: 10px 12px 100px 12px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+    }
+    html body .app .main .content .card,
+    html body .app .main .content .box,
+    html body .app .main .content .adv-wrap,
+    html body .app .main .content .adv-card,
+    html body .app .main .content .settings-wrap,
+    html body .app .main .content .contact-wrap,
+    html body .app .main .content .vy-table-container,
+    html body .app .main .content .vy-header-container,
+    html body .app .main .content .wa-wrap,
+    html body .app .main .content .party-layout {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        border-radius: 12px !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        box-sizing: border-box !important;
+    }
+    html body .app .main .vy-date-pill,
+    html body .app .main .date-filter-row {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+    html body .app .main .vy-date-pill > .lbl,
+    html body .app .main .vy-date-pill > div:not(input) {
+        display: none !important; 
+    }
+    html body .app .main .vy-date-pill input[type="date"],
+    html body .app .main .date-filter-row input[type="date"],
+    html body .app .main .flatpickr-input {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 48px !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 8px !important;
+        background: #fff !important;
+        padding: 0 12px !important;
+        font-size: 14px !important;
+        box-sizing: border-box !important;
+    }
+    html body .app .main .form-row,
+    html body .app .main .form-group,
+    html body .app .main .mfg,
+    html body .app .main .row,
+    html body .app .main .grid-2,
+    html body .app .main .mgrid3,
+    html body .app .main .frow2,
+    html body .app .main .feature-row,
+    html body .app .main .stat-row,
+    html body .app .main .db-grid,
+    html body .app .main .contact-grid,
+    html body .app .main .rp-filterbar,
+    html body .app .main .vy-top-filter-bar,
+    html body .app .main .filter-bar,
+    html body .app .main .ba-filter-bar,
+    html body .app .main .att-datebar {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 12px !important;
+        box-sizing: border-box !important;
+    }
+    html body .app .main .form-row > *,
+    html body .app .main .form-group > *,
+    html body .app .main .mfg > *,
+    html body .app .main .row > *,
+    html body .app .main .grid-2 > *,
+    html body .app .main .mgrid3 > *,
+    html body .app .main .frow2 > *,
+    html body .app .main .feature-card,
+    html body .app .main .stat-card,
+    html body .app .main .rp-fgrp,
+    html body .app .main .vy-top-filter-bar > *,
+    html body .app .main .filter-bar > *,
+    html body .app .main .ba-filter-bar > *,
+    html body .app .main .att-datebar > * {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    html body .app .main input:not([type="checkbox"]):not([type="radio"]),
+    html body .app .main select,
+    html body .app .main textarea,
+    html body .app .main .btn {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        min-height: 46px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    html body .app .main .export-toolbar,
+    html body .app .main .header-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+    html body .app .main .export-btn {
+        flex: 1 !important;
+        width: auto !important;
+        justify-content: center !important;
+    }
+    html body .app .main .table-responsive,
+    html body .app .main .tbl-wrap,
+    html body .app .main .ba-table-scroll,
+    html body .app .main .trans-table-wrap,
+    html body .app .main .card:has(table),
+    html body .app .main div:has(> table),
+    html body .app .main form:has(> table),
+    html body .app .main div[style*="overflow: auto"],
+    html body .app .main div[style*="overflow-x: auto"] {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-sizing: border-box !important;
+    }
+    html body .app .main .tbl,
+    html body .app .main table,
+    html body .app .main .vy-table {
+        display: table !important;
+        width: 100% !important;
+        min-width: 700px !important;
+        border-collapse: collapse !important;
+    }
+    html body .app .main .tbl th,
+    html body .app .main .tbl td,
+    html body .app .main table th,
+    html body .app .main table td {
+        white-space: nowrap !important;
+        padding: 14px 16px !important;
+    }
+}
+
+/* ==========================================================================
+   IRONCLAD DESKTOP ENFORCER (Fixes Desktop Site on Mobile)
+   Must always remain at the VERY BOTTOM of the file.
+   ========================================================================== */
+@media screen and (min-width: 901px) {
+    html body .app {
+        display: flex !important;
+        flex-direction: row !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+        background: #F4F7FE !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    html body .app .main {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 !important;
+        width: auto !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    html body .app .main .content {
+        display: block !important;
+        flex: 1 !important;
+        width: auto !important;
+        height: auto !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding: 24px 28px !important;
+    }
+    html body .app .sidebar {
+        display: flex !important;
+        position: relative !important;
+        transform: none !important;
+        left: auto !important;
+        top: auto !important;
+        width: 240px !important;
+        min-width: 240px !important;
+        height: 100vh !important;
+        flex-shrink: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        padding-bottom: 0 !important;
+        z-index: 1000 !important;
+    }
+    html body .mobile-hamburger,
+    html body .mobile-overlay,
+    html body .sidebar-close-btn {
+        display: none !important;
+    }
+}
+/* 🚀 GLOBAL FLATPICKR CALENDAR OVERRIDE (PERFECT MONTH & YEAR FOR ALL MODULES) 🚀 */
+.flatpickr-calendar { 
+    z-index: 999999 !important; 
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; 
+    width: 280px !important; 
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15) !important;
+}
+.flatpickr-months { 
+    display: flex !important; 
+    align-items: center !important; 
+    justify-content: space-between !important; 
+    padding: 8px 12px !important; 
+    background: #f8fafc !important; 
+}
+.flatpickr-months .flatpickr-month { 
+    background: transparent !important; 
+    color: #0f172a !important; 
+    fill: #0f172a !important; 
+    height: 34px !important; 
+}
+.flatpickr-current-month { 
+    position: static !important; 
+    width: auto !important; 
+    height: auto !important; 
+    display: flex !important; 
+    align-items: center !important; 
+    justify-content: center !important; 
+    gap: 8px !important; 
+    font-size: 14px !important; 
+    font-weight: 700 !important; 
+    color: #0f172a !important; 
+}
+.flatpickr-monthDropdown-months {
+    appearance: auto !important; 
+    -webkit-appearance: auto !important;
+    background: #fff !important; 
+    border: 1px solid #cbd5e1 !important; 
+    border-radius: 6px !important;
+    font-size: 13.5px !important; 
+    font-weight: 700 !important; 
+    color: #0f172a !important;
+    height: 32px !important; 
+    padding: 0 8px !important; 
+    margin: 0 !important; 
+    width: auto !important;
+    display: inline-block !important; 
+    cursor: pointer !important;
+}
+.flatpickr-current-month .numInputWrapper { 
+    width: 70px !important; 
+    height: 32px !important; 
+    display: inline-block !important; 
+    border: 1px solid #cbd5e1 !important; 
+    border-radius: 6px !important; 
+    background: #fff !important;
+}
+.flatpickr-current-month input.cur-year {
+    background: transparent !important; 
+    border: none !important; 
+    outline: none !important;
+    font-size: 13.5px !important; 
+    font-weight: 700 !important; 
+    color: #0f172a !important;
+    height: 30px !important; 
+    padding: 0 4px !important; 
+    margin: 0 !important; 
+    width: 100% !important;
+    text-align: center !important;
+}
+/* Hide the ugly up/down spinner arrows on the year input */
+.flatpickr-current-month .numInputWrapper span.arrowUp, 
+.flatpickr-current-month .numInputWrapper span.arrowDown { 
+    display: none !important; 
+}
+
+/* ══════════════════════════════════════════════════════════
+   🚀 NATIVE-APP FEEL — added for the APK build.
+   Uses ONLY the existing color variables (--navy, --blue,
+   --blue-d, --red, --green, --border, --muted, --text) —
+   no new colors introduced, no existing rules removed or
+   overridden destructively. Pure additive layer that makes
+   touch interactions, transitions, and shadows feel like a
+   native Android app instead of a website on a phone.
+   ══════════════════════════════════════════════════════════ */
+
+/* ── 1. Ripple / press feedback on buttons and tappable rows ──
+   Native Android (Material) always gives visible touch feedback.
+   This works via ::after on any element with .btn, .sb-item, or
+   a data-ripple attribute — no JS required.
+   MOBILE-ONLY: wrapped in the 768px media query so desktop is
+   never touched in any way. */
+@media screen and (max-width: 768px) {
+    .btn, .sb-item, [data-ripple] {
+        position: relative;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent; /* remove ugly grey flash on Android WebView */
+    }
+    .btn::after, .sb-item::after, [data-ripple]::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: currentColor;
+        opacity: 0;
+        transition: opacity 0.15s;
+        pointer-events: none;
+    }
+    .btn:active::after, .sb-item:active::after, [data-ripple]:active::after {
+        opacity: 0.08;
+    }
+    .btn-blue:active::after, .btn-save2:active::after { opacity: 0.15; }
+}
+
+/* ── 2. Larger touch targets on mobile ──
+   Native apps keep tap targets around 44-48px minimum. Desktop
+   density is fine as-is; this only applies under 768px. */
+@media screen and (max-width: 768px) {
+    .btn, .btn-cancel, .btn-save-new, .btn-save2, .export-btn {
+        min-height: 44px;
+        padding-top: 11px;
+        padding-bottom: 11px;
+    }
+    .sb-item, .sb-sub-item {
+        min-height: 46px;
+    }
+    /* Table action-menu trigger (⋮) — was small and easy to mis-tap */
+    .am-trigger, .action-btn {
+        min-width: 40px;
+        min-height: 40px;
+    }
+}
+
+/* ── 3. Smoother page/section transitions ──
+   Native apps rarely show hard cuts between states. This adds a
+   gentle fade-in to the main content area on load.
+   MOBILE-ONLY: wrapped in the 768px media query so desktop is
+   never touched in any way. */
+@media screen and (max-width: 768px) {
+    .content {
+        animation: nativeFadeIn 0.18s ease-out;
+    }
+}
+@keyframes nativeFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 4. Native-style card elevation ──
+   Slightly deeper, softer shadows read as "native" rather than
+   "flat web card" — subtle, still uses your existing border. */
+@media screen and (max-width: 768px) {
+    .card, .stat-card {
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04) !important;
+        border-radius: 12px !important; /* native cards trend slightly more rounded than desktop web */
+    }
+    .am-dropdown, .action-menu-box {
+        border-radius: 14px !important;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08), 0 12px 32px rgba(15, 23, 42, 0.10) !important;
+    }
+}
+
+/* ── 5. Status bar / top-of-screen color match ──
+   Tells Android's WebView what color to use for the system
+   status bar area, so it matches your navy sidebar/topbar
+   instead of showing a default white/black bar that looks
+   like two different apps stacked together. Apply the
+   meta tag in each page's <head> — see note below. */
+/* NOTE: for the status-bar color to take visual effect, add this
+   line inside <head> on every page (once, near the other <meta>
+   tags): <meta name="theme-color" content="#0B1121">
+   0B1121 matches your existing --navy variable exactly. This is
+   a meta tag in your HTML, not a CSS rule — nothing to add here. */
+
+/* ── 6. Bottom tab bar (OPTIONAL — only activates if you add the
+   HTML for it; harmless if unused) ──
+   Native Android apps often use a persistent bottom tab bar for
+   the 4-5 most common destinations instead of relying solely on
+   a hamburger menu. This is fully opt-in: it does nothing unless
+   you add a <nav class="native-bottom-tabs"> element to a page.
+   Uses your existing --navy and --blue so it matches the rest
+   of the app exactly. */
+.native-bottom-tabs {
+    display: none;
+}
+@media screen and (max-width: 768px) {
+    .native-bottom-tabs {
+        display: flex;
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        height: 60px;
+        background: #fff;
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.06);
+        z-index: 50;
+        padding-bottom: env(safe-area-inset-bottom, 0); /* respects phones with gesture bars */
+    }
+    .native-bottom-tabs a {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 10.5px;
+        font-weight: 600;
+        transition: color 0.15s;
+    }
+    .native-bottom-tabs a i { font-size: 20px; }
+    .native-bottom-tabs a.active { color: var(--blue); }
+}
+
+/* ── 7. Smoother, more "native" scroll everywhere on mobile ── */
+@media screen and (max-width: 768px) {
+    .content, .sb-nav, .am-dropdown {
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+    }
+}
+
+/* 🚀 FLATPICKR CALENDAR OVERRIDES - PREVENT MONTH/YEAR CUTOFF & MATCH IMAGE 3 */
+.flatpickr-calendar {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 6px !important;
+    width: 315px !important;
+    background: #ffffff !important;
+}
+
+.flatpickr-months {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 6px 8px !important;
+    background: #f8fafc !important;
+    border-radius: 8px 8px 0 0 !important;
+    height: 42px !important;
+    box-sizing: border-box !important;
+}
+
+.flatpickr-months .flatpickr-month {
+    height: 34px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    flex: 1 !important;
+}
+
+.flatpickr-current-month {
+    position: static !important;
+    width: auto !important;
+    display: flex !important;
+    align-items: center !important;
+}
+/* Global Flatpickr Calendar Styling (Parties Page Standard - Clean Single Row) */
+.flatpickr-calendar {
+    z-index: 999999 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    padding: 10px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15) !important;
+    border: 1px solid #e2e8f0 !important;
+    width: 310px !important;
+}
+
+.flatpickr-months {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 6px 4px 10px !important;
+    position: relative !important;
+    height: 42px !important;
+}
+
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+    position: static !important;
+    height: 32px !important;
+    width: 32px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 6px !important;
+    color: #475569 !important;
+    z-index: 10 !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover,
+.flatpickr-months .flatpickr-next-month:hover {
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+.flatpickr-months .flatpickr-month {
+    flex: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+}
+
+.flatpickr-current-month {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    position: relative !important;
+    left: 0 !important;
+    transform: none !important;
+}
+
+/* Month & Year Selectors - Pill Dropdown Style */
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month .flatpickr-yearDropdown-select,
+.flatpickr-current-month select {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    appearance: menulist !important;
+    -webkit-appearance: menulist !important;
+    -moz-appearance: menulist !important;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    color: #0f172a !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    padding: 4px 20px 4px 8px !important;
+    height: 34px !important;
+    line-height: 24px !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    outline: none !important;
+    width: auto !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+    font-family: inherit !important;
+    position: relative !important;
+    z-index: 5 !important;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+    min-width: 95px !important;
+    max-width: 120px !important;
+}
+
+.flatpickr-current-month .flatpickr-yearDropdown-select {
+    min-width: 80px !important;
+    max-width: 100px !important;
+}
+
+/* Ensure static month text span (if present) is hidden so dropdown select displays */
+.flatpickr-current-month span.cur-month {
+    display: none !important;
+}
+
+/* Hide raw text input when dropdown is active */
+.flatpickr-current-month .flatpickr-yearDropdown-select ~ .numInputWrapper,
+.flatpickr-current-month .numInputWrapper {
+    display: none !important;
+}
+/* ══════════════════════════════════════════════════════════════════════════
+   🚀 DESKTOP ONLY: CENTERED & ENHANCED "+ ADD [MODULE]" BUTTON
+   - Positions the Add button towards the middle of the screen.
+   - Makes the button larger and cooler with subtle shadows & hover animations.
+   - Auto-scales across 1080p, 2K, and 4K desktop monitor resolutions.
+   - Strictly ignores mobile screens (max-width: 768px).
+══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 769px) {
+    /* 1. Re-align the Topbar container */
+    html body .app .main .topbar {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: clamp(20px, 3vw, 50px) !important; /* Auto-adapts to monitor width */
+        padding: 16px 28px !important;
+    }
+
+    /* 2. Lock title width so actions start closer to the middle */
+    html body .app .main .topbar .topbar-title {
+        flex: 0 0 auto !important;
+        font-size: 18px !important;
+        font-weight: 800 !important;
+    }
+
+    /* 3. Shift action buttons towards the middle/center */
+    html body .app .main .topbar .topbar-actions {
+        display: flex !important;
+        align-items: center !important;
+        gap: clamp(16px, 2vw, 32px) !important;
+        margin-left: clamp(30px, 8vw, 160px) !important; /* Positions button towards the middle */
+        flex: 1 !important;
+    }
+
+    /* 4. Make the "+ Add [Module]" button larger, cooler, and punchier */
+    html body .app .main .topbar .topbar-actions a.btn,
+    html body .app .main .topbar .topbar-actions button.btn,
+    html body .app .main .topbar .topbar-actions .btn-blue,
+    html body .app .main .topbar .topbar-actions .btn-red {
+        padding: 11px 26px !important; /* Larger click area */
+        font-size: 14.5px !important; /* Bigger, bolder text */
+        font-weight: 800 !important;
+        letter-spacing: 0.3px !important;
+        border-radius: 9px !important;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28) !important; /* Cool subtle elevation */
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        height: auto !important;
+    }
+
+    /* 5. Smooth desktop hover animation */
+    html body .app .main .topbar .topbar-actions a.btn:hover,
+    html body .app .main .topbar .topbar-actions button.btn:hover,
+    html body .app .main .topbar .topbar-actions .btn-blue:hover,
+    html body .app .main .topbar .topbar-actions .btn-red:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.38) !important;
+    }
+
+    /* Keep export toolbar cleanly grouped if present */
+    html body .app .main .topbar .topbar-actions .export-toolbar {
+        margin-right: 8px !important;
+    }
+}
+
+/* ============================================================
+   SHARE / PRINT ACTION BUTTONS — shared across every form page
+   ============================================================
+   CSS-ONLY, matches your EXISTING button markup exactly as it is
+   today — no HTML changes needed on any page. Targets buttons by
+   their existing onclick/type/value attributes, which are already
+   identical across every form (estimate_new.php, proforma_new.php,
+   sale_order_new.php, purchase_new.php, credit_note_new.php,
+   debit_note_new.php, delivery_challan_new.php):
+
+     Share: <button ... onclick="shareViaWhatsApp()">💬 Share</button>
+     Print: <button ... name="action" value="print" ...>🖨 Print</button>
+        or: <button ... onclick="submitForPrint()">🖨 Print</button>
+            (purchase_new.php uses this second Print pattern)
+
+   Upload this ONE file — nothing else needs to change anywhere.
+   ============================================================ */
+/* 🚀 UPDATED: previous version had a hover "lift" (translateY) plus a
+   colored glow/shadow on these buttons that read as an animated pulse
+   effect. Replaced with a calm, static, outlined style — no motion,
+   no glow — while keeping the exact same attribute-selector approach
+   so this ONE file continues to style Share/Print across every form
+   with no other file needing to change. */
+button[onclick*="shareViaWhatsApp"]:not(.sw-action-btn),
+button[name="action"][value="print"]:not(.sw-action-btn),
+button[onclick*="submitForPrint"]:not(.sw-action-btn) {
+    background: #fff !important;
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    padding: 11px 18px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transition: background .15s ease, border-color .15s ease !important;
+}
+button[onclick*="shareViaWhatsApp"]:not(.sw-action-btn) {
+    color: #16a34a !important;
+}
+button[onclick*="shareViaWhatsApp"]:not(.sw-action-btn):hover {
+    background: #f0fdf4 !important;
+    border-color: #86efac !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+button[name="action"][value="print"]:not(.sw-action-btn),
+button[onclick*="submitForPrint"]:not(.sw-action-btn) {
+    color: #2563eb !important;
+}
+button[name="action"][value="print"]:not(.sw-action-btn):hover,
+button[onclick*="submitForPrint"]:not(.sw-action-btn):hover {
+    background: #eff6ff !important;
+    border-color: #93c5fd !important;
+    box-shadow: none !important;
+    transform: none !important;
+}

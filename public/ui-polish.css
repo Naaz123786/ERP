@@ -1,0 +1,1171 @@
+/* ==========================================================================
+   SUCCESSWORKS - Professional UI layer
+   Loaded LAST (after theme.css and app-layout.css) from layouts/app.blade.php.
+   app-layout.css has grown many overlapping patches; this file sets one
+   consistent look for the shared app chrome (sidebar, top bar, content,
+   cards, tables, forms, buttons) on desktop, tablet and phone.
+   Selectors use the same "html:root body .app ..." weight as app-layout.css so
+   they win without needing to edit the older rules.
+   ========================================================================== */
+
+:root {
+    --ui-bg: #f6f6f4;
+    --ui-surface: #ffffff;
+    --ui-surface-2: #fafaf9;
+    --ui-border: #e7e5e4;
+    --ui-border-soft: #f1efed;
+    --ui-text: #1c1917;
+    --ui-text-2: #44403c;
+    --ui-muted: #78716c;
+    --ui-accent: #ea580c;
+    --ui-accent-hover: #c2410c;
+    --ui-accent-soft: #fff4ec;
+    --ui-ring: rgba(234, 88, 12, 0.18);
+    --ui-radius-sm: 8px;
+    --ui-radius: 12px;
+    --ui-shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.04);
+    --ui-shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04), 0 2px 8px rgba(28, 25, 23, 0.04);
+    --ui-shadow-md: 0 4px 16px rgba(28, 25, 23, 0.08);
+    --ui-topbar-h: 64px;
+
+    /* keep legacy variables in step with the new palette */
+    --border: var(--ui-border);
+    --muted: var(--ui-muted);
+    --text: var(--ui-text);
+    --workspace-bg: var(--ui-bg);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+html, body {
+    background: var(--ui-bg) !important;
+}
+body {
+    color: var(--ui-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+html:root body .app,
+html:root body .app .main {
+    background: var(--ui-bg) !important;
+}
+:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Top bar (page title + page actions)
+   -------------------------------------------------------------------------- */
+html:root body .app .main .topbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 20 !important;
+    min-height: var(--ui-topbar-h) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    padding: 12px 28px !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: saturate(180%) blur(8px);
+    -webkit-backdrop-filter: saturate(180%) blur(8px);
+    border-bottom: 1px solid var(--ui-border) !important;
+    box-shadow: none !important;
+}
+html:root body .app .main .topbar .topbar-title {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.2px !important;
+    color: var(--ui-text) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+html:root body .app .main .topbar .topbar-title:empty {
+    display: none !important;
+}
+html:root body .app .main .topbar .topbar-actions {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin: 0 0 0 auto !important;
+    width: auto !important;
+}
+html:root body .app .main .topbar .topbar-actions > a.btn:not(.btn-outline),
+html:root body .app .main .topbar .topbar-actions > button.btn:not(.btn-outline),
+html:root body .app .main .topbar .topbar-actions .btn-primary,
+html:root body .app .main .topbar .topbar-actions .btn-blue {
+    order: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    min-height: 40px !important;
+    padding: 9px 18px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    border-radius: var(--ui-radius-sm) !important;
+    background: var(--ui-accent) !important;
+    color: #fff !important;
+    border: 1px solid var(--ui-accent) !important;
+    box-shadow: 0 1px 2px rgba(234, 88, 12, 0.25) !important;
+    transform: none !important;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+html:root body .app .main .topbar .topbar-actions > a.btn:not(.btn-outline):hover,
+html:root body .app .main .topbar .topbar-actions > button.btn:not(.btn-outline):hover,
+html:root body .app .main .topbar .topbar-actions .btn-primary:hover,
+html:root body .app .main .topbar .topbar-actions .btn-blue:hover {
+    background: var(--ui-accent-hover) !important;
+    border-color: var(--ui-accent-hover) !important;
+    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3) !important;
+    transform: none !important;
+    opacity: 1 !important;
+}
+html:root body .app .main .topbar .topbar-actions .btn-outline {
+    background: #fff !important;
+    color: var(--ui-text-2) !important;
+    border: 1px solid var(--ui-border) !important;
+    box-shadow: var(--ui-shadow-xs) !important;
+}
+html:root body .app .main .topbar .topbar-actions .btn-outline:hover {
+    background: var(--ui-surface-2) !important;
+}
+html:root body .app .main .topbar .topbar-actions .export-toolbar {
+    order: -1 !important;
+    margin: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Content area
+   -------------------------------------------------------------------------- */
+html:root body .app .main .content {
+    padding: 24px 28px 40px !important;
+}
+@media (min-width: 1600px) {
+    html:root body .app .main .content { padding: 28px 40px 48px !important; }
+    html:root body .app .main .topbar { padding-left: 40px !important; padding-right: 40px !important; }
+}
+
+/* Flash messages */
+html:root body .app .main > .alert {
+    margin: 16px 28px 0 !important;
+    padding: 12px 16px;
+    border-radius: var(--ui-radius-sm);
+    font-size: 13.5px;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+html:root body .app .main > .alert-success { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+html:root body .app .main > .alert-danger  { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+/* --------------------------------------------------------------------------
+   Cards & stat tiles
+   -------------------------------------------------------------------------- */
+html:root body .app .main .card {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border) !important;
+    border-radius: var(--ui-radius) !important;
+    box-shadow: var(--ui-shadow-xs);
+}
+.card-lbl {
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    color: var(--ui-muted);
+}
+.card-val {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    font-variant-numeric: tabular-nums;
+}
+.dash-row { gap: 16px; }
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+.tbl { font-size: 13.5px; }
+.tbl th {
+    background: var(--ui-surface-2);
+    color: var(--ui-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--ui-border);
+    white-space: nowrap;
+}
+.tbl td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--ui-border-soft);
+    color: var(--ui-text);
+    font-variant-numeric: tabular-nums;
+}
+.tbl tbody tr { transition: background-color 0.12s ease; }
+.tbl tbody tr:hover td { background: #fffaf6; }
+.tbl tbody tr:last-child td { border-bottom: none; }
+
+/* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+input[type="text"], input[type="number"], input[type="email"], input[type="password"],
+input[type="date"], input[type="search"], input[type="tel"], select, textarea {
+    border: 1px solid #dedad6;
+    border-radius: var(--ui-radius-sm);
+    background-color: #fff;
+    color: var(--ui-text);
+    font-size: 14px;
+    min-height: 40px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+textarea { min-height: 80px; }
+input::placeholder, textarea::placeholder { color: #a8a29e; }
+input:hover:not(:focus):not([disabled]), select:hover:not(:focus):not([disabled]), textarea:hover:not(:focus):not([disabled]) {
+    border-color: #cfcac5;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: var(--ui-accent) !important;
+    box-shadow: 0 0 0 3px var(--ui-ring) !important;
+    outline: none;
+}
+input[disabled], select[disabled], textarea[disabled], input[readonly]:not(.flatpickr-input) {
+    background-color: var(--ui-surface-2);
+    color: var(--ui-muted);
+}
+.mfg label, .modal-body label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ui-text-2);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+    border-radius: var(--ui-radius-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover { opacity: 1; }
+.btn-blue, .btn-save2 { background: var(--ui-accent); color: #fff; }
+.btn-blue:hover, .btn-save2:hover { background: var(--ui-accent-hover); }
+.btn-outline, .btn-cancel {
+    background: #fff;
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text-2);
+}
+.btn-outline:hover, .btn-cancel:hover { background: var(--ui-surface-2); color: var(--ui-text); }
+.btn-save-new { border-color: var(--ui-accent); color: var(--ui-accent); }
+.btn-save-new:hover { background: var(--ui-accent-soft); }
+.btn-cancel, .btn-save-new, .btn-save2 { border-radius: var(--ui-radius-sm); }
+
+.export-btn {
+    border-radius: var(--ui-radius-sm);
+    border-color: var(--ui-border);
+    min-height: 38px;
+}
+.export-btn:hover { background: var(--ui-surface-2); border-color: #d6d3d1; }
+
+/* --------------------------------------------------------------------------
+   Modals
+   -------------------------------------------------------------------------- */
+.modal-overlay { background: rgba(28, 25, 23, 0.45); backdrop-filter: blur(3px); }
+.modal-box { border-radius: 14px; box-shadow: 0 24px 48px -12px rgba(28, 25, 23, 0.25); }
+.modal-hd { border-radius: 14px 14px 0 0; padding: 18px 24px; }
+.modal-footer { border-radius: 0 0 14px 14px; background: var(--ui-surface-2); }
+.modal-title { font-size: 17px; }
+
+/* --------------------------------------------------------------------------
+   Tabs
+   -------------------------------------------------------------------------- */
+.party-tabs, .nav-tabs, .tabs { border-bottom-color: var(--ui-border); gap: 20px; }
+.party-tab.active, .nav-tabs a.active, .tabs a.active, .nav-tabs li.active {
+    color: var(--ui-accent);
+    border-bottom-color: var(--ui-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar (desktop & drawer)
+   -------------------------------------------------------------------------- */
+#appSidebar {
+    background: #1c1917 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.04);
+}
+html:root body #appSidebar .sb-nav { padding: 10px 10px 24px; }
+html:root body #appSidebar .sb-item {
+    padding: 10px 12px;
+    border-radius: var(--ui-radius-sm);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #d6d3d1;
+    gap: 10px;
+}
+html:root body #appSidebar .sb-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+html:root body #appSidebar .sb-item.active {
+    background: var(--ui-accent);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+}
+html:root body #appSidebar .sb-item .ic { font-size: 18px; width: 22px; }
+html:root body #appSidebar .sb-sub-item {
+    padding: 9px 12px 9px 44px;
+    font-size: 13px;
+    color: #a8a29e;
+    border-radius: var(--ui-radius-sm);
+}
+html:root body #appSidebar .sb-sub-item:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+html:root body #appSidebar .sb-sub-item.active { color: #fdba74; background: rgba(234, 88, 12, 0.12); font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   TABLET (769px - 900px)
+   app-layout.css hides the sidebar below 900px, but the mobile top bar with
+   the menu button only appears below 768px - leaving no way to navigate on
+   tablets / small laptops. Keep the desktop sidebar visible in that range.
+   -------------------------------------------------------------------------- */
+@media (min-width: 769px) and (max-width: 900px) {
+    html:root body .app {
+        flex-direction: row !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+    }
+    html:root body .app #appSidebar {
+        position: relative !important;
+        transform: none !important;
+        width: 220px !important;
+        min-width: 220px !important;
+        max-width: 220px !important;
+        height: 100vh !important;
+        z-index: 100 !important;
+    }
+    html:root body .app .main {
+        flex: 1 1 auto !important;
+        width: auto !important;
+        max-width: none !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+    }
+    html:root body .app .main .content {
+        flex: 1 !important;
+        overflow-y: auto !important;
+        padding: 20px 20px 40px !important;
+    }
+    html:root body .app .main .content .card,
+    html:root body .app .main .content .box,
+    html:root body .app .main .content .vy-table-container,
+    html:root body .app .main .content .vy-header-container,
+    html:root body .app .main .content .party-layout {
+        border: 1px solid var(--ui-border) !important;
+        border-radius: var(--ui-radius) !important;
+    }
+    html:root body .app .main .topbar { padding: 12px 20px !important; }
+    html:root body .app .main .btn { width: auto !important; display: inline-flex !important; }
+}
+
+/* --------------------------------------------------------------------------
+   PHONE (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    body { font-size: 14px; }
+
+    /* App bar */
+    html:root body .app .main .sw-mobile-app-bar {
+        position: sticky !important;
+        top: 0 !important;
+        min-height: 56px !important;
+        padding: 8px 12px !important;
+        padding-top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+        border-bottom: 1px solid var(--ui-border) !important;
+        box-shadow: none !important;
+        z-index: 30 !important;
+    }
+    html:root body .sw-mbar-left { min-width: 0 !important; flex: 1 1 auto !important; gap: 10px !important; }
+    html:root body .sw-mbar-brand { min-width: 0 !important; }
+    html:root body .sw-mbar-brand > div:last-child { min-width: 0 !important; }
+    html:root body .sw-mbar-title {
+        display: block !important;
+        max-width: 100% !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+    }
+    html:root body .sw-mbar-logo {
+        background: var(--ui-accent) !important;
+        border-radius: 9px !important;
+        flex-shrink: 0 !important;
+    }
+    html:root body .sw-mbar-menu-btn,
+    html:root body .sw-mbar-icon-btn {
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 10px !important;
+        flex-shrink: 0 !important;
+    }
+    html:root body .sw-mbar-icon-btn { background: #fff !important; border: 1px solid var(--ui-border) !important; }
+
+    /* Page header: shown on phones too, so actions like "New Invoice" stay reachable */
+    html:root body .app .main .topbar {
+        display: flex !important;
+        position: static !important;
+        min-height: 0 !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        padding: 14px 16px 12px !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border-bottom: none !important;
+    }
+    html:root body .app .main .topbar .topbar-title {
+        font-size: 18px !important;
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        width: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        text-align: left !important;
+    }
+    html:root body .app .main .topbar .topbar-actions {
+        width: auto !important;
+        margin: 0 0 0 auto !important;
+        justify-content: flex-end !important;
+        gap: 8px !important;
+    }
+    html:root body .app .main .topbar .topbar-actions {
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+    /* The injected "← Dashboard" button duplicates Home in the bottom nav */
+    html:root body .app .main #sidebarDashboardBtn { display: none !important; }
+    html:root body .app .main .topbar .topbar-actions:empty { display: none !important; }
+
+    /* Keep page-specific wrappers inside the screen (tables still scroll) */
+    html:root body .app .main :is(.content, .reports-scroll-wrapper) :is(div, form, section, img, fieldset) {
+        max-width: 100%;
+    }
+    html:root body .app .main :is(.content, .reports-scroll-wrapper) :is(.table-responsive, .tbl-wrap, [style*="overflow-x"], [style*="overflow: auto"], [style*="overflow:auto"]) {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+    }
+    html:root body .app .main .topbar:has(.topbar-title:empty):has(.topbar-actions:empty) { display: none !important; }
+    html:root body .app .main .topbar .topbar-actions > a.btn:not(.btn-outline),
+    html:root body .app .main .topbar .topbar-actions > button.btn:not(.btn-outline),
+    html:root body .app .main .topbar .topbar-actions .btn-primary,
+    html:root body .app .main .topbar .topbar-actions .btn-blue {
+        min-height: 40px !important;
+        padding: 8px 14px !important;
+        font-size: 13.5px !important;
+        margin: 0 !important;
+        width: auto !important;
+        display: inline-flex !important;
+    }
+    html:root body .app .main .topbar .topbar-actions .export-toolbar {
+        order: 1 !important;
+        width: 100% !important;
+    }
+
+    /* Content spacing: comfortable gutters + room for the bottom nav */
+    html:root body .app .main .content {
+        padding: 4px 12px calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    html:root body .app .main > .alert { margin: 12px 12px 0 !important; }
+
+    /* Cards keep their shape instead of going edge-to-edge */
+    html:root body .app .main .content .card,
+    html:root body .app .main .content .box,
+    html:root body .app .main .content .vy-table-container,
+    html:root body .app .main .content .vy-header-container,
+    html:root body .app .main .content .party-layout {
+        border: 1px solid var(--ui-border) !important;
+        border-radius: var(--ui-radius) !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        box-shadow: var(--ui-shadow-xs) !important;
+    }
+    html:root body .app .main .content .card { padding-top: 14px !important; padding-bottom: 14px !important; margin-bottom: 12px; }
+    html:root body .app .main .dash-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        margin-bottom: 12px !important;
+    }
+    html:root body .app .main .content .dash-row > .card { margin: 0 !important; padding: 12px !important; }
+    html:root body .app .main .dash-row .card-lbl { font-size: 11px; }
+    html:root body .app .main .dash-row .card-hd { margin-bottom: 8px; }
+    .card-val { font-size: 19px; }
+
+    /* Table scrollers: rounded, bordered, with a subtle scroll hint */
+    html:root body .app .main .table-responsive,
+    html:root body .app .main .tbl-wrap,
+    html:root body .app .main .card:has(table) {
+        border: 1px solid var(--ui-border) !important;
+        border-radius: var(--ui-radius) !important;
+        background: #fff !important;
+    }
+    html:root body .app .main .card .table-responsive,
+    html:root body .app .main .card .tbl-wrap {
+        border: none !important;
+        border-radius: 0 !important;
+    }
+    html:root body .app .main .tbl th,
+    html:root body .app .main table th { padding: 11px 14px !important; }
+    html:root body .app .main .tbl td,
+    html:root body .app .main table td { padding: 12px 14px !important; }
+
+    /* Buttons: natural width (forms still go full width) */
+    html:root body .app .main .btn {
+        width: auto !important;
+        min-height: 42px !important;
+        margin: 0 !important;
+        padding: 10px 16px !important;
+        display: inline-flex !important;
+    }
+    html:root body .app .main .modal-footer .btn,
+    html:root body .app .main .modal-footer button {
+        flex: 1 1 0 !important;
+    }
+
+    /* Inputs: 16px text stops iOS from zooming on focus */
+    html:root body .app .main input:not([type="checkbox"]):not([type="radio"]),
+    html:root body .app .main select,
+    html:root body .app .main textarea {
+        font-size: 16px !important;
+        min-height: 44px !important;
+        border-radius: 10px !important;
+    }
+
+    /* Modals become bottom sheets */
+    .modal-overlay { padding: 0 !important; align-items: flex-end !important; }
+    .modal-box {
+        max-width: 100% !important;
+        max-height: 92vh !important;
+        border-radius: 18px 18px 0 0 !important;
+        margin: 0 !important;
+    }
+    .modal-hd { border-radius: 18px 18px 0 0 !important; padding: 16px !important; }
+    .modal-body { padding: 16px !important; }
+    .modal-footer {
+        border-radius: 0 !important;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    /* Bottom navigation */
+    html:root body .sw-bottom-nav {
+        height: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+        background: rgba(255, 255, 255, 0.96) !important;
+        backdrop-filter: saturate(180%) blur(10px);
+        -webkit-backdrop-filter: saturate(180%) blur(10px);
+        border-top: 1px solid var(--ui-border) !important;
+        box-shadow: 0 -2px 12px rgba(28, 25, 23, 0.05) !important;
+    }
+    html:root body .sw-bnav-item {
+        position: relative !important;
+        color: var(--ui-muted) !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        border-radius: 12px !important;
+    }
+    html:root body .sw-bnav-item.active { color: var(--ui-accent) !important; font-weight: 700 !important; }
+    html:root body .sw-bnav-item.active i {
+        color: var(--ui-accent) !important;
+        background: var(--ui-accent-soft);
+        border-radius: 999px;
+        padding: 2px 16px;
+    }
+
+    /* Drawer polish */
+    html:root body #appSidebar { width: 288px !important; box-shadow: none !important; }
+    html:root body #appSidebar.open { box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35) !important; }
+    html:root body #appSidebar .sb-item { min-height: 46px; }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+    html:root body .sw-mbar-brand > div:last-child > span:last-child { display: none !important; }
+    html:root body .app .main .topbar .topbar-title { font-size: 16px !important; }
+    html:root body .sw-bnav-item { font-size: 10px !important; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================================
+   PAGES - one consistent look across every module
+   Many pages colour their main buttons inline (blue, navy, indigo, sky,
+   teal, amber...). These rules give every primary action the same brand
+   style. Red stays red (delete / payment-in conventions).
+   ========================================================================== */
+html:root body .app .main :is(a, button, input[type="submit"]):not(.btn-expand):is(
+    [style*="background:#2563eb" i],
+    [style*="background: #2563eb" i],
+    [style*="background-color:#2563eb" i],
+    [style*="background-color: #2563eb" i],
+    [style*="background:#1d4ed8" i],
+    [style*="background: #1d4ed8" i],
+    [style*="background-color:#1d4ed8" i],
+    [style*="background-color: #1d4ed8" i],
+    [style*="background:#1e40af" i],
+    [style*="background: #1e40af" i],
+    [style*="background-color:#1e40af" i],
+    [style*="background-color: #1e40af" i],
+    [style*="background:#3b82f6" i],
+    [style*="background: #3b82f6" i],
+    [style*="background-color:#3b82f6" i],
+    [style*="background-color: #3b82f6" i],
+    [style*="background:#001a40" i],
+    [style*="background: #001a40" i],
+    [style*="background-color:#001a40" i],
+    [style*="background-color: #001a40" i],
+    [style*="background:#0b1329" i],
+    [style*="background: #0b1329" i],
+    [style*="background-color:#0b1329" i],
+    [style*="background-color: #0b1329" i],
+    [style*="background:#0f172a" i],
+    [style*="background: #0f172a" i],
+    [style*="background-color:#0f172a" i],
+    [style*="background-color: #0f172a" i],
+    [style*="background:#4f46e5" i],
+    [style*="background: #4f46e5" i],
+    [style*="background-color:#4f46e5" i],
+    [style*="background-color: #4f46e5" i],
+    [style*="background:#6366f1" i],
+    [style*="background: #6366f1" i],
+    [style*="background-color:#6366f1" i],
+    [style*="background-color: #6366f1" i],
+    [style*="background:#0284c7" i],
+    [style*="background: #0284c7" i],
+    [style*="background-color:#0284c7" i],
+    [style*="background-color: #0284c7" i],
+    [style*="background:#0d9488" i],
+    [style*="background: #0d9488" i],
+    [style*="background-color:#0d9488" i],
+    [style*="background-color: #0d9488" i],
+    [style*="background:#b45309" i],
+    [style*="background: #b45309" i],
+    [style*="background-color:#b45309" i],
+    [style*="background-color: #b45309" i],
+    [style*="background:#059669" i],
+    [style*="background: #059669" i],
+    [style*="background-color:#059669" i],
+    [style*="background-color: #059669" i],
+    [style*="background:#16a34a" i],
+    [style*="background: #16a34a" i],
+    [style*="background-color:#16a34a" i],
+    [style*="background-color: #16a34a" i],
+    [style*="background: rgb(37, 99, 235)"],
+    [style*="background-color: rgb(37, 99, 235)"],
+    [style*="background: rgb(29, 78, 216)"],
+    [style*="background-color: rgb(29, 78, 216)"],
+    [style*="background: rgb(59, 130, 246)"],
+    [style*="background-color: rgb(59, 130, 246)"],
+    [style*="background: rgb(79, 70, 229)"],
+    [style*="background-color: rgb(79, 70, 229)"],
+    [style*="background: rgb(99, 102, 241)"],
+    [style*="background-color: rgb(99, 102, 241)"],
+    [style*="background: rgb(11, 19, 41)"],
+    [style*="background-color: rgb(11, 19, 41)"],
+    [style*="background: rgb(0, 26, 64)"],
+    [style*="background-color: rgb(0, 26, 64)"],
+    [style*="background: rgb(15, 23, 42)"],
+    [style*="background-color: rgb(15, 23, 42)"],
+    [style*="background: rgb(2, 132, 199)"],
+    [style*="background-color: rgb(2, 132, 199)"],
+    [style*="background: rgb(13, 148, 136)"],
+    [style*="background-color: rgb(13, 148, 136)"],
+    [style*="background: rgb(180, 83, 9)"],
+    [style*="background-color: rgb(180, 83, 9)"],
+    [style*="background: rgb(30, 64, 175)"],
+    [style*="background-color: rgb(30, 64, 175)"],
+    [style*="background: rgb(5, 150, 105)"],
+    [style*="background-color: rgb(5, 150, 105)"],
+    [style*="background: rgb(22, 163, 74)"],
+    [style*="background-color: rgb(22, 163, 74)"]
+),
+html:root body .app .main :is(.btn-primary, .btn-blue, .btn-dark-blue, .btn-add-cheque, .btn-add-bank,
+    .btn-save-entry, .btn-add-primary-out, .btn-add-primary, .btn-modal-save, .btn-save, .btn-adjust-cash, .btn-action-save, .btn-save2, .primary-btn, .tab-btn.active):not(.hero-btn) {
+    background: var(--ui-accent) !important;
+    background-image: none !important;
+    border: 1px solid var(--ui-accent) !important;
+    color: #fff !important;
+    border-radius: var(--ui-radius-sm) !important;
+    font-weight: 600 !important;
+    box-shadow: 0 1px 2px rgba(234, 88, 12, 0.25) !important;
+    transform: none !important;
+}
+html:root body .app .main :is(a, button, input[type="submit"]):not(.btn-expand):is(
+    [style*="background:#2563eb" i],
+    [style*="background: #2563eb" i],
+    [style*="background-color:#2563eb" i],
+    [style*="background-color: #2563eb" i],
+    [style*="background:#1d4ed8" i],
+    [style*="background: #1d4ed8" i],
+    [style*="background-color:#1d4ed8" i],
+    [style*="background-color: #1d4ed8" i],
+    [style*="background:#1e40af" i],
+    [style*="background: #1e40af" i],
+    [style*="background-color:#1e40af" i],
+    [style*="background-color: #1e40af" i],
+    [style*="background:#3b82f6" i],
+    [style*="background: #3b82f6" i],
+    [style*="background-color:#3b82f6" i],
+    [style*="background-color: #3b82f6" i],
+    [style*="background:#001a40" i],
+    [style*="background: #001a40" i],
+    [style*="background-color:#001a40" i],
+    [style*="background-color: #001a40" i],
+    [style*="background:#0b1329" i],
+    [style*="background: #0b1329" i],
+    [style*="background-color:#0b1329" i],
+    [style*="background-color: #0b1329" i],
+    [style*="background:#0f172a" i],
+    [style*="background: #0f172a" i],
+    [style*="background-color:#0f172a" i],
+    [style*="background-color: #0f172a" i],
+    [style*="background:#4f46e5" i],
+    [style*="background: #4f46e5" i],
+    [style*="background-color:#4f46e5" i],
+    [style*="background-color: #4f46e5" i],
+    [style*="background:#6366f1" i],
+    [style*="background: #6366f1" i],
+    [style*="background-color:#6366f1" i],
+    [style*="background-color: #6366f1" i],
+    [style*="background:#0284c7" i],
+    [style*="background: #0284c7" i],
+    [style*="background-color:#0284c7" i],
+    [style*="background-color: #0284c7" i],
+    [style*="background:#0d9488" i],
+    [style*="background: #0d9488" i],
+    [style*="background-color:#0d9488" i],
+    [style*="background-color: #0d9488" i],
+    [style*="background:#b45309" i],
+    [style*="background: #b45309" i],
+    [style*="background-color:#b45309" i],
+    [style*="background-color: #b45309" i],
+    [style*="background:#059669" i],
+    [style*="background: #059669" i],
+    [style*="background-color:#059669" i],
+    [style*="background-color: #059669" i],
+    [style*="background:#16a34a" i],
+    [style*="background: #16a34a" i],
+    [style*="background-color:#16a34a" i],
+    [style*="background-color: #16a34a" i],
+    [style*="background: rgb(37, 99, 235)"],
+    [style*="background-color: rgb(37, 99, 235)"],
+    [style*="background: rgb(29, 78, 216)"],
+    [style*="background-color: rgb(29, 78, 216)"],
+    [style*="background: rgb(59, 130, 246)"],
+    [style*="background-color: rgb(59, 130, 246)"],
+    [style*="background: rgb(79, 70, 229)"],
+    [style*="background-color: rgb(79, 70, 229)"],
+    [style*="background: rgb(99, 102, 241)"],
+    [style*="background-color: rgb(99, 102, 241)"],
+    [style*="background: rgb(11, 19, 41)"],
+    [style*="background-color: rgb(11, 19, 41)"],
+    [style*="background: rgb(0, 26, 64)"],
+    [style*="background-color: rgb(0, 26, 64)"],
+    [style*="background: rgb(15, 23, 42)"],
+    [style*="background-color: rgb(15, 23, 42)"],
+    [style*="background: rgb(2, 132, 199)"],
+    [style*="background-color: rgb(2, 132, 199)"],
+    [style*="background: rgb(13, 148, 136)"],
+    [style*="background-color: rgb(13, 148, 136)"],
+    [style*="background: rgb(180, 83, 9)"],
+    [style*="background-color: rgb(180, 83, 9)"],
+    [style*="background: rgb(30, 64, 175)"],
+    [style*="background-color: rgb(30, 64, 175)"],
+    [style*="background: rgb(5, 150, 105)"],
+    [style*="background-color: rgb(5, 150, 105)"],
+    [style*="background: rgb(22, 163, 74)"],
+    [style*="background-color: rgb(22, 163, 74)"]
+):hover,
+html:root body .app .main :is(.btn-primary, .btn-blue, .btn-dark-blue, .btn-add-cheque, .btn-add-bank,
+    .btn-save-entry, .btn-add-primary-out, .btn-add-primary, .btn-modal-save, .btn-save, .btn-adjust-cash, .btn-action-save, .btn-save2, .primary-btn, .tab-btn.active):not(.hero-btn):hover {
+    background: var(--ui-accent-hover) !important;
+    border-color: var(--ui-accent-hover) !important;
+    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.28) !important;
+}
+
+/* Secondary buttons (light grey inline backgrounds) -> clean outlined style */
+html:root body .app .main :is(a, button):is(
+    [style*="background:#f1f5f9" i], [style*="background: #f1f5f9" i],
+    [style*="background:#f8fafc" i], [style*="background: #f8fafc" i]
+) {
+    background: #fff !important;
+    border: 1px solid var(--ui-border) !important;
+    color: var(--ui-text-2) !important;
+    border-radius: var(--ui-radius-sm) !important;
+    box-shadow: var(--ui-shadow-xs) !important;
+}
+html:root body .app .main :is(a, button):is(
+    [style*="background:#f1f5f9" i], [style*="background: #f1f5f9" i],
+    [style*="background:#f8fafc" i], [style*="background: #f8fafc" i]
+):hover {
+    background: var(--ui-surface-2) !important;
+    border-color: #d6d3d1 !important;
+}
+
+/* Cards used by individual modules */
+html:root body .app .main :is(.rep-card, .kpi-card, .metric-box, .stat-card, .catalog-block, .stat-box) {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    box-shadow: var(--ui-shadow-xs);
+}
+
+/* Data tables everywhere: calm header, soft row lines, hover */
+html:root body .app .main table thead th {
+    background: var(--ui-surface-2);
+    color: var(--ui-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--ui-border);
+}
+html:root body .app .main table tbody td {
+    border-bottom-color: var(--ui-border-soft);
+}
+html:root body .app .main table tbody tr:hover > td {
+    background-color: #fffaf6;
+}
+
+/* Form inputs with module-specific classes: consistent focus ring */
+html:root body .app .main :is(input, select, textarea):focus {
+    border-color: var(--ui-accent) !important;
+    box-shadow: 0 0 0 3px var(--ui-ring) !important;
+    outline: none !important;
+}
+html:root body .app .main :is(.form-label, .dn-label, .cn-label) {
+    color: var(--ui-text-2);
+    font-weight: 600;
+}
+
+/* Icons that replaced emoji */
+.ui-ico {
+    display: inline-block;
+    vertical-align: -0.125em;
+    line-height: 1;
+}
+/* Empty-state icons: soft accent circle instead of a big emoji */
+html:root body .app .main :is(
+    [style*="font-size: 3rem"], [style*="font-size:3rem"],
+    [style*="font-size: 40px"], [style*="font-size:40px"], [style*="font-size:42px"],
+    [style*="font-size:2rem"], [style*="font-size: 2rem"],
+    .acct-icon, .bank-hero-icon, .chq-hero-icon, .co-icon
+) > .ui-ico:only-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6em;
+    height: 1.6em;
+    font-size: 0.7em;
+    border-radius: 50%;
+    color: var(--ui-accent);
+    background: var(--ui-accent-soft);
+}
+
+/* Footer action trio on invoice-style forms (Share / Print / Save) */
+html:root body .app .main .content .btn-expand.btn-print { background: var(--ui-text) !important; }
+html:root body .app .main .content .btn-expand.btn-print:hover { background: #292524 !important; }
+html:root body .app .main .content .btn-expand.btn-share { background: #16a34a !important; }
+html:root body .app .main .content .btn-expand.btn-share:hover { background: #15803d !important; }
+html:root body .app .main .content .btn-expand {
+    box-shadow: var(--ui-shadow-sm) !important;
+}
+html:root body .app .main [style*="border-radius: 100px"]:is(button, a) {
+    border-radius: 999px !important;
+}
+
+/* Segmented toggles (Monthly / Daily, 26 / 30 days ...) */
+html:root body .app .main :is([class*="toggle"], [id*="Toggle"]) > button.active {
+    background: var(--ui-accent) !important;
+    border-color: var(--ui-accent) !important;
+    color: #fff !important;
+}
+
+/* Hide the page header when a page sets neither a title nor actions (e.g. dashboard) */
+html:root body .app .main .topbar:has(.topbar-title:empty):has(.topbar-actions:empty),
+html:root body .app .main .topbar:has(.topbar-title:empty):not(:has(.topbar-actions)) {
+    display: none !important;
+}
+
+/* Dashboard hero: dark charcoal with a warm glow so its green / red / blue figures stay readable */
+html:root body .app .main .db-hero-banner {
+    background:
+        radial-gradient(120% 140% at 100% 0%, rgba(234, 88, 12, 0.35) 0%, rgba(234, 88, 12, 0) 55%),
+        linear-gradient(135deg, #1c1917 0%, #292524 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 12px 32px -12px rgba(28, 25, 23, 0.45) !important;
+    color: #fff !important;
+}
+html:root body .app .main .db-hero-banner .brand-info p {
+    color: rgba(255, 255, 255, 0.62) !important;
+    letter-spacing: 0.4px;
+}
+html:root body .app .main .db-hero-banner .brand-info h2 { color: #fff !important; }
+html:root body .app .main .db-hero-banner .brand-logo {
+    background: var(--ui-accent) !important;
+    color: #fff !important;
+}
+html:root body .app .main .db-hero-banner .hero-stat-box {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    backdrop-filter: none !important;
+}
+html:root body .app .main .db-hero-banner .hero-stat-lbl {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+html:root body .app .main .db-hero-banner .hero-btn-dark {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    color: #fff !important;
+}
+
+@media (max-width: 768px) {
+    /* The old floating hamburger overlaps the app bar's menu button */
+    html:root body .mobile-hamburger { display: none !important; }
+}
+
+/* Invoice-style forms repeat the header title + a second Dashboard link inside the page */
+html:root body .app .main:has(.topbar-title:not(:empty)) .header-flex-row > div:first-child:has(> h1) {
+    display: none !important;
+}
+html:root body .app .main:has(.topbar-title:not(:empty)) .header-flex-row {
+    justify-content: flex-end !important;
+    margin-bottom: 12px !important;
+}
+
+/* Header icons follow the brand colour */
+html:root body .app .main .topbar .topbar-title i {
+    color: var(--ui-accent) !important;
+}
+
+/* Expense form: tidy header + stack its grids on phones */
+@media (max-width: 768px) {
+    html:root body .app .main .exp-top-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        padding: 0 !important;
+    }
+    html:root body .app .main .exp-breadcrumbs { font-size: 13px !important; }
+    html:root body .app .main .exp-nav-btns { display: flex !important; gap: 8px !important; }
+    html:root body .app .main .exp-nav-btns .exp-nav-btn {
+        flex: 1 1 0 !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+    }
+    html:root body .app .main :is(.exp-form-grid, .exp-footer-grid) {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+    html:root body .app .main .exp-card { padding: 14px !important; border-radius: var(--ui-radius) !important; }
+}
+
+/* ==========================================================================
+   FEATURE PAGE KIT (fx-*) - shared building blocks for report / insight pages
+   ========================================================================== */
+.fx-page { max-width: 1180px; margin: 0 auto; padding: 24px 28px 96px; }
+.fx-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.fx-head-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.fx-icon {
+    width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
+    color: var(--ui-accent); background: var(--ui-accent-soft); border: 1px solid #fde3cf;
+}
+.fx-title { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.3px; color: var(--ui-text); }
+.fx-sub { margin: 2px 0 0; font-size: 13px; color: var(--ui-muted); }
+.fx-back { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--ui-muted); text-decoration: none; margin-bottom: 6px; }
+.fx-back:hover { color: var(--ui-accent); }
+.fx-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fx-tools select, .fx-tools input { min-width: 220px; }
+
+.fx-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.fx-stat {
+    background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: var(--ui-radius);
+    padding: 16px 18px; box-shadow: var(--ui-shadow-xs); display: flex; gap: 12px; align-items: flex-start;
+}
+.fx-stat-ic { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.fx-stat-lbl { font-size: 11.5px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ui-muted); }
+.fx-stat-val { font-size: 22px; font-weight: 700; letter-spacing: -0.4px; color: var(--ui-text); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.fx-stat-note { font-size: 12px; color: var(--ui-muted); margin-top: 2px; }
+.tone-orange { color: #c2410c; background: #fff4ec; }
+.tone-green  { color: #15803d; background: #ecfdf3; }
+.tone-red    { color: #b91c1c; background: #fef2f2; }
+.tone-amber  { color: #b45309; background: #fffbeb; }
+.tone-blue   { color: #1d4ed8; background: #eff6ff; }
+.tone-stone  { color: #57534e; background: #f5f5f4; }
+
+.fx-card { background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: var(--ui-radius); box-shadow: var(--ui-shadow-xs); overflow: hidden; }
+.fx-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid var(--ui-border-soft); }
+.fx-card-title { font-size: 14.5px; font-weight: 700; color: var(--ui-text); }
+.fx-card-note { font-size: 12px; color: var(--ui-muted); }
+.fx-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fx-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.fx-table th { text-align: left; padding: 11px 18px; white-space: nowrap; }
+.fx-table td { padding: 12px 18px; border-bottom: 1px solid var(--ui-border-soft); vertical-align: middle; }
+.fx-table tr:last-child td { border-bottom: none; }
+.fx-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fx-table .strong { font-weight: 600; color: var(--ui-text); }
+.fx-table .muted { color: var(--ui-muted); font-size: 12.5px; }
+.fx-table tfoot td { background: var(--ui-surface-2); font-weight: 700; border-top: 1px solid var(--ui-border); }
+
+.fx-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.fx-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.fx-bar { height: 6px; border-radius: 999px; background: var(--ui-border-soft); overflow: hidden; min-width: 80px; }
+.fx-bar > span { display: block; height: 100%; border-radius: inherit; }
+
+.fx-empty { padding: 48px 20px; text-align: center; color: var(--ui-muted); }
+.fx-empty i { display: inline-flex; width: 56px; height: 56px; border-radius: 50%; align-items: center; justify-content: center; font-size: 26px; color: var(--ui-accent); background: var(--ui-accent-soft); margin-bottom: 12px; }
+.fx-empty strong { display: block; color: var(--ui-text); font-size: 15px; margin-bottom: 4px; }
+.fx-help { margin-top: 14px; font-size: 12.5px; color: var(--ui-muted); display: flex; gap: 8px; align-items: flex-start; }
+
+@media (max-width: 768px) {
+    .fx-page { padding: 14px 12px 96px; }
+    .fx-title { font-size: 18px; }
+    .fx-icon { width: 40px; height: 40px; font-size: 19px; }
+    .fx-tools, .fx-tools form { width: 100%; }
+    .fx-tools select, .fx-tools input { min-width: 0; width: 100%; }
+    .fx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .fx-stat { padding: 12px; flex-direction: column; gap: 8px; }
+    .fx-stat-val { font-size: 18px; }
+    html:root body .app .main .fx-table { min-width: 640px !important; }
+}
+
+/* Sidebar: featured entries get a fixed-width, brand-tinted icon */
+html:root body #appSidebar .sb-feat-ic {
+    width: 18px;
+    margin-right: 6px;
+    font-size: 15px;
+    text-align: center;
+    color: #fb923c;
+    opacity: 0.9;
+}
+html:root body #appSidebar .sb-sub-item:hover .sb-feat-ic,
+html:root body #appSidebar .sb-sub-item.active .sb-feat-ic {
+    color: #fdba74;
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    /* Pages with their own heading: no title in the bar, and the only action (Dashboard) is hidden on phones */
+    html:root body .app .main .topbar:has(.topbar-title:empty):not(:has(.topbar-actions > :not(#sidebarDashboardBtn))) {
+        display: none !important;
+    }
+}
+
+/* Full-width pages: no side gaps / width caps on content containers */
+html body .fx-page,
+html body .report-container,
+html body .page-container,
+html body .form-container {
+    max-width: none !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box !important;
+}
+
+
+/* Report header filter bars: keep search / range / print on one row */
+html body .report-container form[style*="display: flex"] > input:not([type=checkbox]):not([type=radio]),
+html body .report-container form[style*="display: flex"] > select,
+html body .report-container form[style*="display: flex"] > button {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+}
+html body .report-container form[style*="display: flex"] > input[type=text] { min-width: 220px; }
+html body .report-container form[style*="display: flex"] { flex-wrap: nowrap !important; }
+@media (max-width: 768px) {
+    html body .report-container form[style*="display: flex"] { flex-wrap: wrap !important; }
+    html body .report-container form[style*="display: flex"] > input[type=text] { flex: 1 1 100% !important; }
+}
+
+/* ==========================================================================
+   GLOBAL VIEWPORT HARDENING & SCROLL ARCHITECTURE
+   Guarantees all pages fit 100% of the screen width (no right clipping)
+   and scroll smoothly all the way to the bottom past the mobile navigation bar.
+   ========================================================================== */
+html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+}
+
+html:root body .app,
+html:root body .app .main {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Master scroller: seamless scroll across all desktop and phone screens */
+html:root body .app .main .app-main-viewport {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: calc(100vh - 64px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+    html:root body .app .main .app-main-viewport {
+        height: calc(100dvh - 56px) !important;
+        padding-bottom: 84px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* All card types fit exactly within the viewport without right edge clipping */
+    html:root body .app .main :is(.card, .rep-card, .hub-card, .hub-banner, .adv-card,
+        .sales-mob-card, .mob-exp-card, .party-card, .stat-card, .kpi-card, .info-card) {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        min-width: 0 !important;
+    }
+
+    /* Guarantee no table container pushes the page width */
+    html:root body .app .main :is(.table-responsive, .tbl-wrap, .table-container,
+        div:has(> table), form:has(> table)) {
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        box-sizing: border-box !important;
+    }
+}
+
