@@ -3,18 +3,18 @@
 @section('title', 'Attendance Register — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-calendar-check" style="color: #2563eb;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-calendar-check" style="color: #0A0A0A;"></i>
         <span>Daily Staff Attendance</span>
     </div>
 @endsection
 
 @section('topbar-actions')
     <div style="display: flex; align-items: center; gap: 8px;">
-        <a href="{{ route('employees-list') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #fff; color: #475569; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 700; border: 1px solid #cbd5e1;">
+        <a href="{{ route('employees-list') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #fff; color: #5B626B; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 700; border: 1px solid #C9D0D6;">
             <i class="ph-bold ph-users"></i> Employees
         </a>
-        <a href="{{ route('salary-list') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; background: #2563eb; color: #fff; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 700; box-shadow: 0 2px 6px rgba(37,99,235,.25);">
+        <a href="{{ route('salary-list') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; background: #C7FF2E; color: #0A0A0A; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 700; box-shadow: 0 2px 6px rgba(10,10,10,0.15);">
             <i class="ph-bold ph-wallet"></i> Payroll
         </a>
     </div>
@@ -27,7 +27,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -64,7 +64,7 @@
     .att-top-strip h1 {
         font-size: 22px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.5px;
     }
@@ -75,11 +75,11 @@
         align-items: center;
         justify-content: space-between;
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 14px 20px;
         margin-bottom: 20px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
         flex-wrap: wrap;
         gap: 14px;
     }
@@ -89,8 +89,8 @@
         gap: 8px;
     }
     .att-nav-btn {
-        background: #f8fafc;
-        border: 1px solid #cbd5e1;
+        background: #F7F7F1;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
         width: 36px;
         height: 36px;
@@ -99,33 +99,33 @@
         justify-content: center;
         cursor: pointer;
         font-weight: 800;
-        color: #334155;
+        color: #5B626B;
         text-decoration: none;
         transition: all 0.15s ease;
     }
     .att-nav-btn:hover {
-        border-color: #2563eb;
-        color: #2563eb;
-        background: #eff6ff;
+        border-color: #8DBA12;
+        color: #0A0A0A;
+        background: #EEFBC9;
     }
     .att-date-input {
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 8px;
         padding: 7px 12px;
         font-size: 13px;
         font-weight: 700;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #fff;
         height: 36px;
         box-sizing: border-box;
         outline: none;
     }
     .att-date-input:focus {
-        border-color: #2563eb;
+        border-color: #8DBA12;
     }
     .att-today-badge {
-        background: #dbeafe;
-        color: #1d4ed8;
+        background: #EEFBC9;
+        color: #0A0A0A;
         font-size: 11px;
         font-weight: 800;
         padding: 5px 10px;
@@ -148,14 +148,14 @@
         padding: 6px 14px;
         border-radius: 20px;
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+        color: #5B626B;
+        box-shadow: 0 1px 3px rgba(10,10,10,0.01);
     }
     .att-stat-chip strong {
-        color: #0f172a;
+        color: #0A0A0A;
         font-weight: 800;
     }
 
@@ -181,17 +181,17 @@
     /* Attendance List Card */
     .att-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02);
     }
     .att-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: 16px 20px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         gap: 16px;
         flex-wrap: wrap;
         transition: background 0.15s ease;
@@ -200,7 +200,7 @@
         border-bottom: none;
     }
     .att-row:hover {
-        background: #fafbfc;
+        background: #F7F7F1;
     }
 
     .att-emp-left {
@@ -212,8 +212,8 @@
         width: 40px;
         height: 40px;
         border-radius: 10px;
-        background: #eff6ff;
-        color: #2563eb;
+        background: #EEFBC9;
+        color: #0A0A0A;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -224,11 +224,11 @@
     .att-emp-name {
         font-weight: 800;
         font-size: 14.5px;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .att-emp-desig {
         font-size: 11.5px;
-        color: #64748b;
+        color: #5B626B;
         font-weight: 600;
         margin-top: 1px;
     }
@@ -240,23 +240,23 @@
         flex-wrap: wrap;
     }
     .att-status-btn {
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #C9D0D6;
         background: #fff;
         border-radius: 8px;
         padding: 6px 14px;
         font-size: 12px;
         font-weight: 700;
         cursor: pointer;
-        color: #475569;
+        color: #5B626B;
         transition: all 0.15s ease;
     }
     .att-status-btn:hover {
-        border-color: #94a3b8;
+        border-color: #5B626B;
     }
     .att-status-btn.selected {
         color: #fff !important;
         border-color: transparent !important;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 2px 6px rgba(10,10,10,0.09);
     }
 </style>
 @endpush
@@ -268,7 +268,7 @@
         {{-- Top Navigation Header --}}
         <div class="att-top-strip">
             <div>
-                <a href="{{ route('module.hub', 'staff') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
+                <a href="{{ route('module.hub', 'staff') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
                     <i class="ph-bold ph-arrow-left"></i> Staff &amp; Payroll Hub
                 </a>
                 <h1>Daily Attendance Register</h1>
@@ -296,7 +296,7 @@
                 @endif
             </div>
 
-            <div style="font-size: 14px; font-weight: 800; color: #0f172a;">
+            <div style="font-size: 14px; font-weight: 800; color: #0A0A0A;">
                 {{ \Carbon\Carbon::parse($date)->format('l, d F Y') }}
             </div>
         </div>
@@ -318,19 +318,19 @@
                 <span>Absent: <strong>{{ $counts['Absent'] }}</strong></span>
             </div>
             <div class="att-stat-chip">
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: #d97706;"></span>
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #C7FF2E;"></span>
                 <span>Half Day: <strong>{{ $counts['Half Day'] }}</strong></span>
             </div>
             <div class="att-stat-chip">
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: #2563eb;"></span>
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #C7FF2E;"></span>
                 <span>Paid Leave: <strong>{{ $counts['Paid Leave'] }}</strong></span>
             </div>
             <div class="att-stat-chip">
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: #7c3aed;"></span>
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #C7FF2E;"></span>
                 <span>Holiday: <strong>{{ $counts['Holiday'] }}</strong></span>
             </div>
             <div class="att-stat-chip" style="margin-left: auto;">
-                <span style="width: 8px; height: 8px; border-radius: 50%; background: #94a3b8;"></span>
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #5B626B;"></span>
                 <span>Pending: <strong>{{ max(0, $unmarked) }}</strong></span>
             </div>
         </div>
@@ -338,11 +338,11 @@
         {{-- Employee Rows Card --}}
         <div class="att-card">
             @if($employees->isEmpty())
-                <div style="text-align: center; padding: 60px 20px; color: #94a3b8;">
-                    <i class="ph-bold ph-users" style="font-size: 40px; display: block; margin-bottom: 12px; color: #cbd5e1;"></i>
-                    <h3 style="font-weight: 800; font-size: 17px; color: #0f172a; margin: 0 0 4px 0;">No active employees</h3>
-                    <p style="color: #64748b; font-size: 13px; margin: 0 0 20px 0;">Add employees first to start recording attendance.</p>
-                    <a href="{{ route('employee-new') }}" style="display: inline-flex; padding: 9px 20px; background: #2563eb; color: #fff; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;">+ Add Employee</a>
+                <div style="text-align: center; padding: 60px 20px; color: #5B626B;">
+                    <i class="ph-bold ph-users" style="font-size: 40px; display: block; margin-bottom: 12px; color: #C9D0D6;"></i>
+                    <h3 style="font-weight: 800; font-size: 17px; color: #0A0A0A; margin: 0 0 4px 0;">No active employees</h3>
+                    <p style="color: #5B626B; font-size: 13px; margin: 0 0 20px 0;">Add employees first to start recording attendance.</p>
+                    <a href="{{ route('employee-new') }}" style="display: inline-flex; padding: 9px 20px; background: #C7FF2E; color: #0A0A0A; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;">+ Add Employee</a>
                 </div>
             @else
                 @foreach($employees as $emp)
@@ -366,7 +366,7 @@
                                     class="att-status-btn {{ $isSelected ? 'selected' : '' }}"
                                     data-emp="{{ $emp->id }}"
                                     data-status="{{ $status }}"
-                                    style="border-color: {{ $isSelected ? $color : '#cbd5e1' }}; background: {{ $isSelected ? $color : '#fff' }}; color: {{ $isSelected ? '#fff' : '#475569' }};"
+                                    style="border-color: {{ $isSelected ? $color : '#C9D0D6' }}; background: {{ $isSelected ? $color : '#fff' }}; color: {{ $isSelected ? '#fff' : '#475569' }};"
                                     onclick="markSingleAttendance({{ $emp->id }}, '{{ $status }}')">
                                     {{ $status }}
                                 </button>

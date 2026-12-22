@@ -3,8 +3,8 @@
 
 @push('head')
 <style>
-  .role-card{background:#fff;border:2px solid #d1d9e6;border-radius:16px;transition:all .4s cubic-bezier(.175,.885,.32,1.275);cursor:pointer;text-decoration:none;color:inherit;display:block}
-  .role-card:hover{border-color:#001a40;transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,26,64,.12)}
+  .role-card{background:#fff;border:2px solid #C9D0D6;border-radius:16px;transition:all .4s cubic-bezier(.175,.885,.32,1.275);cursor:pointer;text-decoration:none;color:inherit;display:block}
+  .role-card:hover{border-color:#0A0A0A;transform:translateY(-6px);box-shadow:0 14px 30px rgba(10,10,10,0.07)}
 </style>
 @endpush
 

@@ -1,14 +1,14 @@
 <style>
     :root {
-        --c-primary: #3f7fe0;
-        --c-primary-soft: #eef4ff;
+        --c-primary: #C7FF2E;
+        --c-primary-soft: #EEFBC9;
         --c-success: #16a34a;
         --c-success-soft: #eafbf1;
-        --c-text: #0f172a;
-        --c-muted: #64748b;
-        --c-border: #e2e8f0;
+        --c-text: #0A0A0A;
+        --c-muted: #5B626B;
+        --c-border: #F7F7F1;
         --c-surface: #ffffff;
-        --c-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        --c-shadow: 0 8px 24px rgba(10,10,10,0.05);
     }
 
     html body .app .main {
@@ -36,7 +36,7 @@
     }
 
     .contact-hero {
-        background: linear-gradient(135deg, #141b2d 0%, #1f2942 100%);
+        background: linear-gradient(135deg, #0A0A0A 0%, #0A0A0A 100%);
         border-radius: 20px;
         padding: 42px 34px;
         color: #fff;
@@ -50,7 +50,7 @@
         content: '';
         position: absolute;
         border-radius: 50%;
-        background: rgba(63, 127, 224, 0.12);
+        background: rgba(199,255,46,0.12);
     }
     .contact-hero::before { top: -50px; right: -40px; width: 200px; height: 200px; }
     .contact-hero::after { bottom: -60px; left: -40px; width: 160px; height: 160px; }
@@ -63,7 +63,7 @@
         align-items: center;
         gap: 14px;
     }
-    .contact-hero p { font-size: 14px; color: #a8b0c0; position: relative; margin: 0; }
+    .contact-hero p { font-size: 14px; color: #C9D0D6; position: relative; margin: 0; }
 
     .c-section-hd { display: flex; align-items: center; gap: 12px; margin: 32px 0 18px; }
     .c-section-hd .line { flex: 1; height: 1px; background: var(--c-border); }
@@ -79,7 +79,7 @@
         display: flex;
         align-items: flex-start;
         gap: 16px;
-        box-shadow: 0 2px 10px rgba(20, 40, 80, 0.04);
+        box-shadow: 0 2px 10px rgba(10,10,10,0.02);
         transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .c-card:hover { transform: translateY(-2px); box-shadow: var(--c-shadow); }
@@ -96,11 +96,11 @@
     }
     .c-card:hover .c-icon { transform: scale(1.08); }
 
-    .c-icon.user       { background: #eef4ff; color: #3f7fe0; }
-    .c-icon.phone      { background: #e0f2fe; color: #0284c7; }
-    .c-icon.email      { background: #fef2f2; color: #dc2626; }
-    .c-icon.whatsapp   { background: #e9f9ec; color: #25D366; }
-    .c-icon.map        { background: #fef3e2; color: #d97706; }
+    .c-icon.user       { background: #EEFBC9; color: #0A0A0A; }
+    .c-icon.phone      { background: #EEFBC9; color: #0A0A0A; }
+    .c-icon.email      { background: #F7F7F1; color: #dc2626; }
+    .c-icon.whatsapp   { background: #F7F7F1; color: #25D366; }
+    .c-icon.map        { background: #F7F7F1; color: #0A0A0A; }
     .c-icon.headset    { background: rgba(255,255,255,0.12); color: #fff; }
 
     .c-label { font-size: 11px; color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 5px; font-weight: 700; }
@@ -117,16 +117,16 @@
         display: flex;
         align-items: flex-start;
         gap: 16px;
-        box-shadow: 0 2px 10px rgba(20, 40, 80, 0.04);
+        box-shadow: 0 2px 10px rgba(10,10,10,0.02);
     }
-    .c-full .c-icon { background: #fef3e2; color: #d97706; }
+    .c-full .c-icon { background: #F7F7F1; color: #0A0A0A; }
 
     .map-card {
         background: var(--c-surface);
         border: 1px solid var(--c-border);
         border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 2px 10px rgba(20, 40, 80, 0.04);
+        box-shadow: 0 2px 10px rgba(10,10,10,0.02);
     }
     .map-card iframe { width: 100%; height: 360px; border: 0; display: block; }
 

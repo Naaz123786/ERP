@@ -19,7 +19,7 @@
         setTimeout(function () { window.location.replace("{{ route('login') }}"); }, 300);
     </script>
 </head>
-<body style="background:#F4F7FE;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;">
-    <h3 style="color:#001a40;font-family:sans-serif;">Signing out securely...</h3>
+<body style="background:#EEFBC9;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;">
+    <h3 style="color:#0A0A0A;font-family:sans-serif;">Signing out securely...</h3>
 </body>
 </html>

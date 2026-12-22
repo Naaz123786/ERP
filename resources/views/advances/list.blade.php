@@ -3,8 +3,8 @@
 @section('title', 'Employee Advances — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-hand-coins" style="color: #2563eb;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-hand-coins" style="color: #0A0A0A;"></i>
         <span>Employee Advances</span>
     </div>
 @endsection
@@ -22,7 +22,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .adv-layout {
@@ -36,7 +36,7 @@
     .adv-emp-panel {
         width: 340px;
         min-width: 300px;
-        border-right: 1px solid #e2e8f0;
+        border-right: 1px solid #F7F7F1;
         display: flex;
         flex-direction: column;
         background: #ffffff;
@@ -44,7 +44,7 @@
     }
     .adv-emp-toolbar {
         padding: 12px 16px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         background: #ffffff;
     }
     .adv-search-box {
@@ -55,21 +55,21 @@
         left: 12px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 15px;
     }
     .adv-search-input {
         width: 100%;
         padding: 8px 12px 8px 34px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 9px;
         font-size: 12.5px;
         outline: none;
-        background: #f8fafc;
+        background: #F7F7F1;
         box-sizing: border-box;
     }
     .adv-search-input:focus {
-        border-color: #2563eb;
+        border-color: #8DBA12;
         background: #fff;
     }
 
@@ -77,14 +77,14 @@
     .adv-summary-bar {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        border-bottom: 1px solid #e2e8f0;
-        background: #f8fafc;
+        border-bottom: 1px solid #F7F7F1;
+        background: #F7F7F1;
         padding: 8px 12px;
         text-align: center;
         flex-shrink: 0;
     }
     .adv-sum-col {
-        border-right: 1px solid #e2e8f0;
+        border-right: 1px solid #F7F7F1;
         padding: 4px;
     }
     .adv-sum-col:last-child {
@@ -93,14 +93,14 @@
     .adv-sum-lbl {
         font-size: 10px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.3px;
     }
     .adv-sum-val {
         font-size: 13.5px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin-top: 2px;
     }
     .adv-sum-val.red { color: #dc2626; }
@@ -113,7 +113,7 @@
     }
     .adv-emp-item {
         padding: 14px 18px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         cursor: pointer;
         display: flex;
         justify-content: space-between;
@@ -123,23 +123,23 @@
         border-left: 3px solid transparent;
     }
     .adv-emp-item:hover {
-        background: #f8fafc;
+        background: #F7F7F1;
     }
     .adv-emp-item.active {
-        background: #eff6ff;
-        border-left-color: #2563eb;
+        background: #EEFBC9;
+        border-left-color: #8DBA12;
     }
     .adv-emp-item-name {
         font-size: 13.5px;
         font-weight: 700;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .adv-emp-item.active .adv-emp-item-name {
-        color: #1d4ed8;
+        color: #0A0A0A;
     }
     .adv-emp-item-role {
         font-size: 11.5px;
-        color: #64748b;
+        color: #5B626B;
         margin-top: 2px;
     }
     .adv-emp-item-due {
@@ -153,14 +153,14 @@
         flex: 1;
         display: flex;
         flex-direction: column;
-        background: #f8fafc;
+        background: #F7F7F1;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
     }
     .adv-detail-hd {
         padding: 18px 24px;
         background: #ffffff;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -178,25 +178,25 @@
         background: #ffffff;
         border-radius: 14px;
         overflow: hidden;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+        border: 1px solid #F7F7F1;
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02);
     }
     .adv-desktop-table th {
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 12px 16px;
         font-size: 11px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .adv-desktop-table td {
         padding: 13px 16px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         font-size: 13px;
-        color: #1e293b;
+        color: #0A0A0A;
         vertical-align: middle;
     }
     .adv-desktop-table tr:hover td {
@@ -208,17 +208,17 @@
         align-items: center;
         gap: 6px;
         padding: 8px 18px;
-        background: #2563eb;
-        color: #ffffff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border-radius: 8px;
         font-size: 13px;
         font-weight: 800;
         text-decoration: none;
-        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.15);
         transition: all 0.15s ease;
     }
     .btn-topbar-adv:hover {
-        background: #1d4ed8;
+        background: #C7FF2E;
     }
 
     /* ── MOBILE ADAPTATIONS ────────────────────────────────────────── */
@@ -247,12 +247,12 @@
                 align-items: center;
                 gap: 6px;
                 padding: 10px 16px;
-                background: #f1f5f9;
-                color: #2563eb;
+                background: #F7F7F1;
+                color: #0A0A0A;
                 font-size: 13px;
                 font-weight: 700;
                 text-decoration: none;
-                border-bottom: 1px solid #e2e8f0;
+                border-bottom: 1px solid #F7F7F1;
             }
         @else
             .adv-emp-panel { width: 100% !important; min-width: 100% !important; border-right: none; }
@@ -269,10 +269,10 @@
         }
         .mob-adv-card {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #F7F7F1;
             border-radius: 14px;
             padding: 16px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 1px 3px rgba(10,10,10,0.02);
         }
 
         .mobile-fab-btn {
@@ -285,10 +285,10 @@
             width: 54px;
             height: 54px;
             border-radius: 28px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: #ffffff;
+            background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+            color: #0A0A0A;
             font-size: 24px;
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+            box-shadow: 0 6px 20px rgba(10,10,10,0.24);
             text-decoration: none;
             z-index: 99;
         }
@@ -298,7 +298,7 @@
     .modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.55);
+        background: rgba(10,10,10,0.55);
         backdrop-filter: blur(5px);
         display: flex;
         align-items: center;
@@ -319,11 +319,11 @@
         width: 100%;
         max-width: 440px;
         overflow: hidden;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 25px 50px -12px rgba(10,10,10,0.15);
     }
     .modal-hdr {
         padding: 18px 22px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -332,13 +332,13 @@
         margin: 0;
         font-size: 17px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .modal-hdr button {
         background: none;
         border: none;
         font-size: 22px;
-        color: #94a3b8;
+        color: #5B626B;
         cursor: pointer;
     }
     .modal-bdy {
@@ -351,7 +351,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -360,10 +360,10 @@
         width: 100%;
         box-sizing: border-box;
         padding: 9px 13px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 9px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #fff;
         outline: none;
     }
@@ -373,8 +373,8 @@
     }
     .modal-ftr {
         padding: 16px 22px;
-        background: #fafafa;
-        border-top: 1px solid #f1f5f9;
+        background: #F7F7F1;
+        border-top: 1px solid #F7F7F1;
         display: flex;
         justify-content: flex-end;
         gap: 10px;
@@ -382,11 +382,11 @@
     .btn-modal-cancel {
         padding: 9px 18px;
         background: #fff;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         cursor: pointer;
     }
     .btn-modal-save {
@@ -455,7 +455,7 @@
                     </div>
                 </a>
             @empty
-                <div style="padding: 32px 20px; text-align: center; color: #94a3b8; font-size: 13px;">
+                <div style="padding: 32px 20px; text-align: center; color: #5B626B; font-size: 13px;">
                     No employee advances recorded yet.
                 </div>
             @endforelse
@@ -471,10 +471,10 @@
         </a>
 
         @if(!$selectedEmp)
-            <div style="margin: auto; text-align: center; padding: 60px 20px; color: #94a3b8;">
-                <i class="ph-bold ph-hand-coins" style="font-size: 44px; display: block; margin-bottom: 12px; color: #cbd5e1;"></i>
-                <h3 style="font-weight: 800; font-size: 18px; color: #0f172a; margin: 0 0 4px 0;">No employee selected</h3>
-                <p style="color: #64748b; font-size: 13px; margin: 0 0 20px 0;">Select an employee on the left or click Give Advance below.</p>
+            <div style="margin: auto; text-align: center; padding: 60px 20px; color: #5B626B;">
+                <i class="ph-bold ph-hand-coins" style="font-size: 44px; display: block; margin-bottom: 12px; color: #C9D0D6;"></i>
+                <h3 style="font-weight: 800; font-size: 18px; color: #0A0A0A; margin: 0 0 4px 0;">No employee selected</h3>
+                <p style="color: #5B626B; font-size: 13px; margin: 0 0 20px 0;">Select an employee on the left or click Give Advance below.</p>
                 <a href="{{ route('advance-new') }}" class="btn-topbar-adv">+ Give Advance</a>
             </div>
         @else
@@ -484,19 +484,19 @@
             @endphp
             <div class="adv-detail-hd">
                 <div>
-                    <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #0f172a;">{{ $selectedEmp->employee_name }}</h2>
-                    <div style="font-size: 12.5px; color: #64748b; margin-top: 2px;">
+                    <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #0A0A0A;">{{ $selectedEmp->employee_name }}</h2>
+                    <div style="font-size: 12.5px; color: #5B626B; margin-top: 2px;">
                         {{ $selectedEmp->designation ?: 'Staff Member' }} · {{ $selectedEmp->phone_number ?: 'No Phone' }}
                     </div>
                 </div>
 
                 <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
                     <div>
-                        <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Given</div>
-                        <div style="font-size: 16px; font-weight: 800; color: #0f172a;">₹{{ number_format($empGiven, 2) }}</div>
+                        <div style="font-size: 11px; font-weight: 700; color: #5B626B; text-transform: uppercase;">Total Given</div>
+                        <div style="font-size: 16px; font-weight: 800; color: #0A0A0A;">₹{{ number_format($empGiven, 2) }}</div>
                     </div>
                     <div>
-                        <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Outstanding Due</div>
+                        <div style="font-size: 11px; font-weight: 700; color: #5B626B; text-transform: uppercase;">Outstanding Due</div>
                         <div style="font-size: 16px; font-weight: 800; color: {{ $empDue > 0 ? '#dc2626' : '#16a34a' }};">
                             ₹{{ number_format($empDue, 2) }}
                         </div>
@@ -509,8 +509,8 @@
 
             <div class="adv-detail-bdy">
                 @if($selectedAdvances->isEmpty())
-                    <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 48px 20px; text-align: center; color: #94a3b8;">
-                        <i class="ph-bold ph-receipt" style="font-size: 36px; display: block; margin-bottom: 8px; color: #cbd5e1;"></i>
+                    <div style="background: #fff; border: 1px solid #F7F7F1; border-radius: 14px; padding: 48px 20px; text-align: center; color: #5B626B;">
+                        <i class="ph-bold ph-receipt" style="font-size: 36px; display: block; margin-bottom: 8px; color: #C9D0D6;"></i>
                         No advance history found for {{ $selectedEmp->employee_name }}.
                     </div>
                 @else
@@ -535,15 +535,15 @@
                                         $bal = max(0, (float)$adv->amount - (float)($adv->recovered_amount ?? 0));
                                     @endphp
                                     <tr>
-                                        <td style="font-weight: 700; color: #475569;">
+                                        <td style="font-weight: 700; color: #5B626B;">
                                             {{ \Carbon\Carbon::parse($adv->advance_date)->format('d M Y') }}
                                         </td>
                                         <td>
-                                            <span style="font-size: 11.5px; font-weight: 700; background: #f1f5f9; padding: 2px 7px; border-radius: 6px;">
+                                            <span style="font-size: 11.5px; font-weight: 700; background: #F7F7F1; padding: 2px 7px; border-radius: 6px;">
                                                 {{ $adv->payment_type ?: 'Cash' }}
                                             </span>
                                         </td>
-                                        <td style="text-align: right; font-weight: 800; color: #0f172a; font-size: 13.5px;">
+                                        <td style="text-align: right; font-weight: 800; color: #0A0A0A; font-size: 13.5px;">
                                             ₹{{ number_format($adv->amount, 2) }}
                                         </td>
                                         <td style="text-align: right; color: #16a34a; font-weight: 700;">
@@ -552,14 +552,14 @@
                                         <td style="text-align: right; font-weight: 800; color: {{ $bal > 0 ? '#dc2626' : '#16a34a' }}; font-size: 13.5px;">
                                             ₹{{ number_format($bal, 2) }}
                                         </td>
-                                        <td style="color: #64748b; font-size: 12.5px;">
+                                        <td style="color: #5B626B; font-size: 12.5px;">
                                             {{ $adv->reason ?: '—' }}
                                         </td>
                                         <td style="text-align: center;">
                                             @if($bal <= 0 || $adv->status === 'Recovered')
                                                 <span style="background: #dcfce7; color: #15803d; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 800;">Settled</span>
                                             @else
-                                                <span style="background: #fee2e2; color: #b91c1c; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 800;">Pending</span>
+                                                <span style="background: #F7F7F1; color: #b91c1c; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 800;">Pending</span>
                                             @endif
                                         </td>
                                         <td style="text-align: right;">
@@ -569,13 +569,13 @@
                                                         Settle
                                                     </button>
                                                 @endif
-                                                <a href="{{ route('advance-new') }}?id={{ $adv->id }}" style="padding: 4px 8px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; text-decoration: none;" title="Edit">
+                                                <a href="{{ route('advance-new') }}?id={{ $adv->id }}" style="padding: 4px 8px; background: #F7F7F1; color: #5B626B; border: 1px solid #C9D0D6; border-radius: 6px; font-size: 12px; text-decoration: none;" title="Edit">
                                                     <i class="ph-bold ph-pencil-simple"></i>
                                                 </a>
                                                 <form method="POST" action="{{ route('advances.delete', $adv->id) }}" onsubmit="return confirm('Delete advance record?');" style="display: inline;">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" style="padding: 4px 7px; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 6px; font-size: 12px; cursor: pointer;" title="Delete">
+                                                    <button type="submit" style="padding: 4px 7px; background: #F7F7F1; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 6px; font-size: 12px; cursor: pointer;" title="Delete">
                                                         <i class="ph-bold ph-trash"></i>
                                                     </button>
                                                 </form>
@@ -596,10 +596,10 @@
                             <div class="mob-adv-card">
                                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
                                     <div>
-                                        <div style="font-weight: 800; font-size: 14.5px; color: #0f172a;">
+                                        <div style="font-weight: 800; font-size: 14.5px; color: #0A0A0A;">
                                             ₹{{ number_format($adv->amount, 2) }}
                                         </div>
-                                        <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">
+                                        <div style="font-size: 11.5px; color: #5B626B; margin-top: 2px;">
                                             {{ \Carbon\Carbon::parse($adv->advance_date)->format('d M Y') }} · {{ $adv->payment_type ?: 'Cash' }}
                                         </div>
                                     </div>
@@ -607,19 +607,19 @@
                                         @if($bal <= 0 || $adv->status === 'Recovered')
                                             <span style="background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 800;">Settled</span>
                                         @else
-                                            <span style="background: #fee2e2; color: #b91c1c; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 800;">Pending</span>
+                                            <span style="background: #F7F7F1; color: #b91c1c; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 800;">Pending</span>
                                         @endif
                                     </div>
                                 </div>
 
                                 @if($adv->reason)
-                                    <div style="font-size: 12px; color: #475569; margin-bottom: 8px; background: #f8fafc; padding: 6px 10px; border-radius: 6px;">
+                                    <div style="font-size: 12px; color: #5B626B; margin-bottom: 8px; background: #F7F7F1; padding: 6px 10px; border-radius: 6px;">
                                         {{ $adv->reason }}
                                     </div>
                                 @endif
 
-                                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #e2e8f0; padding-top: 8px; margin-top: 8px;">
-                                    <div style="font-size: 12px; font-weight: 700; color: #64748b;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #F7F7F1; padding-top: 8px; margin-top: 8px;">
+                                    <div style="font-size: 12px; font-weight: 700; color: #5B626B;">
                                         Due: <strong style="color: {{ $bal > 0 ? '#dc2626' : '#16a34a' }};">₹{{ number_format($bal, 2) }}</strong>
                                     </div>
                                     <div style="display: inline-flex; gap: 6px;">
@@ -628,7 +628,7 @@
                                                 Settle
                                             </button>
                                         @endif
-                                        <a href="{{ route('advance-new') }}?id={{ $adv->id }}" style="padding: 4px 8px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; text-decoration: none;">
+                                        <a href="{{ route('advance-new') }}?id={{ $adv->id }}" style="padding: 4px 8px; background: #F7F7F1; color: #5B626B; border: 1px solid #C9D0D6; border-radius: 6px; font-size: 12px; text-decoration: none;">
                                             Edit
                                         </a>
                                     </div>
@@ -662,7 +662,7 @@
             <div class="modal-bdy">
                 <div class="form-group">
                     <label class="form-label">Employee</label>
-                    <input type="text" id="settle_emp_name" readonly class="form-input-custom" style="background: #f8fafc; font-weight: 700;">
+                    <input type="text" id="settle_emp_name" readonly class="form-input-custom" style="background: #F7F7F1; font-weight: 700;">
                 </div>
 
                 <div class="form-group">

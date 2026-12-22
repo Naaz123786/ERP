@@ -3,7 +3,7 @@
 @section('title', 'Customer & Vendor Aging Report — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+    <div style="font-size: 18px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
         <i class="ph ph-hourglass-high" style="color: #ef4444;"></i> Customer &amp; Vendor Aging Report
     </div>
 @endsection
@@ -36,9 +36,9 @@
 
     .rep-card {
         background: #fff;
-        border: 1px solid var(--border, #e2e8f0);
+        border: 1px solid var(--border, #F7F7F1);
         border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(20,40,80,.04);
+        box-shadow: 0 2px 10px rgba(10,10,10,0.02);
         margin-bottom: 24px;
         overflow: hidden;
     }
@@ -47,9 +47,9 @@
         padding: 14px 20px;
         font-size: 14px;
         font-weight: 800;
-        color: #0f172a;
-        background: #f8fafc;
-        border-bottom: 1px solid var(--border, #e2e8f0);
+        color: #0A0A0A;
+        background: #F7F7F1;
+        border-bottom: 1px solid var(--border, #F7F7F1);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -61,19 +61,19 @@
         font-size: 13px;
     }
     .rep-tbl th {
-        background: #fafbfc;
+        background: #F7F7F1;
         padding: 12px 16px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         font-size: 11.5px;
         text-transform: uppercase;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .rep-tbl td {
         padding: 12px 16px;
-        border-bottom: 1px solid #f1f5f9;
-        color: #1e293b;
+        border-bottom: 1px solid #F7F7F1;
+        color: #0A0A0A;
     }
 
     .tab-btn {
@@ -84,14 +84,14 @@
         border-radius: 8px;
         cursor: pointer;
         background: transparent;
-        color: #64748b;
+        color: #5B626B;
         display: inline-flex;
         align-items: center;
         gap: 6px;
     }
     .tab-btn.active {
-        background: #2563eb;
-        color: #fff;
+        background: #C7FF2E;
+        color: #0A0A0A;
     }
 </style>
 @endpush
@@ -132,29 +132,29 @@
                     <tbody>
                         @forelse($customerAging as $c)
                             <tr>
-                                <td style="font-weight: 700; color: #0f172a;">{{ $c['party_name'] }}</td>
-                                <td style="color: #64748b;">{{ $c['phone_number'] ?: '—' }}</td>
+                                <td style="font-weight: 700; color: #0A0A0A;">{{ $c['party_name'] }}</td>
+                                <td style="color: #5B626B;">{{ $c['phone_number'] ?: '—' }}</td>
                                 <td style="text-align: right; font-weight: 600;">{{ $c['b0_30'] > 0 ? ('₹' . number_format($c['b0_30'], 2)) : '—' }}</td>
-                                <td style="text-align: right; font-weight: 600; color: #d97706;">{{ $c['b31_60'] > 0 ? ('₹' . number_format($c['b31_60'], 2)) : '—' }}</td>
-                                <td style="text-align: right; font-weight: 600; color: #ea580c;">{{ $c['b61_90'] > 0 ? ('₹' . number_format($c['b61_90'], 2)) : '—' }}</td>
+                                <td style="text-align: right; font-weight: 600; color: #0A0A0A;">{{ $c['b31_60'] > 0 ? ('₹' . number_format($c['b31_60'], 2)) : '—' }}</td>
+                                <td style="text-align: right; font-weight: 600; color: #0A0A0A;">{{ $c['b61_90'] > 0 ? ('₹' . number_format($c['b61_90'], 2)) : '—' }}</td>
                                 <td style="text-align: right; font-weight: 700; color: #dc2626;">{{ $c['b90_plus'] > 0 ? ('₹' . number_format($c['b90_plus'], 2)) : '—' }}</td>
-                                <td style="text-align: right; font-weight: 800; color: #0f172a;">₹{{ number_format($c['total'], 2) }}</td>
+                                <td style="text-align: right; font-weight: 800; color: #0A0A0A;">₹{{ number_format($c['total'], 2) }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" style="padding: 40px; text-align: center; color: #64748b;">No customers currently have overdue balances.</td>
+                                <td colspan="7" style="padding: 40px; text-align: center; color: #5B626B;">No customers currently have overdue balances.</td>
                             </tr>
                         @endforelse
                     </tbody>
                     @if(!empty($customerAging))
                     <tfoot>
-                        <tr style="background: #f8fafc; font-weight: 800; border-top: 2px solid var(--border, #cbd5e1);">
+                        <tr style="background: #F7F7F1; font-weight: 800; border-top: 2px solid var(--border, #C9D0D6);">
                             <td colspan="2">Total Receivables</td>
                             <td style="text-align: right;">₹{{ number_format($totCust0_30, 2) }}</td>
-                            <td style="text-align: right; color: #d97706;">₹{{ number_format($totCust31_60, 2) }}</td>
-                            <td style="text-align: right; color: #ea580c;">₹{{ number_format($totCust61_90, 2) }}</td>
+                            <td style="text-align: right; color: #0A0A0A;">₹{{ number_format($totCust31_60, 2) }}</td>
+                            <td style="text-align: right; color: #0A0A0A;">₹{{ number_format($totCust61_90, 2) }}</td>
                             <td style="text-align: right; color: #dc2626;">₹{{ number_format($totCust90Plus, 2) }}</td>
-                            <td style="text-align: right; color: #0f172a;">₹{{ number_format($totCustTotal, 2) }}</td>
+                            <td style="text-align: right; color: #0A0A0A;">₹{{ number_format($totCustTotal, 2) }}</td>
                         </tr>
                     </tfoot>
                     @endif
@@ -184,29 +184,29 @@
                     <tbody>
                         @forelse($vendorAging as $v)
                             <tr>
-                                <td style="font-weight: 700; color: #0f172a;">{{ $v['party_name'] }}</td>
-                                <td style="color: #64748b;">{{ $v['phone_number'] ?: '—' }}</td>
+                                <td style="font-weight: 700; color: #0A0A0A;">{{ $v['party_name'] }}</td>
+                                <td style="color: #5B626B;">{{ $v['phone_number'] ?: '—' }}</td>
                                 <td style="text-align: right; font-weight: 600;">{{ $v['b0_30'] > 0 ? ('₹' . number_format($v['b0_30'], 2)) : '—' }}</td>
-                                <td style="text-align: right; font-weight: 600; color: #d97706;">{{ $v['b31_60'] > 0 ? ('₹' . number_format($v['b31_60'], 2)) : '—' }}</td>
-                                <td style="text-align: right; font-weight: 600; color: #ea580c;">{{ $v['b61_90'] > 0 ? ('₹' . number_format($v['b61_90'], 2)) : '—' }}</td>
+                                <td style="text-align: right; font-weight: 600; color: #0A0A0A;">{{ $v['b31_60'] > 0 ? ('₹' . number_format($v['b31_60'], 2)) : '—' }}</td>
+                                <td style="text-align: right; font-weight: 600; color: #0A0A0A;">{{ $v['b61_90'] > 0 ? ('₹' . number_format($v['b61_90'], 2)) : '—' }}</td>
                                 <td style="text-align: right; font-weight: 700; color: #dc2626;">{{ $v['b90_plus'] > 0 ? ('₹' . number_format($v['b90_plus'], 2)) : '—' }}</td>
-                                <td style="text-align: right; font-weight: 800; color: #0f172a;">₹{{ number_format($v['total'], 2) }}</td>
+                                <td style="text-align: right; font-weight: 800; color: #0A0A0A;">₹{{ number_format($v['total'], 2) }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" style="padding: 40px; text-align: center; color: #64748b;">No supplier payables currently overdue.</td>
+                                <td colspan="7" style="padding: 40px; text-align: center; color: #5B626B;">No supplier payables currently overdue.</td>
                             </tr>
                         @endforelse
                     </tbody>
                     @if(!empty($vendorAging))
                     <tfoot>
-                        <tr style="background: #f8fafc; font-weight: 800; border-top: 2px solid var(--border, #cbd5e1);">
+                        <tr style="background: #F7F7F1; font-weight: 800; border-top: 2px solid var(--border, #C9D0D6);">
                             <td colspan="2">Total Payables</td>
                             <td style="text-align: right;">₹{{ number_format($totVend0_30, 2) }}</td>
-                            <td style="text-align: right; color: #d97706;">₹{{ number_format($totVend31_60, 2) }}</td>
-                            <td style="text-align: right; color: #ea580c;">₹{{ number_format($totVend61_90, 2) }}</td>
+                            <td style="text-align: right; color: #0A0A0A;">₹{{ number_format($totVend31_60, 2) }}</td>
+                            <td style="text-align: right; color: #0A0A0A;">₹{{ number_format($totVend61_90, 2) }}</td>
                             <td style="text-align: right; color: #dc2626;">₹{{ number_format($totVend90Plus, 2) }}</td>
-                            <td style="text-align: right; color: #0f172a;">₹{{ number_format($totVendTotal, 2) }}</td>
+                            <td style="text-align: right; color: #0A0A0A;">₹{{ number_format($totVendTotal, 2) }}</td>
                         </tr>
                     </tfoot>
                     @endif

@@ -33,23 +33,23 @@
 
     .catalog-block {
         background: #fff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
-        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        box-shadow: 0 4px 6px -1px rgba(10,10,10,0.01);
         overflow: hidden;
         display: flex;
         flex-direction: column;
     }
 
     .catalog-hdr {
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 14px 20px;
         font-size: 12.5px;
         font-weight: 800;
-        color: #1e293b;
+        color: #0A0A0A;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         align-items: center;
         gap: 10px;
@@ -57,7 +57,7 @@
 
     .catalog-hdr i {
         font-size: 18px;
-        color: #0f172a;
+        color: #0A0A0A;
     }
 
     .catalog-list {
@@ -71,9 +71,9 @@
         justify-content: space-between;
         padding: 12px 20px;
         font-size: 13.5px;
-        color: #475569;
+        color: #5B626B;
         text-decoration: none;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         font-weight: 600;
         transition: 0.2s;
     }
@@ -83,8 +83,8 @@
     }
 
     .catalog-item:hover {
-        background: #eff6ff;
-        color: #2563eb;
+        background: #EEFBC9;
+        color: #0A0A0A;
         padding-left: 24px;
     }
 
@@ -110,7 +110,7 @@
 <div class="reports-scroll-wrapper">
     <div class="catalog-container">
         <div style="grid-column: 1 / -1;">
-            <a href="{{ route('module.hub', 'reports') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 4px;">
+            <a href="{{ route('module.hub', 'reports') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 4px;">
                 <i class="ph-bold ph-arrow-left"></i> Reports &amp; Analytics Hub
             </a>
         </div>
@@ -161,7 +161,7 @@
             <div class="catalog-list">
                 <a href="{{ route('stock-ledger') }}" class="catalog-item"><span>Stock summary</span><i class="ph ph-caret-right"></i></a>
                 <a href="{{ url('/reports?report=item_report_party') }}" class="catalog-item"><span>Item Report By Party</span><i class="ph ph-caret-right"></i></a>
-                <a href="{{ route('item-profit-report') }}" class="catalog-item"><span>Item Wise Profit And Loss <small style="font-size:11px;color:#94a3b8;font-weight:normal;">(Item Profit Report)</small></span><i class="ph ph-caret-right"></i></a>
+                <a href="{{ route('item-profit-report') }}" class="catalog-item"><span>Item Wise Profit And Loss <small style="font-size:11px;color:#5B626B;font-weight:normal;">(Item Profit Report)</small></span><i class="ph ph-caret-right"></i></a>
                 <a href="{{ url('/reports?report=item_category_pl') }}" class="catalog-item"><span>Item Category Wise Profit And Loss</span><i class="ph ph-caret-right"></i></a>
                 <a href="{{ url('/reports?report=low_stock') }}" class="catalog-item"><span>Low Stock Summary</span><i class="ph ph-caret-right"></i></a>
                 <a href="{{ url('/reports?report=stock_detail') }}" class="catalog-item"><span>Stock Detail</span><i class="ph ph-caret-right"></i></a>

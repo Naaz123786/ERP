@@ -3,8 +3,8 @@
 @section('title', 'Loan & Credit Accounts — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-hand-coins" style="color: #ea580c;"></i> Loan &amp; Credit Accounts
+    <div style="font-size: 18px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-hand-coins" style="color: #0A0A0A;"></i> Loan &amp; Credit Accounts
     </div>
 @endsection
 
@@ -21,7 +21,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -58,7 +58,7 @@
     .loan-top-strip h1 {
         font-size: 22px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.5px;
     }
@@ -68,18 +68,18 @@
         align-items: center;
         gap: 6px;
         padding: 8px 18px;
-        background: #ea580c;
-        color: #ffffff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border: none;
         border-radius: 8px;
         font-size: 13px;
         font-weight: 800;
         cursor: pointer;
-        box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.15);
         transition: all 0.15s ease;
     }
     .btn-topbar-loan:hover {
-        background: #c2410c;
+        background: #C7FF2E;
     }
 
     /* KPI Summary Row */
@@ -98,10 +98,10 @@
 
     .loan-kpi-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 18px 20px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
         display: flex;
         align-items: center;
         gap: 14px;
@@ -116,20 +116,20 @@
         font-size: 22px;
         flex-shrink: 0;
     }
-    .loan-kpi-icon.orange { background: #fff7ed; color: #ea580c; }
-    .loan-kpi-icon.red { background: #fee2e2; color: #dc2626; }
-    .loan-kpi-icon.blue { background: #eff6ff; color: #2563eb; }
+    .loan-kpi-icon.orange { background: #F7F7F1; color: #0A0A0A; }
+    .loan-kpi-icon.red { background: #F7F7F1; color: #dc2626; }
+    .loan-kpi-icon.blue { background: #EEFBC9; color: #0A0A0A; }
 
     .loan-kpi-val {
         font-size: 20px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         line-height: 1.2;
     }
     .loan-kpi-lbl {
         font-size: 11.5px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.4px;
         margin-top: 3px;
@@ -138,7 +138,7 @@
     /* Filter & Search Toolbar */
     .loan-toolbar {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px 14px 0 0;
         padding: 14px 20px;
         display: flex;
@@ -156,32 +156,32 @@
         left: 12px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 16px;
     }
     .loan-search-input {
         width: 100%;
         padding: 8px 12px 8px 36px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 9px;
         font-size: 13px;
         outline: none;
-        background: #f8fafc;
+        background: #F7F7F1;
         box-sizing: border-box;
     }
     .loan-search-input:focus {
-        border-color: #ea580c;
+        border-color: #8DBA12;
         background: #fff;
     }
 
     /* Main Table Container Card */
     .loan-table-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-top: none;
         border-radius: 0 0 14px 14px;
         overflow: hidden;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02);
         margin-bottom: 24px;
     }
 
@@ -191,21 +191,21 @@
         border-spacing: 0;
     }
     .loan-desktop-table th {
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 12px 18px;
         font-size: 11.5px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .loan-desktop-table td {
         padding: 13px 18px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         font-size: 13px;
-        color: #1e293b;
+        color: #0A0A0A;
         vertical-align: middle;
     }
     .loan-desktop-table tr:hover td {
@@ -243,10 +243,10 @@
         }
         .mob-loan-card {
             background: #ffffff;
-            border: 1.5px solid #e2e8f0;
+            border: 1.5px solid #F7F7F1;
             border-radius: 14px;
             padding: 16px;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 2px 6px rgba(10,10,10,0.02);
         }
         .mob-loan-card-top {
             display: flex;
@@ -257,11 +257,11 @@
         .mob-loan-title {
             font-size: 15px;
             font-weight: 800;
-            color: #0f172a;
+            color: #0A0A0A;
         }
         .mob-loan-lender {
             font-size: 12px;
-            color: #64748b;
+            color: #5B626B;
             font-weight: 600;
             margin-top: 2px;
         }
@@ -270,10 +270,10 @@
             align-items: center;
             justify-content: space-between;
             font-size: 12px;
-            color: #64748b;
+            color: #5B626B;
             margin-top: 10px;
             padding-top: 10px;
-            border-top: 1px dashed #f1f5f9;
+            border-top: 1px dashed #F7F7F1;
         }
 
         .mobile-fab-btn {
@@ -286,10 +286,10 @@
             width: 54px;
             height: 54px;
             border-radius: 28px;
-            background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
-            color: #ffffff;
+            background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+            color: #0A0A0A;
             font-size: 24px;
-            box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4);
+            box-shadow: 0 6px 20px rgba(10,10,10,0.24);
             border: none;
             cursor: pointer;
             z-index: 99;
@@ -300,7 +300,7 @@
     .modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.55);
+        background: rgba(10,10,10,0.55);
         backdrop-filter: blur(5px);
         display: flex;
         align-items: center;
@@ -321,14 +321,14 @@
         width: 100%;
         max-width: 580px;
         overflow: hidden;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 25px 50px -12px rgba(10,10,10,0.15);
         max-height: 92vh;
         display: flex;
         flex-direction: column;
     }
     .modal-hdr {
         padding: 18px 24px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -337,13 +337,13 @@
         margin: 0;
         font-size: 17px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .modal-hdr button {
         background: none;
         border: none;
         font-size: 22px;
-        color: #94a3b8;
+        color: #5B626B;
         cursor: pointer;
     }
     .modal-bdy {
@@ -359,7 +359,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -368,23 +368,23 @@
         width: 100%;
         box-sizing: border-box;
         padding: 9px 13px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 9px;
         font-size: 13px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #fff;
         outline: none;
         transition: border-color 0.15s ease;
     }
     .form-input-custom:focus {
-        border-color: #ea580c;
-        box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
 
     .modal-ftr {
         padding: 16px 24px;
-        background: #fafafa;
-        border-top: 1px solid #f1f5f9;
+        background: #F7F7F1;
+        border-top: 1px solid #F7F7F1;
         display: flex;
         justify-content: flex-end;
         gap: 10px;
@@ -392,23 +392,23 @@
     .btn-modal-cancel {
         padding: 9px 18px;
         background: #fff;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         cursor: pointer;
     }
     .btn-modal-save {
         padding: 9px 24px;
-        background: #ea580c;
-        color: #fff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border: none;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 800;
         cursor: pointer;
-        box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.15);
     }
 </style>
 @endpush
@@ -427,7 +427,7 @@
         {{-- Top Navigation Header --}}
         <div class="loan-top-strip">
             <div>
-                <a href="{{ route('cash-bank') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
+                <a href="{{ route('cash-bank') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
                     <i class="ph-bold ph-arrow-left"></i> Cash &amp; Bank Hub
                 </a>
                 <h1>Loan Accounts</h1>
@@ -440,12 +440,12 @@
 
         @if(count($loans) == 0 && empty($search))
             {{-- Empty Hero State --}}
-            <div style="text-align: center; padding: 50px 20px; background: #ffffff; border: 1.5px dashed #cbd5e1; border-radius: 18px;">
-                <div style="width: 68px; height: 68px; background: #fff7ed; color: #ea580c; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 32px; margin-bottom: 16px;">
+            <div style="text-align: center; padding: 50px 20px; background: #ffffff; border: 1.5px dashed #C9D0D6; border-radius: 18px;">
+                <div style="width: 68px; height: 68px; background: #F7F7F1; color: #0A0A0A; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 32px; margin-bottom: 16px;">
                     <i class="ph-bold ph-hand-coins"></i>
                 </div>
-                <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 6px 0;">Manage Your Loan Accounts</h2>
-                <p style="font-size: 13px; color: #64748b; margin: 0 auto 24px; max-width: 480px;">Track business term loans, working capital limits, monthly EMIs, and outstanding liabilities in one place.</p>
+                <h2 style="font-size: 20px; font-weight: 800; color: #0A0A0A; margin: 0 0 6px 0;">Manage Your Loan Accounts</h2>
+                <p style="font-size: 13px; color: #5B626B; margin: 0 auto 24px; max-width: 480px;">Track business term loans, working capital limits, monthly EMIs, and outstanding liabilities in one place.</p>
                 <button type="button" class="btn-topbar-loan" onclick="openLoanModal()">
                     <i class="ph-bold ph-plus"></i> Add Your First Loan Account
                 </button>
@@ -486,7 +486,7 @@
 
             {{-- Filter & Search Toolbar --}}
             <div class="loan-toolbar">
-                <div style="font-size: 15px; font-weight: 800; color: #0f172a;">
+                <div style="font-size: 15px; font-weight: 800; color: #0A0A0A;">
                     Registered Facilities ({{ count($loans) }})
                 </div>
 
@@ -495,7 +495,7 @@
                         <i class="ph-bold ph-magnifying-glass"></i>
                         <input type="text" name="search" value="{{ $search }}" class="loan-search-input" placeholder="Search account name, lender, or A/C #...">
                     </div>
-                    <button type="submit" style="padding: 8px 14px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer;">
+                    <button type="submit" style="padding: 8px 14px; background: #F7F7F1; color: #5B626B; border: 1px solid #C9D0D6; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer;">
                         Search
                     </button>
                     @if(!empty($search))
@@ -525,21 +525,21 @@
                         <tbody>
                             @forelse($loans as $index => $loan)
                                 <tr>
-                                    <td style="color: #94a3b8; font-weight: 700;">{{ $index + 1 }}</td>
-                                    <td style="font-weight: 800; color: #0f172a;">
+                                    <td style="color: #5B626B; font-weight: 700;">{{ $index + 1 }}</td>
+                                    <td style="font-weight: 800; color: #0A0A0A;">
                                         {{ $loan->account_name }}
                                         @if($loan->description)
-                                            <div style="font-size: 11.5px; color: #64748b; font-weight: 500; margin-top: 1px;">{{ $loan->description }}</div>
+                                            <div style="font-size: 11.5px; color: #5B626B; font-weight: 500; margin-top: 1px;">{{ $loan->description }}</div>
                                         @endif
                                     </td>
-                                    <td style="color: #334155; font-weight: 600;">{{ $loan->lender_bank ?: '—' }}</td>
-                                    <td style="font-family: monospace; font-size: 12.5px; color: #64748b;">{{ $loan->account_number ?: '—' }}</td>
+                                    <td style="color: #5B626B; font-weight: 600;">{{ $loan->lender_bank ?: '—' }}</td>
+                                    <td style="font-family: monospace; font-size: 12.5px; color: #5B626B;">{{ $loan->account_number ?: '—' }}</td>
                                     <td style="text-align: center;">
-                                        <span style="background: #f1f5f9; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; color: #475569;">
+                                        <span style="background: #F7F7F1; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; color: #5B626B;">
                                             {{ $loan->interest_rate ?: 'N/A' }}
                                         </span>
                                     </td>
-                                    <td style="text-align: center; color: #475569; font-weight: 600;">
+                                    <td style="text-align: center; color: #5B626B; font-weight: 600;">
                                         {{ $loan->term_duration_months ? $loan->term_duration_months . ' Mo' : '—' }}
                                     </td>
                                     <td style="text-align: right; font-weight: 800; color: #dc2626; font-size: 14px;">
@@ -547,13 +547,13 @@
                                     </td>
                                     <td style="text-align: right;">
                                         <div style="display: inline-flex; align-items: center; gap: 6px;">
-                                            <button type="button" onclick="editLoanModal({{ json_encode($loan) }})" style="padding: 5px 10px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+                                            <button type="button" onclick="editLoanModal({{ json_encode($loan) }})" style="padding: 5px 10px; background: #F7F7F1; color: #5B626B; border: 1px solid #C9D0D6; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
                                                 <i class="ph-bold ph-pencil"></i> Edit
                                             </button>
                                             <form action="{{ route('delete-loan-account', $loan->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to remove this loan account?');" style="display: inline;">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" style="padding: 5px 8px; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;" title="Delete">
+                                                <button type="submit" style="padding: 5px 8px; background: #F7F7F1; color: #dc2626; border: 1px solid #fca5a5; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;" title="Delete">
                                                     <i class="ph-bold ph-trash"></i>
                                                 </button>
                                             </form>
@@ -562,7 +562,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="8" style="text-align: center; padding: 48px; color: #94a3b8;">
+                                    <td colspan="8" style="text-align: center; padding: 48px; color: #5B626B;">
                                         No loan accounts found matching your query.
                                     </td>
                                 </tr>
@@ -592,13 +592,13 @@
                                     <span>Rate: {{ $loan->interest_rate ?: 'N/A' }}</span>
                                 </div>
                                 <div style="display: inline-flex; align-items: center; gap: 6px;">
-                                    <button type="button" onclick="editLoanModal({{ json_encode($loan) }})" style="padding: 4px 8px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 11px; font-weight: 700;">
+                                    <button type="button" onclick="editLoanModal({{ json_encode($loan) }})" style="padding: 4px 8px; background: #F7F7F1; color: #5B626B; border: 1px solid #C9D0D6; border-radius: 6px; font-size: 11px; font-weight: 700;">
                                         Edit
                                     </button>
                                     <form action="{{ route('delete-loan-account', $loan->id) }}" method="POST" onsubmit="return confirm('Remove this loan account?');" style="display: inline;">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" style="padding: 4px 6px; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 6px; font-size: 11px; font-weight: 700;">
+                                        <button type="submit" style="padding: 4px 6px; background: #F7F7F1; color: #dc2626; border: 1px solid #fca5a5; border-radius: 6px; font-size: 11px; font-weight: 700;">
                                             ✕
                                         </button>
                                     </form>
@@ -606,7 +606,7 @@
                             </div>
                         </div>
                     @empty
-                        <div style="padding: 40px 20px; text-align: center; color: #94a3b8; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <div style="padding: 40px 20px; text-align: center; color: #5B626B; background: #fff; border-radius: 12px; border: 1px solid #F7F7F1;">
                             No loan accounts recorded yet.
                         </div>
                     @endforelse
@@ -687,8 +687,8 @@
                     </div>
                 </div>
 
-                <div style="border-top: 1px dashed #e2e8f0; margin: 4px 0 14px; padding-top: 14px;">
-                    <div style="font-size: 11px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.5px;">Loan Terms (Optional)</div>
+                <div style="border-top: 1px dashed #F7F7F1; margin: 4px 0 14px; padding-top: 14px;">
+                    <div style="font-size: 11px; font-weight: 800; color: #5B626B; text-transform: uppercase; letter-spacing: 0.5px;">Loan Terms (Optional)</div>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">

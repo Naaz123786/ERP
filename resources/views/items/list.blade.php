@@ -3,8 +3,8 @@
 @section('title', 'Item Master & Inventory – Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-cube" style="color: #ea580c;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-cube" style="color: #0A0A0A;"></i>
         <span>Items &amp; Inventory</span>
     </div>
 @endsection
@@ -53,7 +53,7 @@
     .items-title-block h1 {
         font-size: 24px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0 0 4px 0;
         letter-spacing: -0.5px;
         display: flex;
@@ -62,7 +62,7 @@
     }
     .items-title-block p {
         font-size: 13px;
-        color: #64748b;
+        color: #5B626B;
         margin: 0;
         font-weight: 500;
     }
@@ -72,20 +72,20 @@
         align-items: center;
         gap: 8px;
         padding: 10px 20px;
-        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-        color: #ffffff !important;
+        background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+        color: #0A0A0A !important;
         border-radius: 12px;
         font-size: 13.5px;
         font-weight: 700;
         text-decoration: none;
-        box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+        box-shadow: 0 4px 14px rgba(10,10,10,0.21);
         transition: all 0.2s ease;
         border: none;
         cursor: pointer;
     }
     .sw-btn-item:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(234, 88, 12, 0.45);
+        box-shadow: 0 6px 20px rgba(10,10,10,0.27);
     }
 
     /* ── METRICS SUMMARY CARDS ────────────────────────────────────── */
@@ -106,13 +106,13 @@
         background: #ffffff;
         border-radius: 18px;
         padding: 18px 20px;
-        border: 1px solid rgba(226, 232, 240, 0.85);
-        box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+        border: 1px solid rgba(247,247,241,0.85);
+        box-shadow: 0 4px 16px -2px rgba(10,10,10,0.02);
         transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .items-kpi-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 10px 24px -4px rgba(10,10,10,0.05);
     }
     @media (max-width: 600px) {
         .items-kpi-card { padding: 14px; border-radius: 14px; }
@@ -127,7 +127,7 @@
     .kpi-label {
         font-size: 12.5px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
@@ -140,28 +140,28 @@
     @media (max-width: 600px) { .kpi-icon-pill { width: 30px; height: 30px; font-size: 15px; } }
 
     .kpi-value {
-        font-size: 24px; font-weight: 800; color: #0f172a;
+        font-size: 24px; font-weight: 800; color: #0A0A0A;
         margin-bottom: 4px; letter-spacing: -0.5px; line-height: 1.2;
     }
     @media (max-width: 600px) { .kpi-value { font-size: 18px; } }
     .kpi-sub {
-        font-size: 12px; color: #94a3b8; font-weight: 600;
+        font-size: 12px; color: #5B626B; font-weight: 600;
         display: flex; align-items: center; gap: 6px;
     }
     @media (max-width: 600px) { .kpi-sub { font-size: 10.5px; } }
 
-    .kpi-items .kpi-icon-pill { background: #fff7ed; color: #ea580c; }
+    .kpi-items .kpi-icon-pill { background: #F7F7F1; color: #0A0A0A; }
     .kpi-stock .kpi-icon-pill { background: #ecfdf5; color: #059669; }
-    .kpi-low .kpi-icon-pill { background: #fef2f2; color: #dc2626; }
-    .kpi-cats .kpi-icon-pill { background: #eff6ff; color: #2563eb; }
+    .kpi-low .kpi-icon-pill { background: #F7F7F1; color: #dc2626; }
+    .kpi-cats .kpi-icon-pill { background: #EEFBC9; color: #0A0A0A; }
 
     /* ── FILTER TOOLBAR ───────────────────────────────────────────── */
     .items-toolbar {
         background: #ffffff;
         border-radius: 18px;
         padding: 16px 20px;
-        border: 1px solid rgba(226, 232, 240, 0.85);
-        box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.03);
+        border: 1px solid rgba(247,247,241,0.85);
+        box-shadow: 0 4px 16px -2px rgba(10,10,10,0.02);
         margin-bottom: 22px;
         display: flex;
         flex-direction: column;
@@ -187,35 +187,35 @@
         left: 14px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 18px;
         pointer-events: none;
     }
     .search-input {
         width: 100%;
         padding: 10px 14px 10px 42px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         box-sizing: border-box;
         transition: all 0.2s ease;
         outline: none;
     }
     .search-input:focus {
         background: #ffffff;
-        border-color: #ea580c;
-        box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
     .filter-select {
         padding: 10px 14px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         font-size: 13px;
         font-weight: 600;
-        color: #334155;
+        color: #5B626B;
         outline: none;
         cursor: pointer;
     }
@@ -237,25 +237,25 @@
         border-radius: 20px;
         font-size: 12.5px;
         font-weight: 700;
-        color: #64748b;
-        background: #f1f5f9;
+        color: #5B626B;
+        background: #F7F7F1;
         border: 1px solid transparent;
         cursor: pointer;
         transition: all 0.15s ease;
         white-space: nowrap;
     }
-    .status-tab:hover { background: #e2e8f0; color: #1e293b; }
+    .status-tab:hover { background: #F7F7F1; color: #0A0A0A; }
     .status-tab.active {
-        background: #0f172a;
+        background: #0A0A0A;
         color: #ffffff;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.12);
     }
     .status-tab .tab-badge {
         font-size: 11px;
         padding: 1px 7px;
         border-radius: 10px;
-        background: #cbd5e1;
-        color: #334155;
+        background: #C9D0D6;
+        color: #5B626B;
     }
     .status-tab.active .tab-badge {
         background: rgba(255, 255, 255, 0.2);
@@ -266,8 +266,8 @@
     .items-table-card {
         background: #ffffff;
         border-radius: 18px;
-        border: 1px solid rgba(226, 232, 240, 0.85);
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+        border: 1px solid rgba(247,247,241,0.85);
+        box-shadow: 0 4px 20px -2px rgba(10,10,10,0.02);
         overflow: hidden;
     }
     @media (max-width: 768px) {
@@ -285,37 +285,37 @@
         text-align: left;
         font-size: 11px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.6px;
-        background: #f8fafc;
-        border-bottom: 1.5px solid #e2e8f0;
+        background: #F7F7F1;
+        border-bottom: 1.5px solid #F7F7F1;
     }
     .sw-data-table td {
         padding: 14px 18px;
-        color: #334155;
-        border-bottom: 1px solid #f1f5f9;
+        color: #5B626B;
+        border-bottom: 1px solid #F7F7F1;
         vertical-align: middle;
     }
     .sw-data-table tbody tr { cursor: pointer; }
-    .sw-data-table tbody tr:hover td { background: #fafafa; }
+    .sw-data-table tbody tr:hover td { background: #F7F7F1; }
     .sw-data-table tbody tr:last-child td { border-bottom: none; }
 
     .item-cell { display: flex; align-items: center; gap: 12px; }
     .item-avatar {
         width: 36px; height: 36px; border-radius: 10px;
-        background: linear-gradient(135deg, #fff7ed, #ffedd5);
-        color: #ea580c; display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #F7F7F1, #F7F7F1);
+        color: #0A0A0A; display: flex; align-items: center; justify-content: center;
         font-weight: 800; font-size: 15px; flex-shrink: 0;
     }
     .item-code-chip {
         display: inline-flex; align-items: center; gap: 4px; font-family: monospace;
-        font-size: 11.5px; color: #64748b; background: #f8fafc;
-        padding: 2px 6px; border-radius: 6px; border: 1px solid #e2e8f0;
+        font-size: 11.5px; color: #5B626B; background: #F7F7F1;
+        padding: 2px 6px; border-radius: 6px; border: 1px solid #F7F7F1;
     }
     .cat-pill {
         display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px;
-        font-size: 11px; font-weight: 700; background: #eff6ff; color: #2563eb;
+        font-size: 11px; font-weight: 700; background: #EEFBC9; color: #0A0A0A;
     }
 
     .stock-badge {
@@ -323,18 +323,18 @@
         padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 800;
     }
     .stock-badge.ok { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
-    .stock-badge.low { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .stock-badge.low { background: #F7F7F1; color: #dc2626; border: 1px solid #fecaca; }
 
     .action-btn-group { display: inline-flex; align-items: center; gap: 6px; }
     .action-btn {
         width: 32px; height: 32px; border-radius: 8px; display: flex;
-        align-items: center; justify-content: center; border: 1px solid #e2e8f0;
-        background: #ffffff; color: #64748b; font-size: 15px; cursor: pointer;
+        align-items: center; justify-content: center; border: 1px solid #F7F7F1;
+        background: #ffffff; color: #5B626B; font-size: 15px; cursor: pointer;
         text-decoration: none; transition: all 0.15s ease;
     }
-    .action-btn:hover { background: #f8fafc; color: #0f172a; }
-    .action-btn.edit:hover { color: #ea580c; background: #fff7ed; }
-    .action-btn.ledger:hover { color: #2563eb; background: #eff6ff; }
+    .action-btn:hover { background: #F7F7F1; color: #0A0A0A; }
+    .action-btn.edit:hover { color: #0A0A0A; background: #F7F7F1; }
+    .action-btn.ledger:hover { color: #0A0A0A; background: #EEFBC9; }
 
     /* ── MOBILE CARDS VIEW ────────────────────────────────────────── */
     .items-mobile-list {
@@ -349,8 +349,8 @@
     .items-mob-card {
         background: #ffffff;
         border-radius: 16px;
-        border: 1px solid rgba(226, 232, 240, 0.9);
-        box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.04);
+        border: 1px solid rgba(247,247,241,0.9);
+        box-shadow: 0 4px 14px -2px rgba(10,10,10,0.02);
         padding: 16px;
     }
     .mob-card-head {
@@ -361,53 +361,53 @@
     }
     .mob-item-avatar {
         width: 40px; height: 40px; border-radius: 12px;
-        background: linear-gradient(135deg, #fff7ed, #ffedd5);
-        color: #ea580c; display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #F7F7F1, #F7F7F1);
+        color: #0A0A0A; display: flex; align-items: center; justify-content: center;
         font-size: 16px; font-weight: 800; flex-shrink: 0;
     }
     .mob-item-info h3 {
-        font-size: 15px; font-weight: 800; color: #0f172a; margin: 0; line-height: 1.25;
+        font-size: 15px; font-weight: 800; color: #0A0A0A; margin: 0; line-height: 1.25;
     }
-    .mob-item-info span { font-size: 11.5px; color: #64748b; font-weight: 600; }
+    .mob-item-info span { font-size: 11.5px; color: #5B626B; font-weight: 600; }
 
     .mob-price-strip {
         display: grid; grid-template-columns: 1fr 1fr 1fr;
-        background: #f8fafc; border-radius: 12px; padding: 10px 12px;
-        margin-bottom: 14px; border: 1px solid #f1f5f9; text-align: center;
+        background: #F7F7F1; border-radius: 12px; padding: 10px 12px;
+        margin-bottom: 14px; border: 1px solid #F7F7F1; text-align: center;
     }
     .mob-price-col { display: flex; flex-direction: column; gap: 2px; }
-    .mob-price-col:not(:last-child) { border-right: 1px solid #e2e8f0; }
-    .mob-price-label { font-size: 10.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
-    .mob-price-val { font-size: 13.5px; font-weight: 800; color: #0f172a; }
+    .mob-price-col:not(:last-child) { border-right: 1px solid #F7F7F1; }
+    .mob-price-label { font-size: 10.5px; font-weight: 700; color: #5B626B; text-transform: uppercase; }
+    .mob-price-val { font-size: 13.5px; font-weight: 800; color: #0A0A0A; }
 
     .mob-action-row {
-        display: flex; align-items: center; gap: 8px; border-top: 1px solid #f1f5f9; padding-top: 12px;
+        display: flex; align-items: center; gap: 8px; border-top: 1px solid #F7F7F1; padding-top: 12px;
     }
     .mob-act-btn {
         flex: 1; display: inline-flex; align-items: center; justify-content: center;
         gap: 6px; padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
-        text-decoration: none; border: 1px solid #e2e8f0; background: #ffffff; color: #334155;
+        text-decoration: none; border: 1px solid #F7F7F1; background: #ffffff; color: #5B626B;
     }
-    .mob-act-btn.primary { background: #fff7ed; color: #ea580c; border-color: #fed7aa; }
+    .mob-act-btn.primary { background: #F7F7F1; color: #0A0A0A; border-color: #C9D0D6; }
 
     .mobile-fab-btn { display: none; }
     @media (max-width: 768px) {
         .mobile-fab-btn {
             display: flex; position: fixed; bottom: 24px; right: 20px;
-            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-            color: #ffffff !important; padding: 12px 20px; border-radius: 30px;
+            background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+            color: #0A0A0A !important; padding: 12px 20px; border-radius: 30px;
             font-size: 14px; font-weight: 800; align-items: center; gap: 8px;
-            box-shadow: 0 6px 24px rgba(234, 88, 12, 0.45); text-decoration: none; z-index: 999;
+            box-shadow: 0 6px 24px rgba(10,10,10,0.27); text-decoration: none; z-index: 999;
         }
     }
 
     .sw-empty-state {
         text-align: center; padding: 60px 20px; background: #ffffff;
-        border-radius: 18px; border: 1px dashed #cbd5e1;
+        border-radius: 18px; border: 1px dashed #C9D0D6;
     }
     .sw-empty-icon {
-        width: 64px; height: 64px; border-radius: 20px; background: #fff7ed;
-        color: #ea580c; display: inline-flex; align-items: center; justify-content: center;
+        width: 64px; height: 64px; border-radius: 20px; background: #F7F7F1;
+        color: #0A0A0A; display: inline-flex; align-items: center; justify-content: center;
         font-size: 32px; margin-bottom: 16px;
     }
 </style>
@@ -420,13 +420,13 @@
     <div class="items-header-row">
         <div class="items-title-block">
             <h1>
-                <i class="ph-bold ph-cube" style="color: #ea580c;"></i>
+                <i class="ph-bold ph-cube" style="color: #0A0A0A;"></i>
                 Items &amp; Inventory
             </h1>
             <p>Product catalog, stock balances, selling prices and units of measure</p>
         </div>
         <div style="display:flex; gap:10px;">
-            <a href="{{ route('units') }}" class="sw-btn-item" style="background:#ffffff; color:#334155 !important; border:1px solid #cbd5e1; box-shadow:none;">
+            <a href="{{ route('units') }}" class="sw-btn-item" style="background:#ffffff; color:#5B626B !important; border:1px solid #C9D0D6; box-shadow:none;">
                 <i class="ph-bold ph-ruler"></i>
                 <span>Units</span>
             </a>
@@ -487,7 +487,7 @@
                     <i class="ph-bold ph-tag"></i>
                 </div>
             </div>
-            <div class="kpi-value" style="color: #2563eb;">{{ $categories->count() }}</div>
+            <div class="kpi-value" style="color: #0A0A0A;">{{ $categories->count() }}</div>
             <div class="kpi-sub">
                 <span>Active Groups</span>
             </div>
@@ -511,7 +511,7 @@
                 </select>
 
                 @if($search || $catId)
-                    <a href="{{ route('items') }}" style="padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 13px; font-weight: 700; color: #475569; text-decoration: none;">Clear Filter</a>
+                    <a href="{{ route('items') }}" style="padding: 10px 14px; border: 1px solid #C9D0D6; border-radius: 12px; font-size: 13px; font-weight: 700; color: #5B626B; text-decoration: none;">Clear Filter</a>
                 @endif
             </div>
         </form>
@@ -562,7 +562,7 @@
                         data-search="{{ strtolower($item->item_name . ' ' . $item->item_code . ' ' . $item->hsn_code) }}"
                         onclick="location.href='{{ route('item-new') }}?id={{ $item->id }}'">
                         
-                        <td style="text-align: center; color: #94a3b8; font-weight: 600;">{{ $i + 1 }}</td>
+                        <td style="text-align: center; color: #5B626B; font-weight: 600;">{{ $i + 1 }}</td>
 
                         <td>
                             <div class="item-cell">
@@ -570,8 +570,8 @@
                                     <i class="ph-bold ph-cube"></i>
                                 </div>
                                 <div>
-                                    <span style="font-weight: 700; color: #0f172a; font-size: 13.5px; display: block;">{{ $item->item_name }}</span>
-                                    <span style="font-size: 11.5px; color: #94a3b8;">Unit: {{ $item->unit ?: 'PCS' }} &bull; GST: {{ $item->tax_rate ?? 0 }}%</span>
+                                    <span style="font-weight: 700; color: #0A0A0A; font-size: 13.5px; display: block;">{{ $item->item_name }}</span>
+                                    <span style="font-size: 11.5px; color: #5B626B;">Unit: {{ $item->unit ?: 'PCS' }} &bull; GST: {{ $item->tax_rate ?? 0 }}%</span>
                                 </div>
                             </div>
                         </td>
@@ -584,11 +584,11 @@
                             <span class="cat-pill">{{ $item->category?->category_name ?? 'General' }}</span>
                         </td>
 
-                        <td style="text-align: right; font-weight: 800; font-size: 14px; color: #0f172a;">
+                        <td style="text-align: right; font-weight: 800; font-size: 14px; color: #0A0A0A;">
                             ₹{{ number_format((float)($item->sale_price ?? 0), 2) }}
                         </td>
 
-                        <td style="text-align: right; color: #64748b; font-weight: 600;">
+                        <td style="text-align: right; color: #5B626B; font-weight: 600;">
                             ₹{{ number_format((float)($item->purchase_price ?? 0), 2) }}
                         </td>
 
@@ -626,8 +626,8 @@
                                 <div class="sw-empty-icon">
                                     <i class="ph-bold ph-cube"></i>
                                 </div>
-                                <h3 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 6px 0;">No Products in Inventory</h3>
-                                <p style="font-size: 13.5px; color: #64748b; margin: 0 0 20px 0;">Add your product catalog with selling prices, tax rates and opening stocks.</p>
+                                <h3 style="font-size: 18px; font-weight: 800; color: #0A0A0A; margin: 0 0 6px 0;">No Products in Inventory</h3>
+                                <p style="font-size: 13.5px; color: #5B626B; margin: 0 0 20px 0;">Add your product catalog with selling prices, tax rates and opening stocks.</p>
                                 <a href="{{ route('item-new') }}" class="sw-btn-item" style="display: inline-flex; margin: 0 auto;">
                                     <i class="ph-bold ph-plus-circle"></i> Add First Item
                                 </a>
@@ -674,7 +674,7 @@
                 <div class="mob-price-strip">
                     <div class="mob-price-col">
                         <span class="mob-price-label">Sale Price</span>
-                        <span class="mob-price-val" style="color: #ea580c;">₹{{ number_format((float)($item->sale_price ?? 0), 2) }}</span>
+                        <span class="mob-price-val" style="color: #0A0A0A;">₹{{ number_format((float)($item->sale_price ?? 0), 2) }}</span>
                     </div>
                     <div class="mob-price-col">
                         <span class="mob-price-label">Cost Price</span>
@@ -702,8 +702,8 @@
                 <div class="sw-empty-icon">
                     <i class="ph-bold ph-cube"></i>
                 </div>
-                <h3 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 6px 0;">No Products Found</h3>
-                <p style="font-size: 13.5px; color: #64748b; margin: 0 0 16px 0;">Add your first inventory product.</p>
+                <h3 style="font-size: 18px; font-weight: 800; color: #0A0A0A; margin: 0 0 6px 0;">No Products Found</h3>
+                <p style="font-size: 13.5px; color: #5B626B; margin: 0 0 16px 0;">Add your first inventory product.</p>
                 <a href="{{ route('item-new') }}" class="sw-btn-item" style="display: inline-flex; margin: 0 auto;">
                     <i class="ph-bold ph-plus-circle"></i> Add Item
                 </a>

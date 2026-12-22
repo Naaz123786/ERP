@@ -3,8 +3,8 @@
 @section('title', 'All Transactions Audit Log — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph ph-receipt" style="color: #2563eb;"></i> All Transactions
+    <div style="font-size: 18px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph ph-receipt" style="color: #0A0A0A;"></i> All Transactions
     </div>
 @endsection
 
@@ -36,9 +36,9 @@
 
     .rep-card {
         background: #fff;
-        border: 1px solid var(--border, #e2e8f0);
+        border: 1px solid var(--border, #F7F7F1);
         border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(20,40,80,.04);
+        box-shadow: 0 2px 10px rgba(10,10,10,0.02);
         margin-bottom: 24px;
         overflow: hidden;
     }
@@ -47,9 +47,9 @@
         padding: 14px 20px;
         font-size: 14px;
         font-weight: 800;
-        color: #0f172a;
-        background: #f8fafc;
-        border-bottom: 1px solid var(--border, #e2e8f0);
+        color: #0A0A0A;
+        background: #F7F7F1;
+        border-bottom: 1px solid var(--border, #F7F7F1);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -61,19 +61,19 @@
         font-size: 13px;
     }
     .rep-tbl th {
-        background: #fafbfc;
+        background: #F7F7F1;
         padding: 12px 16px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         font-size: 11.5px;
         text-transform: uppercase;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .rep-tbl td {
         padding: 12px 16px;
-        border-bottom: 1px solid #f1f5f9;
-        color: #1e293b;
+        border-bottom: 1px solid #F7F7F1;
+        color: #0A0A0A;
     }
 
     .tab-btn {
@@ -84,14 +84,14 @@
         border-radius: 8px;
         cursor: pointer;
         background: transparent;
-        color: #64748b;
+        color: #5B626B;
         display: inline-flex;
         align-items: center;
         gap: 6px;
     }
     .tab-btn.active {
-        background: #2563eb;
-        color: #fff;
+        background: #C7FF2E;
+        color: #0A0A0A;
     }
 </style>
 @endpush
@@ -103,15 +103,15 @@
         <!-- Header Actions & Date Range -->
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
             <div>
-                <a href="{{ route('reports') }}" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px;">
+                <a href="{{ route('reports') }}" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px;">
                     <i class="ph ph-arrow-left"></i> Back to Reports
                 </a>
-                <h1 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0;">Consolidated Transactions Log</h1>
-                <p style="font-size: 13px; color: #64748b; margin: 2px 0 0;">Unified audit log of all sales, purchases, and expense vouchers.</p>
+                <h1 style="font-size: 22px; font-weight: 800; color: #0A0A0A; margin: 0;">Consolidated Transactions Log</h1>
+                <p style="font-size: 13px; color: #5B626B; margin: 2px 0 0;">Unified audit log of all sales, purchases, and expense vouchers.</p>
             </div>
 
             <form method="GET" action="{{ route('transactions-all') }}" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <select name="range" onchange="this.form.submit()" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 600; background: #fff; color: #334155;">
+                <select name="range" onchange="this.form.submit()" style="padding: 8px 12px; border: 1px solid #C9D0D6; border-radius: 8px; font-size: 13px; font-weight: 600; background: #fff; color: #5B626B;">
                     <option value="today" {{ $range == 'today' ? 'selected' : '' }}>Today</option>
                     <option value="this_week" {{ $range == 'this_week' ? 'selected' : '' }}>This Week</option>
                     <option value="this_month" {{ $range == 'this_month' ? 'selected' : '' }}>This Month</option>
@@ -122,12 +122,12 @@
                 </select>
 
                 @if($range === 'custom')
-                    <input type="date" name="from" value="{{ $from }}" style="padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
-                    <input type="date" name="to" value="{{ $to }}" style="padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
-                    <button type="submit" style="padding: 8px 14px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;">Apply</button>
+                    <input type="date" name="from" value="{{ $from }}" style="padding: 7px 10px; border: 1px solid #C9D0D6; border-radius: 8px; font-size: 13px;">
+                    <input type="date" name="to" value="{{ $to }}" style="padding: 7px 10px; border: 1px solid #C9D0D6; border-radius: 8px; font-size: 13px;">
+                    <button type="submit" style="padding: 8px 14px; background: #C7FF2E; color: #0A0A0A; border: none; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;">Apply</button>
                 @endif
 
-                <button type="button" onclick="window.print()" style="padding: 8px 14px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                <button type="button" onclick="window.print()" style="padding: 8px 14px; background: #F7F7F1; color: #5B626B; border: 1px solid #C9D0D6; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
                     <i class="ph ph-printer"></i> Print
                 </button>
             </form>
@@ -136,32 +136,32 @@
         <!-- Summary Metric Cards -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px;">
             <div class="rep-card" style="padding: 18px 20px; margin-bottom: 0;">
-                <div style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Sales</div>
+                <div style="font-size: 12px; font-weight: 700; color: #5B626B; text-transform: uppercase;">Total Sales</div>
                 <div style="font-size: 22px; font-weight: 800; color: #16a34a; margin-top: 4px;">
                     ₹{{ number_format($sales->sum('total_amount'), 2) }}
                 </div>
-                <div style="font-size: 12px; color: #64748b; margin-top: 2px;">{{ $sales->count() }} Invoices</div>
+                <div style="font-size: 12px; color: #5B626B; margin-top: 2px;">{{ $sales->count() }} Invoices</div>
             </div>
 
             <div class="rep-card" style="padding: 18px 20px; margin-bottom: 0;">
-                <div style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Purchases</div>
-                <div style="font-size: 22px; font-weight: 800; color: #2563eb; margin-top: 4px;">
+                <div style="font-size: 12px; font-weight: 700; color: #5B626B; text-transform: uppercase;">Total Purchases</div>
+                <div style="font-size: 22px; font-weight: 800; color: #0A0A0A; margin-top: 4px;">
                     ₹{{ number_format($purchases->sum('total_amount'), 2) }}
                 </div>
-                <div style="font-size: 12px; color: #64748b; margin-top: 2px;">{{ $purchases->count() }} Bills</div>
+                <div style="font-size: 12px; color: #5B626B; margin-top: 2px;">{{ $purchases->count() }} Bills</div>
             </div>
 
             <div class="rep-card" style="padding: 18px 20px; margin-bottom: 0;">
-                <div style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Expenses</div>
+                <div style="font-size: 12px; font-weight: 700; color: #5B626B; text-transform: uppercase;">Total Expenses</div>
                 <div style="font-size: 22px; font-weight: 800; color: #ef4444; margin-top: 4px;">
                     ₹{{ number_format($expenses->sum('total_amount'), 2) }}
                 </div>
-                <div style="font-size: 12px; color: #64748b; margin-top: 2px;">{{ $expenses->count() }} Vouchers</div>
+                <div style="font-size: 12px; color: #5B626B; margin-top: 2px;">{{ $expenses->count() }} Vouchers</div>
             </div>
         </div>
 
         <!-- Navigation Tabs -->
-        <div style="background: #f1f5f9; padding: 4px; border-radius: 10px; display: inline-flex; gap: 4px; margin-bottom: 20px;">
+        <div style="background: #F7F7F1; padding: 4px; border-radius: 10px; display: inline-flex; gap: 4px; margin-bottom: 20px;">
             <button type="button" class="tab-btn active" onclick="showTab('all', this)">
                 <i class="ph ph-list-numbers"></i> All ({{ $sales->count() + $purchases->count() + $expenses->count() }})
             </button>
@@ -219,7 +219,7 @@
         <div id="tab-all" class="rep-card tab-content">
             <div class="rep-card-header">
                 <span>All Activities</span>
-                <span style="font-size: 12px; color: #64748b; font-weight: 600;">{{ $allTx->count() }} Records</span>
+                <span style="font-size: 12px; color: #5B626B; font-weight: 600;">{{ $allTx->count() }} Records</span>
             </div>
             <div style="overflow-x: auto;">
                 <table class="rep-tbl">
@@ -236,26 +236,26 @@
                     <tbody>
                         @forelse($allTx as $tx)
                         <tr>
-                            <td style="color: #64748b;">{{ \Carbon\Carbon::parse($tx['date'])->format('d M Y') }}</td>
+                            <td style="color: #5B626B;">{{ \Carbon\Carbon::parse($tx['date'])->format('d M Y') }}</td>
                             <td>
                                 @if($tx['type'] === 'Sale')
                                     <span style="background: #dcfce7; color: #15803d; font-weight: 700; padding: 2px 8px; border-radius: 6px; font-size: 11.5px;">Sale</span>
                                 @elseif($tx['type'] === 'Purchase')
-                                    <span style="background: #eff6ff; color: #1d4ed8; font-weight: 700; padding: 2px 8px; border-radius: 6px; font-size: 11.5px;">Purchase</span>
+                                    <span style="background: #EEFBC9; color: #0A0A0A; font-weight: 700; padding: 2px 8px; border-radius: 6px; font-size: 11.5px;">Purchase</span>
                                 @else
-                                    <span style="background: #fee2e2; color: #b91c1c; font-weight: 700; padding: 2px 8px; border-radius: 6px; font-size: 11.5px;">Expense</span>
+                                    <span style="background: #F7F7F1; color: #b91c1c; font-weight: 700; padding: 2px 8px; border-radius: 6px; font-size: 11.5px;">Expense</span>
                                 @endif
                             </td>
-                            <td style="font-weight: 700; color: #0f172a;">{{ $tx['ref'] }}</td>
-                            <td style="font-weight: 600; color: #334155;">{{ $tx['party'] }}</td>
-                            <td style="color: #64748b;">{{ $tx['mode'] ?: 'Cash' }}</td>
+                            <td style="font-weight: 700; color: #0A0A0A;">{{ $tx['ref'] }}</td>
+                            <td style="font-weight: 600; color: #5B626B;">{{ $tx['party'] }}</td>
+                            <td style="color: #5B626B;">{{ $tx['mode'] ?: 'Cash' }}</td>
                             <td style="text-align: right; font-weight: 800; color: {{ $tx['type'] === 'Sale' ? '#16a34a' : '#0f172a' }};">
                                 ₹{{ number_format($tx['amount'], 2) }}
                             </td>
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="6" style="text-align: center; padding: 36px; color: #94a3b8;">No transactions found in this period.</td>
+                            <td colspan="6" style="text-align: center; padding: 36px; color: #5B626B;">No transactions found in this period.</td>
                         </tr>
                         @endforelse
                     </tbody>
@@ -267,7 +267,7 @@
         <div id="tab-sales" class="rep-card tab-content" style="display: none;">
             <div class="rep-card-header">
                 <span>Sales Invoices</span>
-                <span style="font-size: 12px; color: #64748b; font-weight: 600;">{{ $sales->count() }} Invoices</span>
+                <span style="font-size: 12px; color: #5B626B; font-weight: 600;">{{ $sales->count() }} Invoices</span>
             </div>
             <div style="overflow-x: auto;">
                 <table class="rep-tbl">
@@ -285,11 +285,11 @@
                     <tbody>
                         @forelse($sales as $s)
                         <tr>
-                            <td style="color: #64748b;">{{ \Carbon\Carbon::parse($s->invoice_date)->format('d M Y') }}</td>
-                            <td style="font-weight: 700; color: #0f172a;">{{ $s->invoice_number ?? ($s->invoice_no ?? '—') }}</td>
-                            <td style="font-weight: 600; color: #334155;">{{ $s->party->party_name ?? ($s->billing_name ?: ($s->customer_name ?: 'Cash Sale')) }}</td>
-                            <td style="color: #64748b;">{{ $s->payment_type }}</td>
-                            <td style="text-align: right; font-weight: 800; color: #0f172a;">₹{{ number_format($s->total_amount, 2) }}</td>
+                            <td style="color: #5B626B;">{{ \Carbon\Carbon::parse($s->invoice_date)->format('d M Y') }}</td>
+                            <td style="font-weight: 700; color: #0A0A0A;">{{ $s->invoice_number ?? ($s->invoice_no ?? '—') }}</td>
+                            <td style="font-weight: 600; color: #5B626B;">{{ $s->party->party_name ?? ($s->billing_name ?: ($s->customer_name ?: 'Cash Sale')) }}</td>
+                            <td style="color: #5B626B;">{{ $s->payment_type }}</td>
+                            <td style="text-align: right; font-weight: 800; color: #0A0A0A;">₹{{ number_format($s->total_amount, 2) }}</td>
                             <td style="text-align: right; color: #16a34a; font-weight: 700;">₹{{ number_format($s->paid_amount, 2) }}</td>
                             <td style="text-align: right; color: {{ ($s->total_amount - $s->paid_amount) > 0 ? '#ef4444' : '#64748b' }}; font-weight: 700;">
                                 ₹{{ number_format(max(0, $s->total_amount - $s->paid_amount), 2) }}
@@ -297,7 +297,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="7" style="text-align: center; padding: 36px; color: #94a3b8;">No sales found in this period.</td>
+                            <td colspan="7" style="text-align: center; padding: 36px; color: #5B626B;">No sales found in this period.</td>
                         </tr>
                         @endforelse
                     </tbody>
@@ -309,7 +309,7 @@
         <div id="tab-purchases" class="rep-card tab-content" style="display: none;">
             <div class="rep-card-header">
                 <span>Purchase Bills</span>
-                <span style="font-size: 12px; color: #64748b; font-weight: 600;">{{ $purchases->count() }} Bills</span>
+                <span style="font-size: 12px; color: #5B626B; font-weight: 600;">{{ $purchases->count() }} Bills</span>
             </div>
             <div style="overflow-x: auto;">
                 <table class="rep-tbl">
@@ -327,11 +327,11 @@
                     <tbody>
                         @forelse($purchases as $p)
                         <tr>
-                            <td style="color: #64748b;">{{ \Carbon\Carbon::parse($p->bill_date)->format('d M Y') }}</td>
-                            <td style="font-weight: 700; color: #0f172a;">{{ $p->bill_number ?? ($p->bill_no ?? '—') }}</td>
-                            <td style="font-weight: 600; color: #334155;">{{ $p->party->party_name ?? 'Vendor' }}</td>
-                            <td style="color: #64748b;">{{ $p->payment_type }}</td>
-                            <td style="text-align: right; font-weight: 800; color: #0f172a;">₹{{ number_format($p->total_amount, 2) }}</td>
+                            <td style="color: #5B626B;">{{ \Carbon\Carbon::parse($p->bill_date)->format('d M Y') }}</td>
+                            <td style="font-weight: 700; color: #0A0A0A;">{{ $p->bill_number ?? ($p->bill_no ?? '—') }}</td>
+                            <td style="font-weight: 600; color: #5B626B;">{{ $p->party->party_name ?? 'Vendor' }}</td>
+                            <td style="color: #5B626B;">{{ $p->payment_type }}</td>
+                            <td style="text-align: right; font-weight: 800; color: #0A0A0A;">₹{{ number_format($p->total_amount, 2) }}</td>
                             <td style="text-align: right; color: #16a34a; font-weight: 700;">₹{{ number_format($p->paid_amount, 2) }}</td>
                             <td style="text-align: right; color: {{ ($p->total_amount - $p->paid_amount) > 0 ? '#ef4444' : '#64748b' }}; font-weight: 700;">
                                 ₹{{ number_format(max(0, $p->total_amount - $p->paid_amount), 2) }}
@@ -339,7 +339,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="7" style="text-align: center; padding: 36px; color: #94a3b8;">No purchases found in this period.</td>
+                            <td colspan="7" style="text-align: center; padding: 36px; color: #5B626B;">No purchases found in this period.</td>
                         </tr>
                         @endforelse
                     </tbody>
@@ -351,7 +351,7 @@
         <div id="tab-expenses" class="rep-card tab-content" style="display: none;">
             <div class="rep-card-header">
                 <span>Expense Vouchers</span>
-                <span style="font-size: 12px; color: #64748b; font-weight: 600;">{{ $expenses->count() }} Vouchers</span>
+                <span style="font-size: 12px; color: #5B626B; font-weight: 600;">{{ $expenses->count() }} Vouchers</span>
             </div>
             <div style="overflow-x: auto;">
                 <table class="rep-tbl">
@@ -368,16 +368,16 @@
                     <tbody>
                         @forelse($expenses as $e)
                         <tr>
-                            <td style="color: #64748b;">{{ \Carbon\Carbon::parse($e->expense_date)->format('d M Y') }}</td>
-                            <td style="font-weight: 700; color: #0f172a;">{{ $e->expense_no }}</td>
-                            <td style="font-weight: 600; color: #334155;">{{ $e->category->name ?? ($e->category_name ?? 'Expense') }}</td>
-                            <td style="color: #64748b;">{{ $e->payment_type }}</td>
-                            <td style="color: #64748b; font-size: 12px;">{{ $e->description ?: '—' }}</td>
+                            <td style="color: #5B626B;">{{ \Carbon\Carbon::parse($e->expense_date)->format('d M Y') }}</td>
+                            <td style="font-weight: 700; color: #0A0A0A;">{{ $e->expense_no }}</td>
+                            <td style="font-weight: 600; color: #5B626B;">{{ $e->category->name ?? ($e->category_name ?? 'Expense') }}</td>
+                            <td style="color: #5B626B;">{{ $e->payment_type }}</td>
+                            <td style="color: #5B626B; font-size: 12px;">{{ $e->description ?: '—' }}</td>
                             <td style="text-align: right; font-weight: 800; color: #ef4444;">₹{{ number_format($e->total_amount, 2) }}</td>
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="6" style="text-align: center; padding: 36px; color: #94a3b8;">No expenses found in this period.</td>
+                            <td colspan="6" style="text-align: center; padding: 36px; color: #5B626B;">No expenses found in this period.</td>
                         </tr>
                         @endforelse
                     </tbody>

@@ -19,7 +19,7 @@
         width: 100%;
         height: calc(100vh - 60px);
         -webkit-overflow-scrolling: touch;
-        background: #f1f5f9;
+        background: #F7F7F1;
     }
 
     .report-container {
@@ -31,9 +31,9 @@
 
     .pay-card {
         background: #fff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 4px 20px rgba(10,10,10,0.03);
         overflow: hidden;
     }
 
@@ -42,18 +42,18 @@
         align-items: center;
         justify-content: space-between;
         padding: 18px 28px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
     }
 
     .pay-title {
         font-size: 18px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
     }
 
     .pay-close-btn {
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 18px;
         text-decoration: none;
         font-weight: bold;
@@ -61,7 +61,7 @@
     }
 
     .pay-close-btn:hover {
-        color: #0f172a;
+        color: #0A0A0A;
     }
 
     .pay-body-grid {
@@ -79,7 +79,7 @@
         top: 28px;
         bottom: 28px;
         left: 50%;
-        border-left: 1px dashed #e2e8f0;
+        border-left: 1px dashed #F7F7F1;
     }
 
     .form-group {
@@ -90,7 +90,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 8px;
     }
 
@@ -98,28 +98,28 @@
         width: 100%;
         box-sizing: border-box;
         padding: 10px 14px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #fff;
         outline: none;
         transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .form-input:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.06);
     }
 
     .btn-attach {
-        background: #f8fafc;
-        border: 1px solid #cbd5e1;
+        background: #F7F7F1;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
         padding: 8px 16px;
         font-size: 12.5px;
         font-weight: 700;
-        color: #334155;
+        color: #5B626B;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
@@ -132,15 +132,15 @@
         justify-content: flex-end;
         gap: 12px;
         padding: 16px 28px;
-        background: #fafafa;
-        border-top: 1px solid #f1f5f9;
+        background: #F7F7F1;
+        border-top: 1px solid #F7F7F1;
     }
 
     .btn-cancel {
         padding: 9px 20px;
         background: #fff;
-        color: #475569;
-        border: 1px solid #cbd5e1;
+        color: #5B626B;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
         font-size: 13px;
         font-weight: 700;
@@ -149,14 +149,14 @@
 
     .btn-save-entry {
         padding: 9px 24px;
-        background: #2563eb;
-        color: #fff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border: none;
         border-radius: 8px;
         font-size: 13px;
         font-weight: 800;
         cursor: pointer;
-        box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.15);
     }
 </style>
 @endpush
@@ -238,7 +238,7 @@
                         <div class="form-group" style="margin-top: 32px;">
                             <label class="form-label">Paid Amount <span style="color: #ef4444;">*</span></label>
                             <div style="position: relative;">
-                                <span style="position: absolute; left: 14px; top: 11px; font-weight: 700; color: #64748b; font-size: 15px;">₹</span>
+                                <span style="position: absolute; left: 14px; top: 11px; font-weight: 700; color: #5B626B; font-size: 15px;">₹</span>
                                 <input type="number" step="0.01" min="0.01" name="total_amount" value="{{ $payment ? $payment->total_amount : '' }}" required placeholder="0.00" class="form-input" style="padding-left: 32px; font-size: 16px; font-weight: 700;">
                             </div>
                         </div>

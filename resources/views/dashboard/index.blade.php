@@ -42,14 +42,14 @@
 
     /* 🚀 CLAY HERO EXECUTIVE COMMAND BANNER */
     .db-hero-banner {
-        background: linear-gradient(135deg, #f97316 0%, #ea580c 55%, #c2410c 100%);
+        background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 55%, #C7FF2E 100%);
         border-radius: 28px;
         padding: 28px 32px;
-        color: #fff;
+        color: #0A0A0A;
         margin-bottom: 24px;
         box-shadow:
-            8px 10px 32px rgba(249,115,22,0.30),
-            0 4px 12px rgba(0,0,0,0.08),
+            8px 10px 32px rgba(10,10,10,0.18),
+            0 4px 12px rgba(10,10,10,0.05),
             inset 0 2px 0 rgba(255,255,255,0.18);
         position: relative;
         overflow: hidden;
@@ -99,8 +99,8 @@
         justify-content: center;
         font-size: 24px;
         font-weight: 900;
-        color: #ea580c;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+        color: #0A0A0A;
+        box-shadow: 0 4px 14px rgba(10,10,10,0.09);
         overflow: hidden;
     }
     .brand-logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
@@ -114,7 +114,7 @@
     }
     .brand-info p {
         font-size: 12px;
-        color: #94a3b8;
+        color: #5B626B;
         margin: 2px 0 0 0;
         font-weight: 600;
         text-transform: uppercase;
@@ -137,11 +137,11 @@
         align-items: center;
         gap: 8px;
         transition: all 0.2s ease;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.2);
+        box-shadow: 0 4px 14px rgba(10,10,10,0.09), inset 0 1px 0 rgba(255,255,255,0.2);
     }
-    .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.2); }
+    .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(10,10,10,0.13), inset 0 1px 0 rgba(255,255,255,0.2); }
     .hero-btn-red { background: #ef4444; color: #fff; }
-    .hero-btn-blue { background: #2563eb; color: #fff; }
+    .hero-btn-blue { background: #C7FF2E; color: #0A0A0A; }
     .hero-btn-dark { background: rgba(255,255,255,0.15); color: #fff; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); }
 
     .hero-stats-row {
@@ -161,7 +161,7 @@
     .hero-stat-lbl {
         font-size: 11px;
         font-weight: 700;
-        color: #94a3b8;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         margin-bottom: 4px;
@@ -181,11 +181,11 @@
     }
     .rep-card {
         background: #fff;
-        border: 1.5px solid rgba(249,115,22,0.12);
+        border: 1.5px solid rgba(141,186,18,0.12);
         border-radius: 22px;
         box-shadow:
-            6px 6px 18px rgba(217,119,6,0.12),
-            0 2px 6px rgba(0,0,0,0.03),
+            6px 6px 18px rgba(10,10,10,0.07),
+            0 2px 6px rgba(10,10,10,0.02),
             inset 0 2px 0 rgba(255,255,255,0.9);
         padding: 22px;
         position: relative;
@@ -195,8 +195,8 @@
     .rep-card:hover {
         transform: translateY(-5px);
         box-shadow:
-            8px 10px 28px rgba(217,119,6,0.18),
-            0 4px 12px rgba(0,0,0,0.05),
+            8px 10px 28px rgba(10,10,10,0.11),
+            0 4px 12px rgba(10,10,10,0.03),
             inset 0 2px 0 rgba(255,255,255,0.9);
     }
     .rep-card-accent {
@@ -217,7 +217,7 @@
     .card-title {
         font-size: 11.5px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
@@ -234,13 +234,13 @@
     .card-val {
         font-size: 26px;
         font-weight: 900;
-        color: #0f172a;
+        color: #0A0A0A;
         margin-bottom: 6px;
         letter-spacing: -0.5px;
     }
     .card-sub {
         font-size: 12px;
-        color: #64748b;
+        color: #5B626B;
         font-weight: 600;
         display: flex;
         align-items: center;
@@ -263,7 +263,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 12px 0;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
     }
     .list-row:last-child { border-bottom: none; }
 
@@ -275,7 +275,7 @@
     .sw-section-hdr {
         font-size: 15px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin-bottom: 12px;
         display: flex;
         align-items: center;
@@ -291,7 +291,7 @@
     /* Clay Quick Action Cards */
     .sw-act-card {
         background: #ffffff;
-        border: 1.5px solid rgba(249,115,22,0.14);
+        border: 1.5px solid rgba(141,186,18,0.14);
         border-radius: 20px;
         padding: 14px 6px;
         display: flex;
@@ -300,7 +300,7 @@
         justify-content: center;
         text-decoration: none;
         box-shadow:
-            4px 5px 14px rgba(217,119,6,0.12),
+            4px 5px 14px rgba(10,10,10,0.07),
             inset 0 1px 0 rgba(255,255,255,0.9);
         transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
         cursor: pointer;
@@ -310,13 +310,13 @@
     .sw-act-card:hover {
         transform: translateY(-4px) scale(1.02);
         box-shadow:
-            6px 8px 22px rgba(217,119,6,0.18),
+            6px 8px 22px rgba(10,10,10,0.11),
             inset 0 1px 0 rgba(255,255,255,0.9);
-        border-color: rgba(249,115,22,0.28);
+        border-color: rgba(141,186,18,0.28);
     }
     .sw-act-card:active {
         transform: scale(0.95);
-        box-shadow: 2px 2px 8px rgba(217,119,6,0.10), inset 0 1px 0 rgba(255,255,255,0.9);
+        box-shadow: 2px 2px 8px rgba(10,10,10,0.06), inset 0 1px 0 rgba(255,255,255,0.9);
     }
 
     .sw-act-icon {
@@ -329,7 +329,7 @@
         font-size: 21px;
         margin-bottom: 8px;
         transition: transform 0.2s ease;
-        box-shadow: inset 0 2px 4px rgba(0,0,0,0.08), inset 0 -1px 0 rgba(0,0,0,0.04);
+        box-shadow: inset 0 2px 4px rgba(10,10,10,0.05), inset 0 -1px 0 rgba(10,10,10,0.02);
     }
     .sw-act-card:hover .sw-act-icon {
         transform: scale(1.1) rotate(-3deg);
@@ -391,7 +391,7 @@
             padding: 10px 2px !important;
             border-radius: 18px !important;
             overflow: hidden !important;
-            box-shadow: 3px 4px 10px rgba(217,119,6,0.12), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+            box-shadow: 3px 4px 10px rgba(10,10,10,0.07), inset 0 1px 0 rgba(255,255,255,0.9) !important;
         }
 
         .sw-act-icon {
@@ -411,7 +411,7 @@
             white-space: normal !important;
             width: 100% !important;
             text-align: center !important;
-            color: #2d1a0e !important;
+            color: #0A0A0A !important;
         }
 
         /* Hide desktop cards on mobile */
@@ -430,7 +430,7 @@
         .mob-parent-hdr {
             font-size: 14px;
             font-weight: 800;
-            color: #2d1a0e;
+            color: #0A0A0A;
             margin: 14px 0 10px 0;
             display: flex;
             align-items: center;
@@ -450,7 +450,7 @@
         /* Parent Icon Card (Clay / Glass button) */
         .mob-pcard {
             background: #ffffff;
-            border: 1.5px solid rgba(249, 115, 22, 0.14);
+            border: 1.5px solid rgba(141,186,18,0.14);
             border-radius: 18px;
             padding: 10px 2px 8px 2px;
             display: flex;
@@ -462,7 +462,7 @@
             text-align: center;
             text-decoration: none !important;
             color: inherit !important;
-            box-shadow: 3px 4px 12px rgba(217, 119, 6, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            box-shadow: 3px 4px 12px rgba(10,10,10,0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
             transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
             user-select: none;
             position: relative;
@@ -474,9 +474,9 @@
 
         /* Active / Open state for clicked parent icon */
         .mob-pcard.is-active {
-            background: linear-gradient(145deg, #fff3e8, #ffe7d1) !important;
-            border-color: #f97316 !important;
-            box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.35), 0 6px 16px rgba(249, 115, 22, 0.22), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            background: linear-gradient(145deg, #F7F7F1, #F7F7F1) !important;
+            border-color: #8DBA12 !important;
+            box-shadow: 0 0 0 2px rgba(10,10,10,0.21), 0 6px 16px rgba(10,10,10,0.13), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
             transform: translateY(-2px);
         }
 
@@ -490,7 +490,7 @@
             font-size: 20px;
             margin-bottom: 5px;
             transition: transform 0.2s ease;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+            box-shadow: inset 0 2px 4px rgba(10,10,10,0.04);
         }
 
         .mob-pcard.is-active .mob-picon {
@@ -501,7 +501,7 @@
             font-size: 10px;
             font-weight: 700;
             line-height: 1.15;
-            color: #2d1a0e;
+            color: #0A0A0A;
             width: 100%;
             text-align: center;
             white-space: nowrap;
@@ -511,7 +511,7 @@
         }
 
         .mob-pcard.is-active .mob-plabel {
-            color: #ea580c;
+            color: #0A0A0A;
             font-weight: 800;
         }
 
@@ -526,7 +526,7 @@
             height: 0;
             border-left: 6px solid transparent;
             border-right: 6px solid transparent;
-            border-top: 6px solid #f97316;
+            border-top: 6px solid #8DBA12;
             z-index: 5;
         }
 
@@ -543,10 +543,10 @@
             background: rgba(255, 255, 255, 0.88) !important;
             backdrop-filter: blur(20px) saturate(180%) !important;
             -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-            border: 1.5px solid rgba(249, 115, 22, 0.25) !important;
+            border: 1.5px solid rgba(141,186,18,0.25) !important;
             box-shadow:
-                0 16px 40px rgba(217, 119, 6, 0.16),
-                0 4px 12px rgba(0, 0, 0, 0.05),
+                0 16px 40px rgba(10,10,10,0.10),
+                0 4px 12px rgba(10,10,10,0.03),
                 inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
             padding: 14px 12px 16px 12px;
             animation: glassDropIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -570,7 +570,7 @@
             justify-content: space-between;
             padding-bottom: 10px;
             margin-bottom: 12px;
-            border-bottom: 1.5px solid rgba(249, 115, 22, 0.15);
+            border-bottom: 1.5px solid rgba(141,186,18,0.15);
         }
 
         .mob-glass-title-wrap {
@@ -587,21 +587,21 @@
             align-items: center;
             justify-content: center;
             font-size: 17px;
-            color: #fff;
-            background: linear-gradient(135deg, #fb923c, #f97316);
-            box-shadow: 0 3px 8px rgba(249, 115, 22, 0.3);
+            color: #0A0A0A;
+            background: linear-gradient(135deg, #C7FF2E, #C7FF2E);
+            box-shadow: 0 3px 8px rgba(10,10,10,0.18);
         }
 
         .mob-glass-title {
             font-size: 14px;
             font-weight: 800;
-            color: #2d1a0e;
+            color: #0A0A0A;
             line-height: 1.2;
         }
 
         .mob-glass-sub {
             font-size: 10.5px;
-            color: #9a7860;
+            color: #5B626B;
             font-weight: 600;
         }
 
@@ -609,9 +609,9 @@
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            border: 1px solid rgba(249, 115, 22, 0.2);
+            border: 1px solid rgba(141,186,18,0.2);
             background: rgba(255, 255, 255, 0.85);
-            color: #9a7860;
+            color: #5B626B;
             font-size: 16px;
             display: flex;
             align-items: center;
@@ -621,7 +621,7 @@
         }
 
         .mob-glass-close:hover, .mob-glass-close:active {
-            background: #fee2e2;
+            background: #F7F7F1;
             color: #ef4444;
             border-color: #fca5a5;
         }
@@ -641,21 +641,21 @@
             padding: 9px 8px;
             border-radius: 14px;
             text-decoration: none;
-            color: #2d1a0e;
+            color: #0A0A0A;
             font-size: 12px;
             font-weight: 700;
             background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1.2px solid rgba(249, 115, 22, 0.16);
-            box-shadow: 2px 2px 8px rgba(217, 119, 6, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 1.2px solid rgba(141,186,18,0.16);
+            box-shadow: 2px 2px 8px rgba(10,10,10,0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
             transition: all 0.18s ease;
             -webkit-tap-highlight-color: transparent;
         }
 
         .mob-gtile:active {
-            background: #fff3e8;
-            border-color: #f97316;
+            background: #F7F7F1;
+            border-color: #8DBA12;
             transform: scale(0.97);
         }
 
@@ -685,7 +685,7 @@
             </div>
             <div class="sw-grid-action">
                 <a href="{{ route('sale-invoice-new') }}" class="sw-act-card">
-                    <div class="sw-act-icon" style="background: #fff7ed; color: #ea580c;">
+                    <div class="sw-act-icon" style="background: #F7F7F1; color: #0A0A0A;">
                         <i class="ph-fill ph-receipt"></i>
                     </div>
                     <span class="sw-act-lbl">Invoice</span>
@@ -697,13 +697,13 @@
                     <span class="sw-act-lbl">Purchase</span>
                 </a>
                 <a href="{{ route('estimate-new') }}" class="sw-act-card">
-                    <div class="sw-act-icon" style="background: #f0f9ff; color: #0284c7;">
+                    <div class="sw-act-icon" style="background: #EEFBC9; color: #0A0A0A;">
                         <i class="ph-fill ph-chat-circle-text"></i>
                     </div>
                     <span class="sw-act-lbl">Quotation</span>
                 </a>
                 <a href="{{ route('delivery-challan-new') }}" class="sw-act-card">
-                    <div class="sw-act-icon" style="background: #f5f3ff; color: #7c3aed;">
+                    <div class="sw-act-icon" style="background: #EEFBC9; color: #0A0A0A;">
                         <i class="ph-fill ph-truck"></i>
                     </div>
                     <span class="sw-act-lbl">Delivery Challan</span>
@@ -714,15 +714,15 @@
         <!-- 📱 PHONE VIEW 4-ICONS-PER-ROW PARENT MODULES GRID & GLASS DROPDOWN -->
         <div class="mob-parent-grid-sec">
             <div class="mob-parent-hdr">
-                <span><i class="ph-fill ph-squares-four" style="color:#f97316; font-size:16px;"></i> All Business Modules</span>
-                <span style="font-size:11px; color:#9a7860; font-weight:700;">Tap icon to open</span>
+                <span><i class="ph-fill ph-squares-four" style="color:#0A0A0A; font-size:16px;"></i> All Business Modules</span>
+                <span style="font-size:11px; color:#5B626B; font-weight:700;">Tap icon to open</span>
             </div>
 
             <!-- Exactly 4 parent icons in one line (16 modules in 4 clean rows of 4) -->
             <div class="mob-parent-grid">
                 <!-- 1. Sale -->
                 <a href="{{ url('hub/sales') }}" class="mob-pcard" data-cat="sales">
-                    <div class="mob-picon" style="background: #fff7ed; color: #ea580c;">
+                    <div class="mob-picon" style="background: #F7F7F1; color: #0A0A0A;">
                         <i class="ph-fill ph-receipt"></i>
                     </div>
                     <span class="mob-plabel">Sale</span>
@@ -746,7 +746,7 @@
 
                 <!-- 4. Items & Inventory -->
                 <a href="{{ url('hub/inventory') }}" class="mob-pcard" data-cat="inventory">
-                    <div class="mob-picon" style="background: #fff7ed; color: #f97316;">
+                    <div class="mob-picon" style="background: #F7F7F1; color: #0A0A0A;">
                         <i class="ph-fill ph-cube"></i>
                     </div>
                     <span class="mob-plabel">Inventory</span>
@@ -762,7 +762,7 @@
 
                 <!-- 6. Expenses (Separated) -->
                 <a href="{{ url('hub/expenses') }}" class="mob-pcard" data-cat="expenses">
-                    <div class="mob-picon" style="background: #fef2f2; color: #ef4444;">
+                    <div class="mob-picon" style="background: #F7F7F1; color: #ef4444;">
                         <i class="ph-fill ph-coins"></i>
                     </div>
                     <span class="mob-plabel">Expenses</span>
@@ -770,7 +770,7 @@
 
                 <!-- 7. Staff & Salary (Separated) -->
                 <a href="{{ url('hub/staff') }}" class="mob-pcard" data-cat="staff">
-                    <div class="mob-picon" style="background: #f5f3ff; color: #8b5cf6;">
+                    <div class="mob-picon" style="background: #EEFBC9; color: #C7FF2E;">
                         <i class="ph-fill ph-identification-card"></i>
                     </div>
                     <span class="mob-plabel">Staff &amp; Salary</span>
@@ -778,7 +778,7 @@
 
                 <!-- 8. Salesman Tracking (Separated) -->
                 <a href="{{ url('hub/salesman') }}" class="mob-pcard" data-cat="salesman">
-                    <div class="mob-picon" style="background: #eff6ff; color: #2563eb;">
+                    <div class="mob-picon" style="background: #EEFBC9; color: #0A0A0A;">
                         <i class="ph-fill ph-map-pin"></i>
                     </div>
                     <span class="mob-plabel">Salesman</span>
@@ -794,7 +794,7 @@
 
                 <!-- 10. Production (Separated) -->
                 <a href="{{ url('hub/production') }}" class="mob-pcard" data-cat="production">
-                    <div class="mob-picon" style="background: #fffbeb; color: #d97706;">
+                    <div class="mob-picon" style="background: #F7F7F1; color: #0A0A0A;">
                         <i class="ph-fill ph-factory"></i>
                     </div>
                     <span class="mob-plabel">Production</span>
@@ -802,7 +802,7 @@
 
                 <!-- 11. Reports & Accounts -->
                 <a href="{{ url('hub/reports') }}" class="mob-pcard" data-cat="reports">
-                    <div class="mob-picon" style="background: #f0f9ff; color: #0284c7;">
+                    <div class="mob-picon" style="background: #EEFBC9; color: #0A0A0A;">
                         <i class="ph-fill ph-chart-pie-slice"></i>
                     </div>
                     <span class="mob-plabel">Reports</span>
@@ -810,7 +810,7 @@
 
                 <!-- 12. Day Book -->
                 <a href="{{ url('hub/daybook') }}" class="mob-pcard" data-cat="daybook">
-                    <div class="mob-picon" style="background: #eef2ff; color: #6366f1;">
+                    <div class="mob-picon" style="background: #EEFBC9; color: #C7FF2E;">
                         <i class="ph-fill ph-notebook"></i>
                     </div>
                     <span class="mob-plabel">Day Book</span>
@@ -834,7 +834,7 @@
 
                 <!-- 15. Settings -->
                 <a href="{{ url('hub/settings') }}" class="mob-pcard" data-cat="settings">
-                    <div class="mob-picon" style="background: #f8fafc; color: #475569;">
+                    <div class="mob-picon" style="background: #F7F7F1; color: #5B626B;">
                         <i class="ph-fill ph-gear-six"></i>
                     </div>
                     <span class="mob-plabel">Settings</span>
@@ -842,7 +842,7 @@
 
                 <!-- 16. Technical Support -->
                 <a href="{{ url('technical') }}" class="mob-pcard" data-cat="support">
-                    <div class="mob-picon" style="background: #fff1f2; color: #e11d48;">
+                    <div class="mob-picon" style="background: #F7F7F1; color: #e11d48;">
                         <i class="ph-fill ph-headset"></i>
                     </div>
                     <span class="mob-plabel">Support</span>
@@ -850,7 +850,7 @@
 
                 <!-- 17. Plans & Pricing -->
                 <a href="{{ url('plans-pricing') }}" class="mob-pcard" data-cat="pricing">
-                    <div class="mob-picon" style="background: #fffbeb; color: #d97706;">
+                    <div class="mob-picon" style="background: #F7F7F1; color: #0A0A0A;">
                         <i class="ph-fill ph-crown"></i>
                     </div>
                     <span class="mob-plabel">Plans</span>
@@ -874,7 +874,7 @@
 
                 <!-- 20. Logout -->
                 <a href="{{ url('logout') }}" onclick="return confirm('Are you sure you want to log out?');" class="mob-pcard" data-cat="logout">
-                    <div class="mob-picon" style="background: #fef2f2; color: #dc2626;">
+                    <div class="mob-picon" style="background: #F7F7F1; color: #dc2626;">
                         <i class="ph-fill ph-sign-out"></i>
                     </div>
                     <span class="mob-plabel">Logout</span>
@@ -888,35 +888,35 @@
                 <!-- 1. Sale -->
                 <div id="gtpl-sales" data-title="Sale" data-sub="Invoices, Orders, Quotes & Challans" data-icon="ph-fill ph-receipt" data-color="#ea580c">
                     <a href="{{ route('sale-invoice-new') }}" class="mob-gtile">
-                        <i class="ph-fill ph-plus-circle mob-gtile-icon" style="color:#ea580c;"></i>
+                        <i class="ph-fill ph-plus-circle mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">New Sale Invoice</span>
                     </a>
                     <a href="{{ route('sales-list') }}" class="mob-gtile">
-                        <i class="ph-fill ph-receipt mob-gtile-icon" style="color:#2563eb;"></i>
+                        <i class="ph-fill ph-receipt mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Sale Invoices List</span>
                     </a>
                     <a href="{{ route('estimate-new') }}" class="mob-gtile">
-                        <i class="ph-fill ph-chat-circle-text mob-gtile-icon" style="color:#0284c7;"></i>
+                        <i class="ph-fill ph-chat-circle-text mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">New Quotation</span>
                     </a>
                     <a href="{{ route('estimates-list') }}" class="mob-gtile">
-                        <i class="ph-fill ph-files mob-gtile-icon" style="color:#0284c7;"></i>
+                        <i class="ph-fill ph-files mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Quotations List</span>
                     </a>
                     <a href="{{ route('sale-order-new') }}" class="mob-gtile">
-                        <i class="ph-fill ph-clipboard-text mob-gtile-icon" style="color:#f97316;"></i>
+                        <i class="ph-fill ph-clipboard-text mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">New Sale Order</span>
                     </a>
                     <a href="{{ route('sale-orders-list') }}" class="mob-gtile">
-                        <i class="ph-fill ph-clipboard mob-gtile-icon" style="color:#f97316;"></i>
+                        <i class="ph-fill ph-clipboard mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Sale Orders List</span>
                     </a>
                     <a href="{{ route('delivery-challan-new') }}" class="mob-gtile">
-                        <i class="ph-fill ph-truck mob-gtile-icon" style="color:#7c3aed;"></i>
+                        <i class="ph-fill ph-truck mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">New Delivery Challan</span>
                     </a>
                     <a href="{{ route('delivery-challans-list') }}" class="mob-gtile">
-                        <i class="ph-fill ph-tray mob-gtile-icon" style="color:#7c3aed;"></i>
+                        <i class="ph-fill ph-tray mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Challans List</span>
                     </a>
                     <a href="{{ route('credit-note-new') }}" class="mob-gtile">
@@ -976,11 +976,11 @@
                         <span class="mob-gtile-label">Add New Party</span>
                     </a>
                     <a href="{{ url('party-ledger') }}" class="mob-gtile">
-                        <i class="ph-fill ph-book-open-text mob-gtile-icon" style="color:#6d28d9;"></i>
+                        <i class="ph-fill ph-book-open-text mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Party Ledger Statement</span>
                     </a>
                     <a href="{{ url('customer-credit-score') }}" class="mob-gtile">
-                        <i class="ph-fill ph-gauge mob-gtile-icon" style="color:#2563eb;"></i>
+                        <i class="ph-fill ph-gauge mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Customer Credit Rating</span>
                     </a>
                 </div>
@@ -988,7 +988,7 @@
                 <!-- 4. Items & Inventory -->
                 <div id="gtpl-inventory" data-title="Items & Inventory" data-sub="Products, Stock Movement & AI" data-icon="ph-fill ph-cube" data-color="#ea580c">
                     <a href="{{ route('items') }}" class="mob-gtile">
-                        <i class="ph-fill ph-cube mob-gtile-icon" style="color:#ea580c;"></i>
+                        <i class="ph-fill ph-cube mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Inventory Items Master</span>
                     </a>
                     <a href="{{ route('item-new') }}" class="mob-gtile">
@@ -996,11 +996,11 @@
                         <span class="mob-gtile-label">Add New Item</span>
                     </a>
                     <a href="{{ url('stock-ledger') }}" class="mob-gtile">
-                        <i class="ph-fill ph-arrows-left-right mob-gtile-icon" style="color:#d97706;"></i>
+                        <i class="ph-fill ph-arrows-left-right mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Stock Movement Ledger</span>
                     </a>
                     <a href="{{ route('ai-demand-forecasting') }}" class="mob-gtile">
-                        <i class="ph-fill ph-trend-up mob-gtile-icon" style="color:#6366f1;"></i>
+                        <i class="ph-fill ph-trend-up mob-gtile-icon" style="color:#C7FF2E;"></i>
                         <span class="mob-gtile-label">AI Demand Forecasting</span>
                     </a>
                     <a href="{{ url('items-import') }}" class="mob-gtile">
@@ -1024,7 +1024,7 @@
                         <span class="mob-gtile-label">Cash In Hand</span>
                     </a>
                     <a href="{{ route('cheques-list') }}" class="mob-gtile">
-                        <i class="ph-fill ph-money mob-gtile-icon" style="color:#d97706;"></i>
+                        <i class="ph-fill ph-money mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Cheques Register</span>
                     </a>
                     <a href="{{ route('loan-accounts-list') }}" class="mob-gtile">
@@ -1064,7 +1064,7 @@
                 <!-- 7. Staff & Salary (100% Separate) -->
                 <div id="gtpl-staff" data-title="Staff & Salary" data-sub="Employees, Attendance, Payroll & Advance" data-icon="ph-fill ph-identification-card" data-color="#8b5cf6">
                     <a href="{{ route('employees-list') }}" class="mob-gtile">
-                        <i class="ph-fill ph-identification-card mob-gtile-icon" style="color:#8b5cf6;"></i>
+                        <i class="ph-fill ph-identification-card mob-gtile-icon" style="color:#C7FF2E;"></i>
                         <span class="mob-gtile-label">Employees Master</span>
                     </a>
                     <a href="{{ route('employee-new') }}" class="mob-gtile">
@@ -1076,15 +1076,15 @@
                         <span class="mob-gtile-label">Attendance Register</span>
                     </a>
                     <a href="{{ route('salary-list') }}" class="mob-gtile">
-                        <i class="ph-fill ph-currency-inr mob-gtile-icon" style="color:#8b5cf6;"></i>
+                        <i class="ph-fill ph-currency-inr mob-gtile-icon" style="color:#C7FF2E;"></i>
                         <span class="mob-gtile-label">Salary / Payroll</span>
                     </a>
                     <a href="{{ route('advances-list') }}" class="mob-gtile">
-                        <i class="ph-fill ph-hand-coins mob-gtile-icon" style="color:#d97706;"></i>
+                        <i class="ph-fill ph-hand-coins mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Employee Advances</span>
                     </a>
                     <a href="{{ route('advance-new') }}" class="mob-gtile">
-                        <i class="ph-fill ph-plus-circle mob-gtile-icon" style="color:#d97706;"></i>
+                        <i class="ph-fill ph-plus-circle mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Add Advance</span>
                     </a>
                 </div>
@@ -1092,7 +1092,7 @@
                 <!-- 8. Salesman Tracking (100% Separate) -->
                 <div id="gtpl-salesman" data-title="Salesman Tracking" data-sub="Field agents, Live tracking & Orders" data-icon="ph-fill ph-map-pin" data-color="#2563eb">
                     <a href="{{ url('salesmen-master') }}" class="mob-gtile">
-                        <i class="ph-fill ph-map-pin mob-gtile-icon" style="color:#2563eb;"></i>
+                        <i class="ph-fill ph-map-pin mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Salesmen Directory</span>
                     </a>
                     <a href="{{ url('salesmen-master') }}?action=add" class="mob-gtile">
@@ -1100,11 +1100,11 @@
                         <span class="mob-gtile-label">Add New Salesman</span>
                     </a>
                     <a href="{{ url('salesmen-master') }}" class="mob-gtile">
-                        <i class="ph-fill ph-navigation-arrow mob-gtile-icon" style="color:#ea580c;"></i>
+                        <i class="ph-fill ph-navigation-arrow mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Live GPS Tracking</span>
                     </a>
                     <a href="{{ route('sale-order-new') }}" class="mob-gtile">
-                        <i class="ph-fill ph-receipt mob-gtile-icon" style="color:#7c3aed;"></i>
+                        <i class="ph-fill ph-receipt mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Book Salesman Order</span>
                     </a>
                 </div>
@@ -1116,7 +1116,7 @@
                         <span class="mob-gtile-label">Add Product Costing</span>
                     </a>
                     <a href="{{ url('product-list') }}" class="mob-gtile">
-                        <i class="ph-fill ph-cube mob-gtile-icon" style="color:#ea580c;"></i>
+                        <i class="ph-fill ph-cube mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Product Manufacturing</span>
                     </a>
                 </div>
@@ -1124,15 +1124,15 @@
                 <!-- 10. Production (100% Separate) -->
                 <div id="gtpl-production" data-title="Production" data-sub="Departments, Batches & Logs" data-icon="ph-fill ph-factory" data-color="#d97706">
                     <a href="{{ route('production-new') }}" class="mob-gtile">
-                        <i class="ph-fill ph-plus-circle mob-gtile-icon" style="color:#d97706;"></i>
+                        <i class="ph-fill ph-plus-circle mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">New Production Entry</span>
                     </a>
                     <a href="{{ route('production-list') }}" class="mob-gtile">
-                        <i class="ph-fill ph-factory mob-gtile-icon" style="color:#d97706;"></i>
+                        <i class="ph-fill ph-factory mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Production Log</span>
                     </a>
                     <a href="javascript:void(0);" onclick="window.openQuickAddDeptModal ? window.openQuickAddDeptModal() : null;" class="mob-gtile">
-                        <i class="ph-fill ph-buildings mob-gtile-icon" style="color:#2563eb;"></i>
+                        <i class="ph-fill ph-buildings mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">+ Add Department</span>
                     </a>
                 </div>
@@ -1140,11 +1140,11 @@
                 <!-- 11. Reports & Accounting -->
                 <div id="gtpl-reports" data-title="Reports & Accounting" data-sub="P&L, Balance Sheet, GST & Aging" data-icon="ph-fill ph-chart-pie-slice" data-color="#0284c7">
                     <a href="{{ url('reports') }}" class="mob-gtile">
-                        <i class="ph-fill ph-chart-pie-slice mob-gtile-icon" style="color:#0284c7;"></i>
+                        <i class="ph-fill ph-chart-pie-slice mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">All Reports Hub</span>
                     </a>
                     <a href="{{ route('trial-balance-pl') }}" class="mob-gtile">
-                        <i class="ph-fill ph-scales mob-gtile-icon" style="color:#7c3aed;"></i>
+                        <i class="ph-fill ph-scales mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Trial Balance &amp; P&amp;L</span>
                     </a>
                     <a href="{{ route('gst-return-summary') }}" class="mob-gtile">
@@ -1168,7 +1168,7 @@
                 <!-- 12. Day Book -->
                 <div id="gtpl-daybook" data-title="Day Book & Daily" data-sub="Daily cash flow & transactions log" data-icon="ph-fill ph-notebook" data-color="#6366f1">
                     <a href="{{ route('day-book') }}" class="mob-gtile">
-                        <i class="ph-fill ph-notebook mob-gtile-icon" style="color:#6366f1;"></i>
+                        <i class="ph-fill ph-notebook mob-gtile-icon" style="color:#C7FF2E;"></i>
                         <span class="mob-gtile-label">Day Book &amp; Cash Flow</span>
                     </a>
                     <a href="{{ route('cash-in-hand') }}" class="mob-gtile">
@@ -1176,7 +1176,7 @@
                         <span class="mob-gtile-label">Cash Register</span>
                     </a>
                     <a href="{{ route('transactions-all') }}" class="mob-gtile">
-                        <i class="ph-fill ph-list-numbers mob-gtile-icon" style="color:#0284c7;"></i>
+                        <i class="ph-fill ph-list-numbers mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">All Transactions Log</span>
                     </a>
                 </div>
@@ -1212,11 +1212,11 @@
                 <!-- 15. Settings -->
                 <div id="gtpl-settings" data-title="Settings" data-sub="Company configuration, units & referral" data-icon="ph-fill ph-gear-six" data-color="#475569">
                     <a href="{{ url('settings') }}" class="mob-gtile">
-                        <i class="ph-fill ph-gear-six mob-gtile-icon" style="color:#475569;"></i>
+                        <i class="ph-fill ph-gear-six mob-gtile-icon" style="color:#5B626B;"></i>
                         <span class="mob-gtile-label">Company Settings</span>
                     </a>
                     <a href="{{ url('units') }}" class="mob-gtile">
-                        <i class="ph-fill ph-ruler mob-gtile-icon" style="color:#ea580c;"></i>
+                        <i class="ph-fill ph-ruler mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Units of Measure</span>
                     </a>
                 </div>
@@ -1228,7 +1228,7 @@
                         <span class="mob-gtile-label">Technical Support Page</span>
                     </a>
                     <a href="javascript:void(0);" onclick="window.openTechSupportModal ? window.openTechSupportModal() : null;" class="mob-gtile">
-                        <i class="ph-fill ph-phone-call mob-gtile-icon" style="color:#2563eb;"></i>
+                        <i class="ph-fill ph-phone-call mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Instant Support Engineer</span>
                     </a>
                 </div>
@@ -1236,7 +1236,7 @@
                 <!-- 17. Plans & Pricing -->
                 <div id="gtpl-pricing" data-title="Plans &amp; Pricing" data-sub="Subscription tiers & upgrades" data-icon="ph-fill ph-crown" data-color="#d97706">
                     <a href="{{ url('plans-pricing') }}" class="mob-gtile">
-                        <i class="ph-fill ph-crown mob-gtile-icon" style="color:#d97706;"></i>
+                        <i class="ph-fill ph-crown mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Plans &amp; Pricing Hub</span>
                     </a>
                     <a href="{{ url('plans-pricing') }}#upgrade" class="mob-gtile">
@@ -1252,7 +1252,7 @@
                         <span class="mob-gtile-label">Contact Us Desk</span>
                     </a>
                     <a href="{{ url('contact') }}#inquiry" class="mob-gtile">
-                        <i class="ph-fill ph-phone-call mob-gtile-icon" style="color:#0284c7;"></i>
+                        <i class="ph-fill ph-phone-call mob-gtile-icon" style="color:#0A0A0A;"></i>
                         <span class="mob-gtile-label">Customer Support Details</span>
                     </a>
                 </div>
@@ -1267,7 +1267,7 @@
 
                 <!-- 20. Logout -->
                 <div id="gtpl-logout" data-title="Sign Out" data-sub="Securely exit your session" data-icon="ph-fill ph-sign-out" data-color="#dc2626">
-                    <a href="{{ url('logout') }}" onclick="return confirm('Are you sure you want to log out?');" class="mob-gtile" style="background:#fee2e2; border-color:#fca5a5;">
+                    <a href="{{ url('logout') }}" onclick="return confirm('Are you sure you want to log out?');" class="mob-gtile" style="background:#F7F7F1; border-color:#fca5a5;">
                         <i class="ph-fill ph-sign-out mob-gtile-icon" style="color:#dc2626;"></i>
                         <span class="mob-gtile-label" style="color:#b91c1c; font-weight:800;">Log Out Now</span>
                     </a>
@@ -1318,7 +1318,7 @@
 
                 <div class="hero-stat-box">
                     <div class="hero-stat-lbl">Cash &amp; Bank Live Balance</div>
-                    <div class="hero-stat-val" style="color:#93c5fd;">₹{{ number_format($totalCashBank, 2) }}</div>
+                    <div class="hero-stat-val" style="color:#C7FF2E;">₹{{ number_format($totalCashBank, 2) }}</div>
                 </div>
             </div>
         </div>
@@ -1328,10 +1328,10 @@
             
             <!-- Monthly Sales Card -->
             <div class="rep-card">
-                <div class="rep-card-accent" style="background:#f97316;"></div>
+                <div class="rep-card-accent" style="background:#C7FF2E;"></div>
                 <div class="card-top">
                     <span class="card-title">Monthly Sales</span>
-                    <div class="card-icon-box" style="background:#fff7ed; color:#ea580c;">
+                    <div class="card-icon-box" style="background:#F7F7F1; color:#0A0A0A;">
                         <i class="ph ph-trend-up"></i>
                     </div>
                 </div>
@@ -1365,7 +1365,7 @@
                 <div class="rep-card-accent" style="background:#ef4444;"></div>
                 <div class="card-top">
                     <span class="card-title">Operating Expenses</span>
-                    <div class="card-icon-box" style="background:#fef2f2; color:#ef4444;">
+                    <div class="card-icon-box" style="background:#F7F7F1; color:#ef4444;">
                         <i class="ph ph-receipt"></i>
                     </div>
                 </div>
@@ -1375,10 +1375,10 @@
 
             <!-- Salary & Payroll Due Card -->
             <div class="rep-card">
-                <div class="rep-card-accent" style="background:#8b5cf6;"></div>
+                <div class="rep-card-accent" style="background:#C7FF2E;"></div>
                 <div class="card-top">
                     <span class="card-title">Pending Salary Due</span>
-                    <div class="card-icon-box" style="background:#f3e8ff; color:#8b5cf6;">
+                    <div class="card-icon-box" style="background:#EEFBC9; color:#C7FF2E;">
                         <i class="ph ph-users"></i>
                     </div>
                 </div>
@@ -1394,10 +1394,10 @@
             <!-- Daily Sales Analytics Chart -->
             <div class="rep-card" style="padding:24px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-                    <h3 style="margin:0; font-size:16px; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
-                        <i class="ph ph-chart-line-up" style="color:#2563eb;"></i> Daily Revenue Velocity
+                    <h3 style="margin:0; font-size:16px; font-weight:800; color:#0A0A0A; display:flex; align-items:center; gap:8px;">
+                        <i class="ph ph-chart-line-up" style="color:#0A0A0A;"></i> Daily Revenue Velocity
                     </h3>
-                    <span style="font-size:12px; font-weight:700; color:#64748b;">{{ now()->format('F Y') }}</span>
+                    <span style="font-size:12px; font-weight:700; color:#5B626B;">{{ now()->format('F Y') }}</span>
                 </div>
 
                 <div style="height:260px; position:relative;">
@@ -1408,24 +1408,24 @@
             <!-- Top Debtors (Who owe me) -->
             <div class="rep-card" style="padding:24px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-                    <h3 style="margin:0; font-size:15px; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                    <h3 style="margin:0; font-size:15px; font-weight:800; color:#0A0A0A; display:flex; align-items:center; gap:8px;">
                         <i class="ph ph-arrow-down-left" style="color:#10b981;"></i> Top Debtors (Receivables)
                     </h3>
-                    <a href="{{ route('parties') }}" style="font-size:12px; font-weight:700; color:#2563eb; text-decoration:none;">View All</a>
+                    <a href="{{ route('parties') }}" style="font-size:12px; font-weight:700; color:#0A0A0A; text-decoration:none;">View All</a>
                 </div>
 
                 @forelse($topDebtors as $d)
                     <div class="list-row">
                         <div>
-                            <div style="font-weight:700; color:#0f172a;">{{ $d['party_name'] }}</div>
-                            <div style="font-size:11px; color:#64748b;">Customer</div>
+                            <div style="font-weight:700; color:#0A0A0A;">{{ $d['party_name'] }}</div>
+                            <div style="font-size:11px; color:#5B626B;">Customer</div>
                         </div>
                         <div style="font-weight:800; color:#10b981; font-size:14px;">
                             ₹{{ number_format($d['due'], 2) }}
                         </div>
                     </div>
                 @empty
-                    <div style="text-align:center; padding:32px; color:#94a3b8; font-size:13px;">
+                    <div style="text-align:center; padding:32px; color:#5B626B; font-size:13px;">
                         No outstanding customer receivables.
                     </div>
                 @endforelse
@@ -1439,16 +1439,16 @@
             <!-- Low Stock Inventory Alerts -->
             <div class="rep-card" style="padding:24px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-                    <h3 style="margin:0; font-size:15px; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                    <h3 style="margin:0; font-size:15px; font-weight:800; color:#0A0A0A; display:flex; align-items:center; gap:8px;">
                         <i class="ph ph-warning" style="color:#ef4444;"></i> Low Stock Alerts
                     </h3>
-                    <a href="{{ route('items') }}" style="font-size:12px; font-weight:700; color:#2563eb; text-decoration:none;">Manage Stock</a>
+                    <a href="{{ route('items') }}" style="font-size:12px; font-weight:700; color:#0A0A0A; text-decoration:none;">Manage Stock</a>
                 </div>
 
                 @forelse($lowStockItems as $item)
                     <div class="list-row">
                         <div>
-                            <div style="font-weight:700; color:#0f172a;">{{ $item['name'] }}</div>
+                            <div style="font-weight:700; color:#0A0A0A;">{{ $item['name'] }}</div>
                             <div style="font-size:11px; color:#ef4444; font-weight:600;">Min Threshold: {{ $item['min'] }} {{ $item['unit'] }}</div>
                         </div>
                         <div style="font-weight:800; color:#dc2626; font-size:14px;">
@@ -1465,19 +1465,19 @@
             <!-- Recent Activity Audit Feed -->
             <div class="rep-card" style="padding:24px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-                    <h3 style="margin:0; font-size:15px; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
-                        <i class="ph ph-clock-counter-clockwise" style="color:#6366f1;"></i> Recent Activity Log
+                    <h3 style="margin:0; font-size:15px; font-weight:800; color:#0A0A0A; display:flex; align-items:center; gap:8px;">
+                        <i class="ph ph-clock-counter-clockwise" style="color:#C7FF2E;"></i> Recent Activity Log
                     </h3>
-                    <a href="{{ route('transactions-all') }}" style="font-size:12px; font-weight:700; color:#2563eb; text-decoration:none;">Audit Feed</a>
+                    <a href="{{ route('transactions-all') }}" style="font-size:12px; font-weight:700; color:#0A0A0A; text-decoration:none;">Audit Feed</a>
                 </div>
 
                 @forelse($recentActivity as $act)
                     <div class="list-row">
                         <div>
-                            <div style="font-weight:700; color:#0f172a; font-size:13px;">
+                            <div style="font-weight:700; color:#0A0A0A; font-size:13px;">
                                 {{ $act['label'] }} #{{ $act['ref_no'] ?? $act['date'] }}
                             </div>
-                            <div style="font-size:11px; color:#64748b;">
+                            <div style="font-size:11px; color:#5B626B;">
                                 {{ $act['party_name'] ?? 'Cash Entry' }}
                             </div>
                         </div>
@@ -1486,7 +1486,7 @@
                         </div>
                     </div>
                 @empty
-                    <div style="text-align:center; padding:32px; color:#94a3b8; font-size:13px;">
+                    <div style="text-align:center; padding:32px; color:#5B626B; font-size:13px;">
                         No recent activity logged yet.
                     </div>
                 @endforelse

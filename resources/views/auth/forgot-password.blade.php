@@ -3,12 +3,12 @@
 
 @push('head')
 <style>
-  body{background:#f1f5f9;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+  body{background:#F7F7F1;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
   .step{display:none;animation:fadeIn .4s ease}.step.active{display:block}
   @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-  .reset-card{background:#fff;border-radius:24px;padding:40px 32px;border-top:8px solid #2563eb;box-shadow:0 20px 40px rgba(0,0,0,.08);width:100%;max-width:440px}
-  .reset-card h4{font-weight:800;color:#0f172a;margin-bottom:12px;font-size:26px}
-  .subtitle,#display-question{color:#64748b;font-size:15px;margin-bottom:28px;font-weight:600;line-height:1.5}
+  .reset-card{background:#fff;border-radius:24px;padding:40px 32px;border-top:8px solid #8DBA12;box-shadow:0 20px 40px rgba(10,10,10,0.05);width:100%;max-width:440px}
+  .reset-card h4{font-weight:800;color:#0A0A0A;margin-bottom:12px;font-size:26px}
+  .subtitle,#display-question{color:#5B626B;font-size:15px;margin-bottom:28px;font-weight:600;line-height:1.5}
 </style>
 @endpush
 

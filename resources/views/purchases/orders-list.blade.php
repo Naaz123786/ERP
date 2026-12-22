@@ -3,7 +3,7 @@
 @section('title', 'Purchase Orders — Successworks')
 @section('topbar-title', 'Purchase Orders')
 @section('topbar-actions')
-    <a href="{{ route('purchase-order-new') }}" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#4f46e5;color:#fff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:500;">
+    <a href="{{ route('purchase-order-new') }}" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#C7FF2E;color:#0A0A0A;border-radius:6px;text-decoration:none;font-size:13px;font-weight:500;">
         <i class="bi bi-plus-lg"></i> Create Order
     </a>
 @endsection
@@ -11,14 +11,14 @@
 @section('content')
 <div style="padding: 20px 20px 110px; max-width: 1200px; margin: 0 auto; width: 100%; box-sizing: border-box;">
     {{-- Desktop Back Navigation --}}
-    <a href="{{ url('hub/purchase') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 14px;">
+    <a href="{{ url('hub/purchase') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 14px;">
         <i class="ph-bold ph-arrow-left"></i> Back to Purchases
     </a>
 
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:0 1px 3px rgba(0,0,0,0.05);width:100%;box-sizing:border-box;">
+    <div style="background:#fff;border:1px solid #F7F7F1;border-radius:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:0 1px 3px rgba(10,10,10,0.03);width:100%;box-sizing:border-box;">
         <table style="width:100%;min-width:600px;border-collapse:collapse;font-size:13px;text-align:left;">
             <thead>
-                <tr style="background:#f8fafc;border-bottom:1.5px solid #e2e8f0;color:#64748b;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:0.5px;">
+                <tr style="background:#F7F7F1;border-bottom:1.5px solid #F7F7F1;color:#5B626B;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:0.5px;">
                     <th style="padding:14px 18px;">Date</th>
                     <th style="padding:14px 18px;">Order #</th>
                     <th style="padding:14px 18px;">Vendor</th>
@@ -27,16 +27,16 @@
             </thead>
             <tbody>
                 @forelse($orders as $o)
-                    <tr style="border-bottom:1px solid #f1f5f9;">
-                        <td style="padding:14px 18px;color:#334155;">{{ \Carbon\Carbon::parse($o->order_date)->format('d M Y') }}</td>
-                        <td style="padding:14px 18px;font-weight:700;color:#0f172a;">{{ $o->order_number }}</td>
-                        <td style="padding:14px 18px;color:#334155;">{{ $o->party->party_name ?? '—' }}</td>
-                        <td style="padding:14px 18px;text-align:right;font-weight:800;color:#0f172a;">₹{{ number_format($o->total_amount, 2) }}</td>
+                    <tr style="border-bottom:1px solid #F7F7F1;">
+                        <td style="padding:14px 18px;color:#5B626B;">{{ \Carbon\Carbon::parse($o->order_date)->format('d M Y') }}</td>
+                        <td style="padding:14px 18px;font-weight:700;color:#0A0A0A;">{{ $o->order_number }}</td>
+                        <td style="padding:14px 18px;color:#5B626B;">{{ $o->party->party_name ?? '—' }}</td>
+                        <td style="padding:14px 18px;text-align:right;font-weight:800;color:#0A0A0A;">₹{{ number_format($o->total_amount, 2) }}</td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4" style="padding:48px 20px;text-align:center;color:#94a3b8;">
-                            <i class="ph-bold ph-file-text" style="font-size:36px;display:block;margin-bottom:10px;color:#cbd5e1;"></i>
+                        <td colspan="4" style="padding:48px 20px;text-align:center;color:#5B626B;">
+                            <i class="ph-bold ph-file-text" style="font-size:36px;display:block;margin-bottom:10px;color:#C9D0D6;"></i>
                             No purchase orders created yet.
                         </td>
                     </tr>

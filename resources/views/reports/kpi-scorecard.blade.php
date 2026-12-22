@@ -3,8 +3,8 @@
 @section('title', 'KPI Executive Scorecard — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph ph-speedometer" style="color: #6366f1;"></i> Monthly KPI Scorecard
+    <div style="font-size: 18px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph ph-speedometer" style="color: #C7FF2E;"></i> Monthly KPI Scorecard
     </div>
 @endsection
 
@@ -36,9 +36,9 @@
 
     .rep-card {
         background: #fff;
-        border: 1px solid var(--border, #e2e8f0);
+        border: 1px solid var(--border, #F7F7F1);
         border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(20,40,80,.04);
+        box-shadow: 0 2px 10px rgba(10,10,10,0.02);
         margin-bottom: 24px;
         overflow: hidden;
     }
@@ -47,9 +47,9 @@
         padding: 14px 20px;
         font-size: 14px;
         font-weight: 800;
-        color: #0f172a;
-        background: #f8fafc;
-        border-bottom: 1px solid var(--border, #e2e8f0);
+        color: #0A0A0A;
+        background: #F7F7F1;
+        border-bottom: 1px solid var(--border, #F7F7F1);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -61,19 +61,19 @@
         font-size: 13px;
     }
     .rep-tbl th {
-        background: #fafbfc;
+        background: #F7F7F1;
         padding: 12px 16px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         font-size: 11.5px;
         text-transform: uppercase;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .rep-tbl td {
         padding: 12px 16px;
-        border-bottom: 1px solid #f1f5f9;
-        color: #1e293b;
+        border-bottom: 1px solid #F7F7F1;
+        color: #0A0A0A;
     }
 
     .kpi-grid {
@@ -85,17 +85,17 @@
 
     .kpi-card {
         background: #fff;
-        border: 1px solid var(--border, #e2e8f0);
+        border: 1px solid var(--border, #F7F7F1);
         border-radius: 12px;
         padding: 20px;
-        box-shadow: 0 2px 8px rgba(20,40,80,.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
         position: relative;
     }
     .kpi-title {
         font-size: 12px;
         font-weight: 700;
         text-transform: uppercase;
-        color: #64748b;
+        color: #5B626B;
         letter-spacing: .5px;
         display: flex;
         justify-content: space-between;
@@ -104,7 +104,7 @@
     .kpi-val {
         font-size: 24px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin-top: 6px;
     }
     .kpi-sub {
@@ -125,7 +125,7 @@
         font-size: 11.5px;
     }
     .badge-growth-down {
-        background: #fee2e2;
+        background: #F7F7F1;
         color: #b91c1c;
         padding: 2px 8px;
         border-radius: 6px;
@@ -142,18 +142,18 @@
         <!-- Filter & Header Actions -->
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
             <div>
-                <a href="{{ route('reports') }}" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px;">
+                <a href="{{ route('reports') }}" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px;">
                     <i class="ph ph-arrow-left"></i> Back to Reports
                 </a>
-                <h1 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0;">Monthly Executive Scorecard</h1>
-                <p style="font-size: 13px; color: #64748b; margin: 2px 0 0;">Key performance indicators, MoM sales growth, cash flow, and executive analytics for {{ \Carbon\Carbon::parse($month.'-01')->format('F Y') }}.</p>
+                <h1 style="font-size: 22px; font-weight: 800; color: #0A0A0A; margin: 0;">Monthly Executive Scorecard</h1>
+                <p style="font-size: 13px; color: #5B626B; margin: 2px 0 0;">Key performance indicators, MoM sales growth, cash flow, and executive analytics for {{ \Carbon\Carbon::parse($month.'-01')->format('F Y') }}.</p>
             </div>
 
             <form method="GET" action="{{ route('kpi-scorecard') }}" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <label style="font-size: 13px; font-weight: 700; color: #475569;">Select Month:</label>
-                <input type="month" name="month" value="{{ $month }}" onchange="this.form.submit()" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 600; background: #fff; color: #1e293b;">
+                <label style="font-size: 13px; font-weight: 700; color: #5B626B;">Select Month:</label>
+                <input type="month" name="month" value="{{ $month }}" onchange="this.form.submit()" style="padding: 8px 12px; border: 1px solid #C9D0D6; border-radius: 8px; font-size: 13px; font-weight: 600; background: #fff; color: #0A0A0A;">
 
-                <button type="button" onclick="window.print()" style="padding: 8px 14px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                <button type="button" onclick="window.print()" style="padding: 8px 14px; background: #F7F7F1; color: #5B626B; border: 1px solid #C9D0D6; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
                     <i class="ph ph-printer"></i> Print
                 </button>
             </form>
@@ -161,10 +161,10 @@
 
         <!-- Top Row KPIs -->
         <div class="kpi-grid">
-            <div class="kpi-card" style="border-top: 4px solid #2563eb;">
+            <div class="kpi-card" style="border-top: 4px solid #8DBA12;">
                 <div class="kpi-title">
                     <span>Monthly Sales</span>
-                    <i class="ph ph-trend-up" style="font-size: 18px; color: #2563eb;"></i>
+                    <i class="ph ph-trend-up" style="font-size: 18px; color: #0A0A0A;"></i>
                 </div>
                 <div class="kpi-val">₹{{ number_format($currSales, 2) }}</div>
                 <div class="kpi-sub">
@@ -172,7 +172,7 @@
                         <i class="ph {{ $salesGrowth >= 0 ? 'ph-arrow-up-right' : 'ph-arrow-down-right' }}"></i>
                         {{ number_format(abs($salesGrowth), 1) }}% MoM
                     </span>
-                    <span style="color: #64748b;">vs ₹{{ number_format($prevSales, 0) }} prev mo.</span>
+                    <span style="color: #5B626B;">vs ₹{{ number_format($prevSales, 0) }} prev mo.</span>
                 </div>
             </div>
 
@@ -184,21 +184,21 @@
                 <div class="kpi-val">₹{{ number_format($grossMarginAmt, 2) }}</div>
                 <div class="kpi-sub" style="color: #15803d;">
                     <span style="font-weight: 800; font-size: 14px;">{{ number_format($grossMarginPct, 1) }}%</span>
-                    <span style="color: #64748b;">margin on revenue</span>
+                    <span style="color: #5B626B;">margin on revenue</span>
                 </div>
             </div>
 
-            <div class="kpi-card" style="border-top: 4px solid #8b5cf6;">
+            <div class="kpi-card" style="border-top: 4px solid #8DBA12;">
                 <div class="kpi-title">
                     <span>Net Operating Profit</span>
-                    <i class="ph ph-wallet" style="font-size: 18px; color: #8b5cf6;"></i>
+                    <i class="ph ph-wallet" style="font-size: 18px; color: #C7FF2E;"></i>
                 </div>
                 <div class="kpi-val" style="color: {{ $netMarginAmt >= 0 ? '#0f172a' : '#ef4444' }};">
                     ₹{{ number_format($netMarginAmt, 2) }}
                 </div>
                 <div class="kpi-sub" style="color: {{ $netMarginPct >= 0 ? '#15803d' : '#b91c1c' }};">
                     <span style="font-weight: 800; font-size: 14px;">{{ number_format($netMarginPct, 1) }}%</span>
-                    <span style="color: #64748b;">net margin after expenses</span>
+                    <span style="color: #5B626B;">net margin after expenses</span>
                 </div>
             </div>
 
@@ -208,7 +208,7 @@
                     <i class="ph ph-receipt" style="font-size: 18px; color: #06b6d4;"></i>
                 </div>
                 <div class="kpi-val">{{ number_format($currSalesCount) }}</div>
-                <div class="kpi-sub" style="color: #64748b;">
+                <div class="kpi-sub" style="color: #5B626B;">
                     <span>Avg Ticket: <strong>₹{{ $currSalesCount > 0 ? number_format($currSales / $currSalesCount, 0) : 0 }}</strong></span>
                 </div>
             </div>
@@ -222,25 +222,25 @@
                     <span><i class="ph ph-arrows-down-up" style="color: #f59e0b;"></i> Cost &amp; Expense Breakdown</span>
                 </div>
                 <div style="padding: 20px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f5f9;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #F7F7F1;">
                         <div>
-                            <div style="font-weight: 700; color: #1e293b; font-size: 13.5px;">Purchases (Direct COGS)</div>
-                            <div style="font-size: 12px; color: #64748b;">Material &amp; stock procurement bills</div>
+                            <div style="font-weight: 700; color: #0A0A0A; font-size: 13.5px;">Purchases (Direct COGS)</div>
+                            <div style="font-size: 12px; color: #5B626B;">Material &amp; stock procurement bills</div>
                         </div>
-                        <div style="font-size: 15px; font-weight: 800; color: #0f172a;">
+                        <div style="font-size: 15px; font-weight: 800; color: #0A0A0A;">
                             ₹{{ number_format($currPurchases, 2) }}
                         </div>
                     </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f5f9;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #F7F7F1;">
                         <div>
-                            <div style="font-weight: 700; color: #1e293b; font-size: 13.5px;">Operating Expenses</div>
-                            <div style="font-size: 12px; color: #64748b;">Utilities, rent, travel, and miscellaneous</div>
+                            <div style="font-weight: 700; color: #0A0A0A; font-size: 13.5px;">Operating Expenses</div>
+                            <div style="font-size: 12px; color: #5B626B;">Utilities, rent, travel, and miscellaneous</div>
                         </div>
                         <div style="font-size: 15px; font-weight: 800; color: #ef4444;">
                             ₹{{ number_format($currExpenses, 2) }}
                         </div>
                     </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0 4px; font-weight: 800; color: #0f172a;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0 4px; font-weight: 800; color: #0A0A0A;">
                         <div>Total Outgoings</div>
                         <div style="font-size: 16px;">₹{{ number_format($currPurchases + $currExpenses, 2) }}</div>
                     </div>
@@ -253,19 +253,19 @@
                     <span><i class="ph ph-bank" style="color: #10b981;"></i> Cash Flow Metrics</span>
                 </div>
                 <div style="padding: 20px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f5f9;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #F7F7F1;">
                         <div>
-                            <div style="font-weight: 700; color: #1e293b; font-size: 13.5px;">Payments Received (Inflow)</div>
-                            <div style="font-size: 12px; color: #64748b;">Collections from customers &amp; cash sales</div>
+                            <div style="font-weight: 700; color: #0A0A0A; font-size: 13.5px;">Payments Received (Inflow)</div>
+                            <div style="font-size: 12px; color: #5B626B;">Collections from customers &amp; cash sales</div>
                         </div>
                         <div style="font-size: 15px; font-weight: 800; color: #16a34a;">
                             + ₹{{ number_format($cashInflow, 2) }}
                         </div>
                     </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f5f9;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #F7F7F1;">
                         <div>
-                            <div style="font-weight: 700; color: #1e293b; font-size: 13.5px;">Payments Made (Outflow)</div>
-                            <div style="font-size: 12px; color: #64748b;">Vendor payments &amp; cash settlements</div>
+                            <div style="font-weight: 700; color: #0A0A0A; font-size: 13.5px;">Payments Made (Outflow)</div>
+                            <div style="font-size: 12px; color: #5B626B;">Vendor payments &amp; cash settlements</div>
                         </div>
                         <div style="font-size: 15px; font-weight: 800; color: #ef4444;">
                             - ₹{{ number_format($cashOutflow, 2) }}
@@ -300,14 +300,14 @@
                     <tbody>
                         @forelse($topItems as $i => $item)
                         <tr>
-                            <td style="color: #94a3b8; font-weight: 600;">{{ $i + 1 }}</td>
-                            <td style="font-weight: 700; color: #0f172a;">{{ $item->item_name }}</td>
-                            <td style="text-align: right; color: #475569;">{{ number_format($item->total_qty) }}</td>
-                            <td style="text-align: right; font-weight: 800; color: #0f172a;">₹{{ number_format($item->total_revenue, 2) }}</td>
+                            <td style="color: #5B626B; font-weight: 600;">{{ $i + 1 }}</td>
+                            <td style="font-weight: 700; color: #0A0A0A;">{{ $item->item_name }}</td>
+                            <td style="text-align: right; color: #5B626B;">{{ number_format($item->total_qty) }}</td>
+                            <td style="text-align: right; font-weight: 800; color: #0A0A0A;">₹{{ number_format($item->total_revenue, 2) }}</td>
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="4" style="text-align: center; padding: 32px; color: #94a3b8;">No product sales recorded this month.</td>
+                            <td colspan="4" style="text-align: center; padding: 32px; color: #5B626B;">No product sales recorded this month.</td>
                         </tr>
                         @endforelse
                     </tbody>
@@ -317,7 +317,7 @@
             <!-- Top 5 Customers -->
             <div class="rep-card">
                 <div class="rep-card-header">
-                    <span><i class="ph ph-crown" style="color: #8b5cf6;"></i> Top 5 Customers by Revenue</span>
+                    <span><i class="ph ph-crown" style="color: #C7FF2E;"></i> Top 5 Customers by Revenue</span>
                 </div>
                 <table class="rep-tbl">
                     <thead>
@@ -331,14 +331,14 @@
                     <tbody>
                         @forelse($topCustomers as $i => $cust)
                         <tr>
-                            <td style="color: #94a3b8; font-weight: 600;">{{ $i + 1 }}</td>
-                            <td style="font-weight: 700; color: #0f172a;">{{ $cust->customer_name }}</td>
-                            <td style="text-align: right; color: #475569;">{{ number_format($cust->total_bills) }}</td>
-                            <td style="text-align: right; font-weight: 800; color: #0f172a;">₹{{ number_format($cust->total_amount, 2) }}</td>
+                            <td style="color: #5B626B; font-weight: 600;">{{ $i + 1 }}</td>
+                            <td style="font-weight: 700; color: #0A0A0A;">{{ $cust->customer_name }}</td>
+                            <td style="text-align: right; color: #5B626B;">{{ number_format($cust->total_bills) }}</td>
+                            <td style="text-align: right; font-weight: 800; color: #0A0A0A;">₹{{ number_format($cust->total_amount, 2) }}</td>
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="4" style="text-align: center; padding: 32px; color: #94a3b8;">No customer sales recorded this month.</td>
+                            <td colspan="4" style="text-align: center; padding: 32px; color: #5B626B;">No customer sales recorded this month.</td>
                         </tr>
                         @endforelse
                     </tbody>

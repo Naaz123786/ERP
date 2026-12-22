@@ -1,0 +1,29 @@
+/* Glass UI layer. Loaded last so it can be removed to fall back to flat colours. */
+:root{--lime:#C7FF2E;--ink:#0A0A0A;--paper:#F7F7F1;--mist:#C9D0D6;--slate:#5B626B;
+ --glass:rgba(255,255,255,.58);--glass-solid:rgba(255,255,255,.9);--edge:rgba(255,255,255,.85);
+ --lift:0 10px 30px rgba(10,10,10,.08),inset 0 1px 0 #fff;
+ --navy:#0A0A0A;--workspace-bg:transparent;--blue:#C7FF2E;--blue-d:#B5EC1F;--navy-active:#C7FF2E;--border:#C9D0D6;--muted:#5B626B;--text:#0A0A0A}
+html,body{background:radial-gradient(48vw 40vw at 92% -8%,rgba(199,255,46,.42),transparent 70%),radial-gradient(45vw 45vw at 12% 108%,rgba(91,98,107,.30),transparent 70%),radial-gradient(35vw 30vw at 55% 55%,rgba(226,237,213,.9),transparent 72%),#F7F7F1 fixed!important;color:var(--ink)}
+html body .app .main{background:transparent!important}
+html body .app .main .topbar{background:var(--glass)!important;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid var(--edge)!important}
+html body .app .main :is(.card,.stat-card,.kpi-card,.summary-card,.metric-card,.panel,.chart-card,.report-card,.form-card,.settings-card){background:var(--glass)!important;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border:1px solid var(--edge)!important;box-shadow:var(--lift)!important;border-radius:18px}
+html body .app .main :is(.table-wrap,.table-container,.table-card){background:var(--glass-solid)!important;border:1px solid var(--edge)!important;border-radius:16px}
+html body .app .main table thead th{background:#F7F7F1!important;color:var(--ink)!important}
+html body .app .sidebar{background:rgba(10,10,10,.94)!important;border-right:1px solid rgba(255,255,255,.08)}
+html body .app .sidebar :is(a.active,.nav-item.active,.menu-item.active,.submenu a.active){background:var(--lime)!important;color:var(--ink)!important}
+html body .app .sidebar :is(a.active,.nav-item.active,.menu-item.active) *{color:var(--ink)!important}
+html body :is(.btn-red,.btn-blue,.btn-primary,.btn-save,.btn-save2):not(#_):not(#__){background:var(--lime)!important;color:var(--ink)!important;border:1px solid rgba(10,10,10,.12)!important;box-shadow:0 4px 14px rgba(141,186,18,.3)!important}
+html body :is(.btn-red,.btn-blue,.btn-primary,.btn-save,.btn-save2):not(#_):not(#__) *{color:var(--ink)!important}
+html body :is(.btn-outline,.btn-cancel,.btn-save-new){background:var(--glass-solid)!important;color:var(--ink)!important;border:1px solid var(--mist)!important;box-shadow:none!important}
+html body :is(input,select,textarea):focus{border-color:#6F8F0E!important;box-shadow:0 0 0 3px rgba(199,255,46,.55)!important}
+html body :is(a,button,input,select,textarea):focus-visible{outline:2px solid #6F8F0E;outline-offset:2px}
+html body :is(.modal-content,.modal-box,.popup-box){background:var(--glass-solid)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--edge)!important}
+html body .auth-card,html body .login-card,html body .register-card{background:var(--glass)!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--edge)!important;box-shadow:var(--lift)!important}
+@supports not (backdrop-filter:blur(1px)){:root{--glass:rgba(255,255,255,.94)}}
+@media (prefers-reduced-transparency:reduce){:root{--glass:#fff;--glass-solid:#fff}}
+@media print{html,body{background:#fff!important}}
+html body .app .sidebar .sb-item.active:not(#_),html body .app .sidebar .sb-item.active:not(#_) :is(span,i,.sb-txt){color:var(--ink)!important}
+html body .app .sidebar .sb-item.active:not(#_){background:var(--lime)!important}
+html:root body{--ui-accent:var(--ink)}
+html:root body .sw-bnav-item.active:not(#_),html:root body .sw-bnav-item.active:not(#_) :is(span,i){color:var(--ink)!important;background-color:transparent}
+html:root body .sw-bnav-item.active:not(#_){background:var(--lime)!important}

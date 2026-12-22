@@ -3,7 +3,7 @@
 @section('title', ($expense ? 'Edit Expense' : 'New Expense Voucher') . ' — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
         <i class="ph-bold ph-receipt" style="color: #ef4444;"></i>
         <span>{{ $expense ? 'Edit Expense Voucher #' . ($expense->expense_no ?? $expense->id) : 'Record New Expense' }}</span>
     </div>
@@ -16,7 +16,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -44,9 +44,9 @@
     /* ── MAIN CARD CONTAINER ──────────────────────────────────────── */
     .expense-card {
         background: #ffffff;
-        border: 1px solid rgba(226, 232, 240, 0.9);
+        border: 1px solid rgba(247,247,241,0.9);
         border-radius: 20px;
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+        box-shadow: 0 4px 20px -2px rgba(10,10,10,0.02), 0 2px 6px -1px rgba(10,10,10,0.01);
         padding: 28px 32px;
     }
     @media (max-width: 768px) {
@@ -62,7 +62,7 @@
         align-items: center;
         justify-content: space-between;
         padding-bottom: 20px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         margin-bottom: 22px;
         flex-wrap: wrap;
         gap: 12px;
@@ -71,13 +71,13 @@
     .exp-title-box h1 {
         font-size: 20px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.4px;
     }
     .exp-title-box p {
         font-size: 12.5px;
-        color: #64748b;
+        color: #5B626B;
         margin: 2px 0 0;
     }
 
@@ -88,9 +88,9 @@
         gap: 10px;
         font-size: 13px;
         font-weight: 700;
-        color: #334155;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        color: #5B626B;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         padding: 6px 14px;
         border-radius: 10px;
     }
@@ -110,7 +110,7 @@
         position: absolute;
         cursor: pointer;
         top: 0; left: 0; right: 0; bottom: 0;
-        background-color: #cbd5e1;
+        background-color: #C9D0D6;
         transition: .25s;
         border-radius: 22px;
     }
@@ -124,7 +124,7 @@
         background-color: white;
         transition: .25s;
         border-radius: 50%;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        box-shadow: 0 1px 3px rgba(10,10,10,0.09);
     }
     input:checked + .slider {
         background-color: #ef4444;
@@ -141,7 +141,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -150,10 +150,10 @@
         width: 100%;
         box-sizing: border-box;
         padding: 9px 13px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 9px;
         font-size: 13px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #ffffff;
         outline: none;
         transition: all 0.15s ease;
@@ -183,7 +183,7 @@
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
         margin-bottom: 16px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         background: #ffffff;
     }
@@ -194,19 +194,19 @@
         border-spacing: 0;
     }
     .exp-table th {
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 11px 12px;
         font-size: 11.5px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .exp-table td {
         padding: 10px 10px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         vertical-align: middle;
     }
     .exp-table tr:last-child td {
@@ -214,7 +214,7 @@
     }
 
     .btn-add-row {
-        background: #fef2f2;
+        background: #F7F7F1;
         border: 1px dashed #fca5a5;
         color: #dc2626;
         font-size: 12.5px;
@@ -229,7 +229,7 @@
         margin-bottom: 20px;
     }
     .btn-add-row:hover {
-        background: #fee2e2;
+        background: #F7F7F1;
         color: #b91c1c;
     }
 
@@ -241,16 +241,16 @@
         gap: 24px;
         font-size: 13px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         padding: 12px 18px;
-        background: #f8fafc;
+        background: #F7F7F1;
         border-radius: 10px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         margin-bottom: 24px;
         flex-wrap: wrap;
     }
     .exp-summary-strip span strong {
-        color: #0f172a;
+        color: #0A0A0A;
         font-weight: 800;
     }
 
@@ -260,7 +260,7 @@
         grid-template-columns: 1fr 1.2fr 1fr;
         gap: 24px;
         padding-top: 20px;
-        border-top: 1px solid #f1f5f9;
+        border-top: 1px solid #F7F7F1;
         margin-bottom: 24px;
     }
     @media (max-width: 900px) {
@@ -271,13 +271,13 @@
     }
 
     .exp-attach-btn {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 8px;
         padding: 8px 12px;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -287,13 +287,13 @@
         transition: background 0.15s ease;
     }
     .exp-attach-btn:hover {
-        background: #f1f5f9;
+        background: #F7F7F1;
     }
 
     /* Total Valuation Box */
     .exp-total-box {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         padding: 16px;
     }
@@ -305,7 +305,7 @@
         background: rgba(255, 255, 255, 0.95);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid #F7F7F1;
         padding: 14px 28px;
         margin: 28px -32px -28px;
         border-bottom-left-radius: 20px;
@@ -325,9 +325,9 @@
 
     .btn-action-cancel {
         padding: 10px 20px;
-        background: #f1f5f9;
-        color: #475569;
-        border: 1px solid #cbd5e1;
+        background: #F7F7F1;
+        color: #5B626B;
+        border: 1px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 700;
@@ -364,7 +364,7 @@
 
         {{-- Desktop Navigation Header --}}
         <div style="margin-bottom: 18px;">
-            <a href="{{ route('expenses-list') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
+            <a href="{{ route('expenses-list') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
                 <i class="ph-bold ph-arrow-left"></i> Back to Expenses
             </a>
         </div>
@@ -440,7 +440,7 @@
                             @if($existingItems)
                                 @foreach($existingItems as $idx => $item)
                                     <tr class="item-row">
-                                        <td class="row-num" style="font-size: 12.5px; font-weight: 700; color: #64748b; text-align: center;">{{ $idx + 1 }}</td>
+                                        <td class="row-num" style="font-size: 12.5px; font-weight: 700; color: #5B626B; text-align: center;">{{ $idx + 1 }}</td>
                                         <td>
                                             <input type="text" name="items[{{ $idx }}][item_name]" value="{{ $item->item_name }}" placeholder="e.g. Printer ink, Tea/coffee, Office rent" class="form-input-custom">
                                         </td>
@@ -475,10 +475,10 @@
                                                 <option value="GST@18%" {{ $item->tax_rate == 'GST@18%' ? 'selected' : '' }}>GST @ 18%</option>
                                                 <option value="GST@28%" {{ $item->tax_rate == 'GST@28%' ? 'selected' : '' }}>GST @ 28%</option>
                                             </select>
-                                            <div style="font-size: 11px; color: #64748b; margin-top: 4px;" class="tax-amount-label">₹0.00</div>
+                                            <div style="font-size: 11px; color: #5B626B; margin-top: 4px;" class="tax-amount-label">₹0.00</div>
                                             <input type="hidden" name="items[{{ $idx }}][tax_amount]" class="tax-amount-input" value="{{ $item->tax_amount }}">
                                         </td>
-                                        <td style="text-align: right; font-size: 13.5px; font-weight: 800; color: #0f172a;">
+                                        <td style="text-align: right; font-size: 13.5px; font-weight: 800; color: #0A0A0A;">
                                             <span class="row-amount-span">0.00</span>
                                             <input type="hidden" name="items[{{ $idx }}][row_amount]" class="row-amount-input" value="{{ $item->row_amount }}">
                                         </td>
@@ -492,7 +492,7 @@
                             @else
                                 @for($i = 0; $i < 2; $i++)
                                     <tr class="item-row">
-                                        <td class="row-num" style="font-size: 12.5px; font-weight: 700; color: #64748b; text-align: center;">{{ $i + 1 }}</td>
+                                        <td class="row-num" style="font-size: 12.5px; font-weight: 700; color: #5B626B; text-align: center;">{{ $i + 1 }}</td>
                                         <td>
                                             <input type="text" name="items[{{ $i }}][item_name]" placeholder="e.g. Office stationery, Taxi fare, Lunch" class="form-input-custom">
                                         </td>
@@ -527,10 +527,10 @@
                                                 <option value="GST@18%">GST @ 18%</option>
                                                 <option value="GST@28%">GST @ 28%</option>
                                             </select>
-                                            <div style="font-size: 11px; color: #64748b; margin-top: 4px;" class="tax-amount-label">₹0.00</div>
+                                            <div style="font-size: 11px; color: #5B626B; margin-top: 4px;" class="tax-amount-label">₹0.00</div>
                                             <input type="hidden" name="items[{{ $i }}][tax_amount]" class="tax-amount-input" value="0">
                                         </td>
-                                        <td style="text-align: right; font-size: 13.5px; font-weight: 800; color: #0f172a;">
+                                        <td style="text-align: right; font-size: 13.5px; font-weight: 800; color: #0A0A0A;">
                                             <span class="row-amount-span">0.00</span>
                                             <input type="hidden" name="items[{{ $i }}][row_amount]" class="row-amount-input" value="0">
                                         </td>
@@ -593,14 +593,14 @@
                     <div>
                         <div class="exp-total-box">
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-                                <label style="font-size: 13px; font-weight: 700; color: #475569; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                                <label style="font-size: 13px; font-weight: 700; color: #5B626B; display: flex; align-items: center; gap: 6px; cursor: pointer;">
                                     <input type="checkbox" id="roundOffCheck" onchange="calculateTotals()"> Round Off
                                 </label>
                                 <input type="number" step="0.01" name="round_off" id="roundOffInput" value="{{ old('round_off', $expense ? ($expense->round_off ?? '0.00') : '0.00') }}" class="form-input-custom" style="width: 100px; text-align: right;" oninput="calculateTotals()">
                             </div>
 
-                            <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 12px;">
-                                <label style="font-size: 15px; font-weight: 800; color: #0f172a;">Grand Total</label>
+                            <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #F7F7F1; padding-top: 12px;">
+                                <label style="font-size: 15px; font-weight: 800; color: #0A0A0A;">Grand Total</label>
                                 <div style="display: flex; align-items: center; gap: 4px;">
                                     <span style="font-weight: 800; color: #ef4444; font-size: 16px;">₹</span>
                                     <input type="number" step="0.01" name="total_amount" id="grandTotalInput" value="{{ old('total_amount', $expense ? $expense->total_amount : '0.00') }}" required class="form-input-custom" style="width: 140px; text-align: right; font-size: 16px; font-weight: 800; color: #ef4444;">
@@ -640,7 +640,7 @@ function addRow() {
     const tr = document.createElement('tr');
     tr.className = 'item-row';
     tr.innerHTML = `
-        <td class="row-num" style="font-size: 12.5px; font-weight: 700; color: #64748b; text-align: center;">${tbody.children.length + 1}</td>
+        <td class="row-num" style="font-size: 12.5px; font-weight: 700; color: #5B626B; text-align: center;">${tbody.children.length + 1}</td>
         <td>
             <input type="text" name="items[${rowIndex}][item_name]" placeholder="Item / expense description" class="form-input-custom">
         </td>
@@ -675,10 +675,10 @@ function addRow() {
                 <option value="GST@18%">GST @ 18%</option>
                 <option value="GST@28%">GST @ 28%</option>
             </select>
-            <div style="font-size: 11px; color: #64748b; margin-top: 4px;" class="tax-amount-label">₹0.00</div>
+            <div style="font-size: 11px; color: #5B626B; margin-top: 4px;" class="tax-amount-label">₹0.00</div>
             <input type="hidden" name="items[${rowIndex}][tax_amount]" class="tax-amount-input" value="0">
         </td>
-        <td style="text-align: right; font-size: 13.5px; font-weight: 800; color: #0f172a;">
+        <td style="text-align: right; font-size: 13.5px; font-weight: 800; color: #0A0A0A;">
             <span class="row-amount-span">0.00</span>
             <input type="hidden" name="items[${rowIndex}][row_amount]" class="row-amount-input" value="0">
         </td>

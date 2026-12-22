@@ -3,8 +3,8 @@
 @section('title', 'Day Book & Cash Flow — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-book-open" style="color: #8b5cf6;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-book-open" style="color: #C7FF2E;"></i>
         <span>Day Book &amp; Cash Flow</span>
     </div>
 @endsection
@@ -16,7 +16,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -47,13 +47,13 @@
         gap: 6px;
         font-size: 13px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-decoration: none;
         margin-bottom: 12px;
         transition: color 0.15s;
     }
     .desktop-back-nav:hover {
-        color: #8b5cf6;
+        color: #C7FF2E;
     }
 
     /* Date Controller Bar */
@@ -63,12 +63,12 @@
         justify-content: space-between;
         gap: 16px;
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 16px 20px;
         margin-bottom: 22px;
         flex-wrap: wrap;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
     }
     .day-nav-group {
         display: flex;
@@ -77,12 +77,12 @@
     }
     .day-nav-btn {
         padding: 8px 14px;
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #C9D0D6;
         border-radius: 9px;
         font-weight: 700;
         font-size: 13px;
         text-decoration: none;
-        color: #334155;
+        color: #5B626B;
         background: #ffffff;
         display: inline-flex;
         align-items: center;
@@ -90,23 +90,23 @@
         transition: all 0.15s;
     }
     .day-nav-btn:hover {
-        background: #f1f5f9;
-        border-color: #94a3b8;
-        color: #0f172a;
+        background: #F7F7F1;
+        border-color: #5B626B;
+        color: #0A0A0A;
     }
     .day-date-picker {
         padding: 8px 14px;
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #C9D0D6;
         border-radius: 9px;
         font-size: 14px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         outline: none;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
     .day-date-picker:focus {
-        border-color: #8b5cf6;
-        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
 
     /* KPI Pills */
@@ -128,9 +128,9 @@
     /* Section Cards */
     .rep-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02);
         margin-bottom: 22px;
         overflow: hidden;
     }
@@ -138,9 +138,9 @@
         padding: 16px 20px;
         font-size: 14.5px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #ffffff;
-        border-bottom: 1px solid #edf2f7;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -154,20 +154,20 @@
         font-size: 13.5px;
     }
     .rep-tbl th {
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 12px 18px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         font-size: 11.5px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .rep-tbl td {
         padding: 14px 18px;
-        border-bottom: 1px solid #f1f5f9;
-        color: #1e293b;
+        border-bottom: 1px solid #F7F7F1;
+        color: #0A0A0A;
         vertical-align: middle;
     }
     .rep-tbl tr:hover td {
@@ -203,17 +203,17 @@
                     <span>Sales:</span>
                     <strong style="color: #15803d; font-size: 13.5px;">₹{{ number_format($totalSales, 2) }}</strong>
                 </div>
-                <div class="kpi-pill" style="background: #fff1f2; border: 1px solid #fecdd3; color: #991b1b;">
+                <div class="kpi-pill" style="background: #F7F7F1; border: 1px solid #F7F7F1; color: #991b1b;">
                     <span>Purchases:</span>
                     <strong style="color: #e11d48; font-size: 13.5px;">₹{{ number_format($totalPurchases, 2) }}</strong>
                 </div>
-                <div class="kpi-pill" style="background: #fffbeb; border: 1px solid #fef3c7; color: #92400e;">
+                <div class="kpi-pill" style="background: #F7F7F1; border: 1px solid #fef3c7; color: #0A0A0A;">
                     <span>Expenses:</span>
-                    <strong style="color: #d97706; font-size: 13.5px;">₹{{ number_format($totalExpenses, 2) }}</strong>
+                    <strong style="color: #0A0A0A; font-size: 13.5px;">₹{{ number_format($totalExpenses, 2) }}</strong>
                 </div>
-                <div class="kpi-pill" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;">
+                <div class="kpi-pill" style="background: #EEFBC9; border: 1px solid #C9D0D6; color: #0A0A0A;">
                     <span>Net Inflow:</span>
-                    <strong style="color: #2563eb; font-size: 13.5px;">₹{{ number_format($totalIn, 2) }}</strong>
+                    <strong style="color: #0A0A0A; font-size: 13.5px;">₹{{ number_format($totalIn, 2) }}</strong>
                 </div>
             </div>
         </div>
@@ -258,10 +258,10 @@
                             <tbody>
                                 @foreach($rows as $r)
                                     <tr>
-                                        <td style="font-weight: 800; color: #0f172a;">{{ $r->{$refField} ?: ('#' . $r->id) }}</td>
-                                        <td style="color: #334155; font-weight: 600;">{{ $r->party?->party_name ?? ($r->category?->category_name ?? 'Cash / General') }}</td>
+                                        <td style="font-weight: 800; color: #0A0A0A;">{{ $r->{$refField} ?: ('#' . $r->id) }}</td>
+                                        <td style="color: #5B626B; font-weight: 600;">{{ $r->party?->party_name ?? ($r->category?->category_name ?? 'Cash / General') }}</td>
                                         <td>
-                                            <span style="background: #f1f5f9; color: #475569; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700;">
+                                            <span style="background: #F7F7F1; color: #5B626B; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700;">
                                                 {{ ucfirst($r->payment_type ?? 'Cash') }}
                                             </span>
                                         </td>
@@ -278,10 +278,10 @@
         @endforeach
 
         @if(!$hasAnyTransactions)
-            <div class="rep-card" style="padding: 60px 20px; text-align: center; color: #64748b;">
-                <i class="ph-duotone ph-book-open" style="font-size: 48px; color: #cbd5e1; display: block; margin-bottom: 12px;"></i>
-                <h3 style="margin: 0 0 6px 0; color: #0f172a; font-size: 17px; font-weight: 800;">No transactions recorded</h3>
-                <p style="margin: 0; font-size: 13.5px; color: #64748b;">There are no recorded sales, purchases, payments, or expenses on {{ \Carbon\Carbon::parse($date)->format('d M Y') }}.</p>
+            <div class="rep-card" style="padding: 60px 20px; text-align: center; color: #5B626B;">
+                <i class="ph-duotone ph-book-open" style="font-size: 48px; color: #C9D0D6; display: block; margin-bottom: 12px;"></i>
+                <h3 style="margin: 0 0 6px 0; color: #0A0A0A; font-size: 17px; font-weight: 800;">No transactions recorded</h3>
+                <p style="margin: 0; font-size: 13.5px; color: #5B626B;">There are no recorded sales, purchases, payments, or expenses on {{ \Carbon\Carbon::parse($date)->format('d M Y') }}.</p>
             </div>
         @endif
 

@@ -3,8 +3,8 @@
 @section('title', 'Backup & Restore — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph ph-database" style="color: #2563eb;"></i> Backup &amp; Restore
+    <div style="font-size: 18px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph ph-database" style="color: #0A0A0A;"></i> Backup &amp; Restore
     </div>
 @endsection
 
@@ -36,28 +36,28 @@
 
     .br-card {
         background: #fff;
-        border: 1px solid var(--border, #e2e8f0);
+        border: 1px solid var(--border, #F7F7F1);
         border-radius: 14px;
         padding: 26px;
         margin-bottom: 22px;
-        box-shadow: 0 2px 10px rgba(20, 40, 80, .04);
+        box-shadow: 0 2px 10px rgba(10,10,10,0.02);
         transition: box-shadow 0.2s;
     }
     .br-card:hover {
-        box-shadow: 0 4px 16px rgba(20, 40, 80, .07);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.04);
     }
     .br-card h2 {
         font-size: 16px;
         font-weight: 800;
         margin: 0 0 6px 0;
-        color: #0f172a;
+        color: #0A0A0A;
         display: flex;
         align-items: center;
         gap: 8px;
     }
     .br-card p {
         font-size: 13.5px;
-        color: var(--muted, #64748b);
+        color: var(--muted, #5B626B);
         line-height: 1.6;
         margin-bottom: 18px;
     }
@@ -77,9 +77,9 @@
         font-size: 22px;
         flex-shrink: 0;
     }
-    .br-icon.blue { background: #eaf1ff; color: #2563eb; }
-    .br-icon.green { background: #e8f9ee; color: #16a34a; }
-    .br-icon.orange { background: #fff4e6; color: #ea580c; }
+    .br-icon.blue { background: #EEFBC9; color: #0A0A0A; }
+    .br-icon.green { background: #F7F7F1; color: #16a34a; }
+    .br-icon.orange { background: #F7F7F1; color: #0A0A0A; }
     .br-icon.teal { background: #e6f9f5; color: #0d9488; }
 
     .br-file-input { display: none; }
@@ -87,30 +87,30 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: #f8fafc;
-        border: 1.5px dashed var(--border, #cbd5e1);
+        background: #F7F7F1;
+        border: 1.5px dashed var(--border, #C9D0D6);
         border-radius: 10px;
         padding: 12px 18px;
         font-size: 13px;
         font-weight: 600;
         cursor: pointer;
-        color: #334155;
+        color: #5B626B;
         transition: all 0.2s;
     }
     .br-file-label:hover {
-        border-color: #2563eb;
-        background: #f0f7ff;
-        color: #2563eb;
+        border-color: #8DBA12;
+        background: #EEFBC9;
+        color: #0A0A0A;
     }
-    .br-selected-file { font-size: 12.5px; color: var(--muted, #64748b); margin-top: 8px; }
+    .br-selected-file { font-size: 12.5px; color: var(--muted, #5B626B); margin-top: 8px; }
     .br-warning {
-        background: #fffbeb;
+        background: #F7F7F1;
         border: 1px solid #fef3c7;
         border-left: 4px solid #f59e0b;
         border-radius: 8px;
         padding: 12px 16px;
         font-size: 13px;
-        color: #92400e;
+        color: #0A0A0A;
         margin-top: 14px;
         line-height: 1.6;
     }
@@ -123,8 +123,8 @@
     .br-status.error { color: #dc2626; }
 
     .btn-blue {
-        background: #2563eb;
-        color: #fff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border: none;
         border-radius: 8px;
         padding: 10px 18px;
@@ -137,7 +137,7 @@
         transition: background 0.15s;
     }
     .btn-blue:hover:not(:disabled) {
-        background: #1d4ed8;
+        background: #C7FF2E;
     }
     .btn-blue:disabled {
         opacity: 0.6;
@@ -146,8 +146,8 @@
 
     .btn-outline {
         background: #fff;
-        color: #334155;
-        border: 1px solid var(--border, #cbd5e1);
+        color: #5B626B;
+        border: 1px solid var(--border, #C9D0D6);
         border-radius: 8px;
         padding: 9px 16px;
         font-size: 13px;
@@ -159,9 +159,9 @@
         transition: all 0.15s;
     }
     .btn-outline:hover:not(:disabled) {
-        border-color: #2563eb;
-        color: #2563eb;
-        background: #f8fafc;
+        border-color: #8DBA12;
+        color: #0A0A0A;
+        background: #F7F7F1;
     }
     .btn-outline:disabled {
         opacity: 0.5;
@@ -172,18 +172,18 @@
     .ab-toggle-row { display: flex; align-items: center; gap: 12px; }
     .ab-switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
     .ab-switch input { opacity: 0; width: 0; height: 0; }
-    .ab-slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; border-radius: 100px; transition: 0.2s; }
-    .ab-slider:before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
-    .ab-switch input:checked + .ab-slider { background: #2563eb; }
+    .ab-slider { position: absolute; cursor: pointer; inset: 0; background: #C9D0D6; border-radius: 100px; transition: 0.2s; }
+    .ab-slider:before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(10,10,10,0.09); }
+    .ab-switch input:checked + .ab-slider { background: #C7FF2E; }
     .ab-switch input:checked + .ab-slider:before { transform: translateX(20px); }
 
-    .ab-history-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; font-size: 13px; border-bottom: 1px solid var(--border, #e2e8f0); }
+    .ab-history-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; font-size: 13px; border-bottom: 1px solid var(--border, #F7F7F1); }
     .ab-history-row:last-child { border-bottom: none; }
-    .ab-history-row .ab-hist-date { font-weight: 600; color: #0f172a; }
-    .ab-history-row .ab-hist-size { color: #64748b; }
+    .ab-history-row .ab-hist-date { font-weight: 600; color: #0A0A0A; }
+    .ab-history-row .ab-hist-size { color: #5B626B; }
     .ab-history-row .ab-hist-failed { color: #dc2626; font-weight: 600; }
-    .ab-history-empty { padding: 18px; text-align: center; color: var(--muted, #64748b); font-size: 13px; }
-    .ab-hist-download { color: #2563eb; font-weight: 700; text-decoration: none; font-size: 12.5px; display: inline-flex; align-items: center; gap: 4px; }
+    .ab-history-empty { padding: 18px; text-align: center; color: var(--muted, #5B626B); font-size: 13px; }
+    .ab-hist-download { color: #0A0A0A; font-weight: 700; text-decoration: none; font-size: 12.5px; display: inline-flex; align-items: center; gap: 4px; }
     .ab-hist-download:hover { text-decoration: underline; }
 
     @media screen and (max-width: 768px) {
@@ -208,7 +208,7 @@
                     <h2>Automatic Backup</h2>
                     <p>Successworks automatically saves a snapshot of <strong>{{ $currentCompany->company_name ?? 'this company' }}</strong>'s data on its own — no manual download needed. The last 14 automatic backups are preserved safely so you can restore or download any point in time.</p>
 
-                    <div id="autoBackupLoading" style="font-size: 13px; color: var(--muted, #64748b);">
+                    <div id="autoBackupLoading" style="font-size: 13px; color: var(--muted, #5B626B);">
                         <i class="ph ph-spinner ph-spin"></i> Loading auto-backup settings…
                     </div>
 
@@ -218,12 +218,12 @@
                                 <input type="checkbox" id="abEnabledToggle" onchange="abSaveSettings()">
                                 <span class="ab-slider"></span>
                             </label>
-                            <span id="abEnabledLabel" style="font-weight: 700; font-size: 13.5px; color: #0f172a;">Auto-backup is on</span>
+                            <span id="abEnabledLabel" style="font-weight: 700; font-size: 13.5px; color: #0A0A0A;">Auto-backup is on</span>
                         </div>
 
                         <div style="margin-top: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                            <span style="font-size: 13px; color: var(--muted, #64748b); font-weight: 500;">Frequency:</span>
-                            <select id="abFrequencySelect" onchange="abSaveSettings()" style="padding: 7px 12px; border: 1px solid var(--border, #cbd5e1); border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; outline: none;">
+                            <span style="font-size: 13px; color: var(--muted, #5B626B); font-weight: 500;">Frequency:</span>
+                            <select id="abFrequencySelect" onchange="abSaveSettings()" style="padding: 7px 12px; border: 1px solid var(--border, #C9D0D6); border-radius: 8px; font-size: 13px; font-weight: 600; color: #0A0A0A; outline: none;">
                                 <option value="daily">Daily</option>
                                 <option value="weekly">Weekly</option>
                             </select>
@@ -232,14 +232,14 @@
                             </button>
                         </div>
 
-                        <div id="abLastRun" style="font-size: 12.5px; color: var(--muted, #64748b); margin-top: 12px;"></div>
+                        <div id="abLastRun" style="font-size: 12.5px; color: var(--muted, #5B626B); margin-top: 12px;"></div>
                         <div id="abRunStatus" style="font-size: 13px; font-weight: 600; margin-top: 8px;"></div>
 
                         <div style="margin-top: 20px;">
-                            <div style="font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                            <div style="font-size: 13px; font-weight: 700; color: #0A0A0A; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
                                 <i class="ph ph-clock-counter-clockwise"></i> Recent Automatic Backups
                             </div>
-                            <div id="abHistoryList" style="border: 1px solid var(--border, #e2e8f0); border-radius: 10px; overflow: hidden; background: #fff;"></div>
+                            <div id="abHistoryList" style="border: 1px solid var(--border, #F7F7F1); border-radius: 10px; overflow: hidden; background: #fff;"></div>
                         </div>
                     </div>
                 </div>
@@ -321,7 +321,7 @@
         <!-- CARD 5: IMPORT ITEMS FROM EXCEL -->
         <div class="br-card">
             <div class="br-row">
-                <div class="br-icon" style="background: #eef2ff; color: #4f46e5;">
+                <div class="br-icon" style="background: #EEFBC9; color: #0A0A0A;">
                     <i class="ph ph-file-xls"></i>
                 </div>
                 <div style="flex: 1; min-width: 240px;">
@@ -551,27 +551,27 @@ function previewVyaparBackup(){
                 return;
             }
 
-            let html = `<div style="background:#f8fafc;border:1px solid var(--border,#e2e8f0);border-radius:10px;padding:18px;">`;
-            html += `<div style="font-size:13.5px;margin-bottom:14px;color:#0f172a;"><strong>${data.party_count}</strong> parties and <strong>${data.item_count}</strong> items detected in this file.</div>`;
-            html += `<div style="font-size:13px;font-weight:700;color:#0f172a;margin-bottom:10px;">Select which company firm to import:</div>`;
+            let html = `<div style="background:#F7F7F1;border:1px solid var(--border,#F7F7F1);border-radius:10px;padding:18px;">`;
+            html += `<div style="font-size:13.5px;margin-bottom:14px;color:#0A0A0A;"><strong>${data.party_count}</strong> parties and <strong>${data.item_count}</strong> items detected in this file.</div>`;
+            html += `<div style="font-size:13px;font-weight:700;color:#0A0A0A;margin-bottom:10px;">Select which company firm to import:</div>`;
 
             data.firms.forEach((firm, idx) => {
-                html += `<label style="display:block;background:#fff;border:1.5px solid var(--border,#cbd5e1);border-radius:10px;padding:14px;margin-bottom:10px;cursor:pointer;">`;
+                html += `<label style="display:block;background:#fff;border:1.5px solid var(--border,#C9D0D6);border-radius:10px;padding:14px;margin-bottom:10px;cursor:pointer;">`;
                 html += `<div style="display:flex;align-items:center;gap:10px;">`;
                 html += `<input type="radio" name="vyaparFirmChoice" value="${firm.firm_id}" data-firm-name="${escapeHtml(firm.firm_name)}" ${idx===0 ? 'checked' : ''} style="transform:scale(1.2);">`;
-                html += `<strong style="font-size:14px;color:#0f172a;">🏢 ${escapeHtml(firm.firm_name)}</strong> <span style="font-size:12px;color:var(--muted,#64748b);">— ${firm.total_txns} transactions</span>`;
+                html += `<strong style="font-size:14px;color:#0A0A0A;">🏢 ${escapeHtml(firm.firm_name)}</strong> <span style="font-size:12px;color:var(--muted,#5B626B);">— ${firm.total_txns} transactions</span>`;
                 html += `</div>`;
                 html += `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;margin-left:26px;">`;
                 firm.breakdown.forEach(b => {
-                    html += `<span style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:3px 8px;font-size:11.5px;color:#334155;">${escapeHtml(b.label)}: <strong>${b.count}</strong></span>`;
+                    html += `<span style="background:#F7F7F1;border:1px solid #F7F7F1;border-radius:6px;padding:3px 8px;font-size:11.5px;color:#5B626B;">${escapeHtml(b.label)}: <strong>${b.count}</strong></span>`;
                 });
                 html += `</div></label>`;
             });
 
             html += `</div>`;
             html += `<div style="margin-top:14px;">`;
-            html += `<label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;color:#0f172a;">New company name (optional):</label>`;
-            html += `<input type="text" id="vyaparCompanyNameInput" placeholder="Leave blank to use the Vyapar firm name" style="width:100%;max-width:380px;padding:9px 14px;border:1px solid var(--border,#cbd5e1);border-radius:8px;font-size:13px;outline:none;">`;
+            html += `<label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;color:#0A0A0A;">New company name (optional):</label>`;
+            html += `<input type="text" id="vyaparCompanyNameInput" placeholder="Leave blank to use the Vyapar firm name" style="width:100%;max-width:380px;padding:9px 14px;border:1px solid var(--border,#C9D0D6);border-radius:8px;font-size:13px;outline:none;">`;
             html += `</div>`;
             html += `<button type="button" class="btn-blue" style="margin-top:14px;" id="vyaparImportBtn" onclick="runVyaparImport()"><i class="ph ph-check"></i> Import Selected Company</button>`;
             html += `<div class="br-warning" style="margin-top:12px;">⚠️ <strong>Scope:</strong> Imports Parties, Items, Sales, and Purchases as a brand new company. Your current company data remains untouched.</div>`;
@@ -695,19 +695,19 @@ function previewItemsExcel(){
 
             itemsExcelParsedRows = data.rows;
 
-            let html = `<div style="font-size:13.5px;margin-bottom:12px;color:#0f172a;"><strong>${data.count}</strong> item(s) detected. Review sample rows below:</div>`;
-            html += `<div style="max-height:260px;overflow-y:auto;border:1px solid var(--border,#cbd5e1);border-radius:10px;margin-bottom:14px;background:#fff;">`;
+            let html = `<div style="font-size:13.5px;margin-bottom:12px;color:#0A0A0A;"><strong>${data.count}</strong> item(s) detected. Review sample rows below:</div>`;
+            html += `<div style="max-height:260px;overflow-y:auto;border:1px solid var(--border,#C9D0D6);border-radius:10px;margin-bottom:14px;background:#fff;">`;
             html += `<table style="width:100%;border-collapse:collapse;font-size:12.5px;">`;
-            html += `<thead><tr style="background:#f8fafc;position:sticky;top:0;border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:10px 12px;color:#475569;">Item Name</th><th style="text-align:left;padding:10px 12px;color:#475569;">HSN</th><th style="text-align:left;padding:10px 12px;color:#475569;">Unit</th><th style="text-align:left;padding:10px 12px;color:#475569;">Tax</th><th style="text-align:left;padding:10px 12px;color:#475569;">Sale Price</th></tr></thead><tbody>`;
+            html += `<thead><tr style="background:#F7F7F1;position:sticky;top:0;border-bottom:1px solid #F7F7F1;"><th style="text-align:left;padding:10px 12px;color:#5B626B;">Item Name</th><th style="text-align:left;padding:10px 12px;color:#5B626B;">HSN</th><th style="text-align:left;padding:10px 12px;color:#5B626B;">Unit</th><th style="text-align:left;padding:10px 12px;color:#5B626B;">Tax</th><th style="text-align:left;padding:10px 12px;color:#5B626B;">Sale Price</th></tr></thead><tbody>`;
             data.rows.slice(0, 20).forEach(row => {
-                html += `<tr style="border-top:1px solid var(--border,#e2e8f0);"><td style="padding:9px 12px;font-weight:600;color:#0f172a;">${escapeHtml(row.item_name)}</td><td style="padding:9px 12px;color:#64748b;">${escapeHtml(row.hsn_code)}</td><td style="padding:9px 12px;color:#64748b;">${escapeHtml(row.unit)}</td><td style="padding:9px 12px;color:#64748b;">${escapeHtml(row.tax_rate)}</td><td style="padding:9px 12px;font-weight:600;color:#0f172a;">₹${row.sale_price}</td></tr>`;
+                html += `<tr style="border-top:1px solid var(--border,#F7F7F1);"><td style="padding:9px 12px;font-weight:600;color:#0A0A0A;">${escapeHtml(row.item_name)}</td><td style="padding:9px 12px;color:#5B626B;">${escapeHtml(row.hsn_code)}</td><td style="padding:9px 12px;color:#5B626B;">${escapeHtml(row.unit)}</td><td style="padding:9px 12px;color:#5B626B;">${escapeHtml(row.tax_rate)}</td><td style="padding:9px 12px;font-weight:600;color:#0A0A0A;">₹${row.sale_price}</td></tr>`;
             });
             html += `</tbody></table></div>`;
             if (data.count > 20) {
-                html += `<div style="font-size:12px;color:var(--muted,#64748b);margin-bottom:12px;">…and ${data.count - 20} more items.</div>`;
+                html += `<div style="font-size:12px;color:var(--muted,#5B626B);margin-bottom:12px;">…and ${data.count - 20} more items.</div>`;
             }
 
-            html += `<label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#0f172a;margin-bottom:14px;cursor:pointer;"><input type="checkbox" id="itemsSkipExisting" checked style="transform:scale(1.2);"> Skip items that already exist in current company (matched by name)</label>`;
+            html += `<label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#0A0A0A;margin-bottom:14px;cursor:pointer;"><input type="checkbox" id="itemsSkipExisting" checked style="transform:scale(1.2);"> Skip items that already exist in current company (matched by name)</label>`;
             html += `<button type="button" class="btn-blue" id="itemsExcelConfirmBtn" onclick="confirmItemsImport()"><i class="ph ph-plus-circle"></i> Confirm Import — Add ${data.count} Items</button>`;
             html += `<div id="itemsExcelConfirmStatus" class="br-status" style="margin-top:10px;"></div>`;
 

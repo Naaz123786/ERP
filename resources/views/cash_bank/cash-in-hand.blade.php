@@ -3,7 +3,7 @@
 @section('title', 'Cash In Hand — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
         <i class="ph-bold ph-money" style="color: #16a34a;"></i>
         <span>Cash In Hand Management</span>
     </div>
@@ -22,7 +22,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -59,7 +59,7 @@
     .cash-top-strip h1 {
         font-size: 22px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.5px;
     }
@@ -84,10 +84,10 @@
 
     .cash-kpi-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 18px 20px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
         display: flex;
         align-items: center;
         gap: 14px;
@@ -103,20 +103,20 @@
         flex-shrink: 0;
     }
     .cash-kpi-icon.green { background: #dcfce7; color: #16a34a; }
-    .cash-kpi-icon.red { background: #fee2e2; color: #dc2626; }
-    .cash-kpi-icon.blue { background: #e0f2fe; color: #0284c7; }
-    .cash-kpi-icon.amber { background: #fef3c7; color: #d97706; }
+    .cash-kpi-icon.red { background: #F7F7F1; color: #dc2626; }
+    .cash-kpi-icon.blue { background: #EEFBC9; color: #0A0A0A; }
+    .cash-kpi-icon.amber { background: #fef3c7; color: #0A0A0A; }
 
     .cash-kpi-val {
         font-size: 19px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         line-height: 1.2;
     }
     .cash-kpi-lbl {
         font-size: 11.5px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.4px;
         margin-top: 3px;
@@ -125,7 +125,7 @@
     /* Toolbar & Search */
     .cash-toolbar {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px 14px 0 0;
         padding: 14px 20px;
         display: flex;
@@ -143,17 +143,17 @@
         left: 12px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 16px;
     }
     .cash-search-input {
         width: 100%;
         padding: 8px 12px 8px 36px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 9px;
         font-size: 13px;
         outline: none;
-        background: #f8fafc;
+        background: #F7F7F1;
         box-sizing: border-box;
     }
     .cash-search-input:focus {
@@ -183,11 +183,11 @@
     /* Table Container Card */
     .cash-table-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-top: none;
         border-radius: 0 0 14px 14px;
         overflow: hidden;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02);
         margin-bottom: 24px;
     }
 
@@ -197,21 +197,21 @@
         border-spacing: 0;
     }
     .cash-desktop-table th {
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 12px 18px;
         font-size: 11.5px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .cash-desktop-table td {
         padding: 13px 18px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         font-size: 13px;
-        color: #1e293b;
+        color: #0A0A0A;
         vertical-align: middle;
     }
     .cash-desktop-table tr:hover td {
@@ -233,7 +233,7 @@
         color: #15803d;
     }
     .badge-cash-type.outflow {
-        background: #fee2e2;
+        background: #F7F7F1;
         color: #b91c1c;
     }
 
@@ -265,10 +265,10 @@
         }
         .mob-cash-card {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #F7F7F1;
             border-radius: 14px;
             padding: 14px 16px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 1px 3px rgba(10,10,10,0.02);
         }
         .mob-cash-card-top {
             display: flex;
@@ -279,14 +279,14 @@
         .mob-cash-title {
             font-size: 14px;
             font-weight: 800;
-            color: #0f172a;
+            color: #0A0A0A;
         }
         .mob-cash-meta {
             display: flex;
             align-items: center;
             justify-content: space-between;
             font-size: 12px;
-            color: #64748b;
+            color: #5B626B;
             margin-top: 6px;
         }
 
@@ -314,7 +314,7 @@
     .modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.55);
+        background: rgba(10,10,10,0.55);
         backdrop-filter: blur(5px);
         display: flex;
         align-items: center;
@@ -335,11 +335,11 @@
         width: 100%;
         max-width: 460px;
         overflow: hidden;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 25px 50px -12px rgba(10,10,10,0.15);
     }
     .modal-hdr {
         padding: 18px 22px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -348,13 +348,13 @@
         margin: 0;
         font-size: 17px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .modal-hdr button {
         background: none;
         border: none;
         font-size: 22px;
-        color: #94a3b8;
+        color: #5B626B;
         cursor: pointer;
     }
     .modal-bdy {
@@ -367,7 +367,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -376,10 +376,10 @@
         width: 100%;
         box-sizing: border-box;
         padding: 10px 14px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 9px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #fff;
         outline: none;
         transition: border-color 0.15s ease;
@@ -398,9 +398,9 @@
     .type-segment-btn {
         padding: 10px 14px;
         border-radius: 10px;
-        border: 1.5px solid #e2e8f0;
-        background: #f8fafc;
-        color: #475569;
+        border: 1.5px solid #F7F7F1;
+        background: #F7F7F1;
+        color: #5B626B;
         font-size: 13px;
         font-weight: 800;
         cursor: pointer;
@@ -417,14 +417,14 @@
     }
     .type-segment-btn.active.reduce {
         border-color: #dc2626;
-        background: #fee2e2;
+        background: #F7F7F1;
         color: #b91c1c;
     }
 
     .modal-ftr {
         padding: 16px 22px;
-        background: #fafafa;
-        border-top: 1px solid #f1f5f9;
+        background: #F7F7F1;
+        border-top: 1px solid #F7F7F1;
         display: flex;
         justify-content: flex-end;
         gap: 10px;
@@ -432,11 +432,11 @@
     .btn-modal-cancel {
         padding: 9px 18px;
         background: #fff;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         cursor: pointer;
     }
     .btn-modal-save {
@@ -467,7 +467,7 @@
         {{-- Top Navigation Header --}}
         <div class="cash-top-strip">
             <div>
-                <a href="{{ route('cash-bank') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
+                <a href="{{ route('cash-bank') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
                     <i class="ph-bold ph-arrow-left"></i> Cash &amp; Bank Hub
                 </a>
                 <h1>
@@ -505,7 +505,7 @@
                     <i class="ph-bold ph-arrow-down-left"></i>
                 </div>
                 <div>
-                    <div class="cash-kpi-val" style="color: #0369a1;">
+                    <div class="cash-kpi-val" style="color: #0A0A0A;">
                         ₹{{ number_format($totalInflow ?? 0, 2) }}
                     </div>
                     <div class="cash-kpi-lbl">Total Cash Inflow</div>
@@ -539,7 +539,7 @@
 
         {{-- Transactions Toolbar --}}
         <div class="cash-toolbar">
-            <div style="font-size: 15px; font-weight: 800; color: #0f172a;">
+            <div style="font-size: 15px; font-weight: 800; color: #0A0A0A;">
                 Cash Register Transactions
             </div>
             <div class="cash-search-box">
@@ -574,10 +574,10 @@
                                         {{ $t['type'] }}
                                     </span>
                                 </td>
-                                <td style="font-weight: 700; color: #0f172a;">
+                                <td style="font-weight: 700; color: #0A0A0A;">
                                     {{ $t['name'] }}
                                 </td>
-                                <td style="color: #64748b; font-weight: 600;">
+                                <td style="color: #5B626B; font-weight: 600;">
                                     {{ \Carbon\Carbon::parse($t['date'])->format('d M Y') }}
                                 </td>
                                 <td style="text-align: right; font-weight: 800; color: {{ $isInflow ? '#15803d' : '#b91c1c' }}; font-size: 14px;">
@@ -586,7 +586,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" style="text-align: center; padding: 50px 20px; color: #94a3b8;">
+                                <td colspan="4" style="text-align: center; padding: 50px 20px; color: #5B626B;">
                                     <i class="ph-bold ph-wallet" style="font-size: 36px; display: block; margin-bottom: 8px;"></i>
                                     No cash transactions recorded yet. Click "Adjust Cash" to record an opening or manual float.
                                 </td>
@@ -617,7 +617,7 @@
                         </div>
                     </div>
                 @empty
-                    <div style="padding: 40px 20px; text-align: center; color: #94a3b8; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0;">
+                    <div style="padding: 40px 20px; text-align: center; color: #5B626B; background: #fff; border-radius: 12px; border: 1px solid #F7F7F1;">
                         No cash transactions recorded yet.
                     </div>
                 @endforelse
@@ -658,7 +658,7 @@
                 <div class="form-group">
                     <label class="form-label">Adjustment Amount (₹) <span style="color: #ef4444;">*</span></label>
                     <input type="number" step="0.01" name="amount" required placeholder="0.00" class="form-input-custom" autofocus>
-                    <div style="font-size: 11.5px; color: #64748b; margin-top: 5px; font-weight: 600;">
+                    <div style="font-size: 11.5px; color: #5B626B; margin-top: 5px; font-weight: 600;">
                         Current Till Balance: ₹{{ number_format($netCash ?? 0, 2) }}
                     </div>
                 </div>

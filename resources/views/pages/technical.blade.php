@@ -4,8 +4,8 @@
     @section('title', 'Technical Support — Successworks')
 
     @section('topbar-title')
-        <div style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 10px;">
-            <i class="ph ph-headset" style="color: #2563eb;"></i> Technical Support
+        <div style="font-size: 18px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 10px;">
+            <i class="ph ph-headset" style="color: #0A0A0A;"></i> Technical Support
         </div>
     @endsection
 
@@ -30,10 +30,10 @@
 
         .tech-main-card {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #F7F7F1;
             border-radius: 16px;
             padding: 28px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 4px 16px rgba(10,10,10,0.02);
         }
 
         .tech-profile-header {
@@ -47,8 +47,8 @@
             width: 54px;
             height: 54px;
             border-radius: 50%;
-            background: #e0f2fe;
-            color: #2563eb;
+            background: #EEFBC9;
+            color: #0A0A0A;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -59,21 +59,21 @@
         .tech-name {
             font-size: 20px;
             font-weight: 800;
-            color: #0f172a;
+            color: #0A0A0A;
             margin: 0;
             line-height: 1.2;
         }
 
         .tech-role {
             font-size: 13.5px;
-            color: #64748b;
+            color: #5B626B;
             font-weight: 600;
             margin-top: 3px;
         }
 
         .tech-divider {
             border: none;
-            border-top: 1px dashed #e2e8f0;
+            border-top: 1px dashed #F7F7F1;
             margin: 24px 0;
         }
 
@@ -95,7 +95,7 @@
         }
         .tech-channel-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 12px rgba(10,10,10,0.03);
         }
 
         .tech-channel-card.whatsapp {
@@ -111,7 +111,7 @@
         }
 
         .tech-channel-card.email {
-            background: #fef2f2;
+            background: #F7F7F1;
             border: 1px solid #fecaca;
         }
         .tech-channel-card.email .icon {
@@ -132,14 +132,14 @@
         .tech-channel-val {
             font-size: 15px;
             font-weight: 800;
-            color: #0f172a;
+            color: #0A0A0A;
             margin-top: 2px;
             word-break: break-all;
         }
 
         .tech-remote-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: #F7F7F1;
+            border: 1px solid #F7F7F1;
             border-radius: 14px;
             padding: 22px;
         }
@@ -147,7 +147,7 @@
         .tech-remote-hd {
             font-size: 12.5px;
             font-weight: 800;
-            color: #334155;
+            color: #5B626B;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             display: flex;
@@ -158,7 +158,7 @@
 
         .tech-remote-desc {
             font-size: 13.5px;
-            color: #64748b;
+            color: #5B626B;
             line-height: 1.5;
             margin-bottom: 18px;
         }
@@ -187,16 +187,16 @@
             color: #dc2626;
         }
         .btn-remote-anydesk:hover {
-            background: #fef2f2;
+            background: #F7F7F1;
         }
 
         .btn-remote-teamviewer {
             background: #ffffff;
-            border: 1.5px solid #2563eb;
-            color: #2563eb;
+            border: 1.5px solid #8DBA12;
+            color: #0A0A0A;
         }
         .btn-remote-teamviewer:hover {
-            background: #eff6ff;
+            background: #EEFBC9;
         }
 
         @media (max-width: 640px) {
@@ -276,24 +276,24 @@
         <link href="{{ asset('theme.css') }}" rel="stylesheet">
         <link href="{{ asset('app-layout.css') }}" rel="stylesheet">
         <style>
-            body { background: #f8fafc; margin: 0; padding: 40px 16px; font-family: 'Plus Jakarta Sans', sans-serif; }
-            .tech-public-wrap { max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
+            body { background: #F7F7F1; margin: 0; padding: 40px 16px; font-family: 'Plus Jakarta Sans', sans-serif; }
+            .tech-public-wrap { max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid #F7F7F1; border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(10,10,10,0.02); }
         </style>
     </head>
     <body>
         <div class="tech-public-wrap">
             <div style="margin-bottom: 16px;">
-                <a href="{{ auth()->check() ? url('dashboard') : url('login') }}" onclick="if(document.referrer && document.referrer.indexOf(window.location.host) !== -1 && document.referrer !== window.location.href){ history.back(); return false; }" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:10px; background:#f1f5f9; color:#475569; text-decoration:none; font-weight:700; font-size:13px;" title="Back">
+                <a href="{{ auth()->check() ? url('dashboard') : url('login') }}" onclick="if(document.referrer && document.referrer.indexOf(window.location.host) !== -1 && document.referrer !== window.location.href){ history.back(); return false; }" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:10px; background:#F7F7F1; color:#5B626B; text-decoration:none; font-weight:700; font-size:13px;" title="Back">
                     <i class="ph-bold ph-arrow-left"></i> Back
                 </a>
             </div>
             <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px;">
-                <div style="width: 48px; height: 48px; border-radius: 50%; background: #e0f2fe; color: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 24px;">
+                <div style="width: 48px; height: 48px; border-radius: 50%; background: #EEFBC9; color: #0A0A0A; display: flex; align-items: center; justify-content: center; font-size: 24px;">
                     <i class="ph ph-user"></i>
                 </div>
                 <div>
-                    <h1 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0;">Technical Support Engineer</h1>
-                    <div style="font-size: 13px; color: #64748b; font-weight: 600;">System Specialist (Dummy)</div>
+                    <h1 style="font-size: 18px; font-weight: 800; color: #0A0A0A; margin: 0;">Technical Support Engineer</h1>
+                    <div style="font-size: 13px; color: #5B626B; font-weight: 600;">System Specialist (Dummy)</div>
                 </div>
             </div>
 
@@ -302,25 +302,25 @@
                     <i class="ph-fill ph-whatsapp-logo" style="color: #16a34a; font-size: 24px;"></i>
                     <div>
                         <div style="font-size: 11px; font-weight: 800; color: #16a34a; text-transform: uppercase;">WHATSAPP / PHONE</div>
-                        <div style="font-size: 14.5px; font-weight: 800; color: #0f172a;">+91 9876543211</div>
+                        <div style="font-size: 14.5px; font-weight: 800; color: #0A0A0A;">+91 9876543211</div>
                     </div>
                 </a>
 
-                <a href="mailto:tech-support@example.com" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; text-decoration: none;">
+                <a href="mailto:tech-support@example.com" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: #F7F7F1; border: 1px solid #fecaca; border-radius: 10px; text-decoration: none;">
                     <i class="ph ph-envelope" style="color: #dc2626; font-size: 24px;"></i>
                     <div>
                         <div style="font-size: 11px; font-weight: 800; color: #dc2626; text-transform: uppercase;">EMAIL SUPPORT</div>
-                        <div style="font-size: 14.5px; font-weight: 800; color: #0f172a;">tech-support@example.com</div>
+                        <div style="font-size: 14.5px; font-weight: 800; color: #0A0A0A;">tech-support@example.com</div>
                     </div>
                 </a>
             </div>
 
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px;">
-                <div style="font-size: 12px; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 6px;">REMOTE ASSISTANCE</div>
-                <div style="font-size: 13px; color: #64748b; margin-bottom: 14px;">For direct system troubleshooting, please download a remote desktop tool on your computer:</div>
+            <div style="background: #F7F7F1; border: 1px solid #F7F7F1; border-radius: 12px; padding: 18px;">
+                <div style="font-size: 12px; font-weight: 800; color: #5B626B; text-transform: uppercase; margin-bottom: 6px;">REMOTE ASSISTANCE</div>
+                <div style="font-size: 13px; color: #5B626B; margin-bottom: 14px;">For direct system troubleshooting, please download a remote desktop tool on your computer:</div>
                 <div style="display: flex; gap: 12px;">
                     <a href="https://anydesk.com/en/downloads" target="_blank" style="flex: 1; text-align: center; padding: 10px; border: 1.5px solid #ef4444; color: #dc2626; border-radius: 8px; font-weight: 700; text-decoration: none;">AnyDesk</a>
-                    <a href="https://www.teamviewer.com/en/download/" target="_blank" style="flex: 1; text-align: center; padding: 10px; border: 1.5px solid #2563eb; color: #2563eb; border-radius: 8px; font-weight: 700; text-decoration: none;">TeamViewer</a>
+                    <a href="https://www.teamviewer.com/en/download/" target="_blank" style="flex: 1; text-align: center; padding: 10px; border: 1.5px solid #8DBA12; color: #0A0A0A; border-radius: 8px; font-weight: 700; text-decoration: none;">TeamViewer</a>
                 </div>
             </div>
         </div>

@@ -8,9 +8,9 @@
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-        body { background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
-        .device-card { background: #1e293b; border: 1px solid #334155; border-radius: 20px; width: 100%; max-width: 420px; padding: 28px 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); text-align: center; }
-        .pulse-circle { width: 80px; height: 80px; border-radius: 50%; background: rgba(37, 99, 235, 0.2); border: 2px solid #3b82f6; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 36px; color: #60a5fa; transition: all 0.3s; }
+        body { background: #0A0A0A; color: #F7F7F1; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        .device-card { background: #0A0A0A; border: 1px solid #5B626B; border-radius: 20px; width: 100%; max-width: 420px; padding: 28px 24px; box-shadow: 0 25px 50px -12px rgba(10,10,10,0.30); text-align: center; }
+        .pulse-circle { width: 80px; height: 80px; border-radius: 50%; background: rgba(199,255,46,0.2); border: 2px solid #8DBA12; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 36px; color: #C7FF2E; transition: all 0.3s; }
         .pulse-circle.active { background: rgba(22, 163, 74, 0.2); border-color: #22c55e; color: #4ade80; animation: pulse 2s infinite; }
         @keyframes pulse {
             0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
@@ -22,9 +22,9 @@
         .btn-start:hover { background: #16a34a; }
         .btn-stop { background: #ef4444; color: #fff; }
         .btn-stop:hover { background: #dc2626; }
-        .stat-box { background: #0f172a; border-radius: 10px; padding: 12px; margin-top: 14px; text-align: left; }
-        .stat-label { font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700; }
-        .stat-val { font-size: 14px; color: #f8fafc; font-family: monospace; font-weight: 600; margin-top: 2px; }
+        .stat-box { background: #0A0A0A; border-radius: 10px; padding: 12px; margin-top: 14px; text-align: left; }
+        .stat-label { font-size: 11px; color: #5B626B; text-transform: uppercase; font-weight: 700; }
+        .stat-val { font-size: 14px; color: #F7F7F1; font-family: monospace; font-weight: 600; margin-top: 2px; }
     </style>
 </head>
 <body>
@@ -37,7 +37,7 @@
     @if(!$salesman)
         <h2 style="font-size: 18px; margin-bottom: 16px;">Select Field Agent</h2>
         <form method="GET" action="{{ route('salesman-device') }}">
-            <select name="id" onchange="this.form.submit()" style="width: 100%; padding: 12px; border-radius: 8px; background: #0f172a; color: #fff; border: 1px solid #475569; font-size: 14px; font-weight: 600; margin-bottom: 16px;">
+            <select name="id" onchange="this.form.submit()" style="width: 100%; padding: 12px; border-radius: 8px; background: #0A0A0A; color: #fff; border: 1px solid #5B626B; font-size: 14px; font-weight: 600; margin-bottom: 16px;">
                 <option value="">-- Choose Salesman --</option>
                 @foreach($allSalesmen as $sm)
                     <option value="{{ $sm->id }}">{{ $sm->name }} ({{ $sm->phone ?: 'No Phone' }})</option>
@@ -50,11 +50,11 @@
         </div>
 
         <h1 style="font-size: 22px; font-weight: 800; margin-bottom: 4px;">{{ $salesman->name }}</h1>
-        <p style="font-size: 13px; color: #94a3b8; margin-bottom: 18px;">
+        <p style="font-size: 13px; color: #5B626B; margin-bottom: 18px;">
             Phone: {{ $salesman->phone ?: 'N/A' }} &bull; PIN: {{ $salesman->pin_code ?: 'N/A' }}
         </p>
 
-        <div id="statusBadge" style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; background: #334155; color: #cbd5e1;">
+        <div id="statusBadge" style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; background: #5B626B; color: #C9D0D6;">
             GPS OFF
         </div>
 
@@ -72,12 +72,12 @@
             <i class="ph ph-play"></i> Start Broadcasting GPS
         </button>
 
-        <div style="margin-top: 18px; font-size: 11.5px; color: #64748b;">
+        <div style="margin-top: 18px; font-size: 11.5px; color: #5B626B;">
             Keep this screen open in your mobile browser while in the field. Location is transmitted every 30 seconds.
         </div>
 
         <div style="margin-top: 16px;">
-            <a href="{{ route('salesmen-master') }}" style="color: #60a5fa; text-decoration: none; font-size: 12px; font-weight: 600;">
+            <a href="{{ route('salesmen-master') }}" style="color: #C7FF2E; text-decoration: none; font-size: 12px; font-weight: 600;">
                 &larr; Back to Admin Portal
             </a>
         </div>

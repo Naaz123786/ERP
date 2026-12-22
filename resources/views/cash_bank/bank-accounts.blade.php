@@ -3,8 +3,8 @@
 @section('title', 'Bank Accounts — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-bank" style="color: #2563eb;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-bank" style="color: #0A0A0A;"></i>
         <span>Bank Accounts &amp; Payment Types</span>
     </div>
 @endsection
@@ -23,7 +23,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -60,7 +60,7 @@
     .bank-header-strip h1 {
         font-size: 22px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.5px;
     }
@@ -80,10 +80,10 @@
     }
     .bank-kpi-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 18px 20px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
         display: flex;
         align-items: center;
         gap: 14px;
@@ -98,9 +98,9 @@
         font-size: 22px;
         flex-shrink: 0;
     }
-    .bank-kpi-icon.blue { background: #eff6ff; color: #2563eb; }
+    .bank-kpi-icon.blue { background: #EEFBC9; color: #0A0A0A; }
     .bank-kpi-icon.green { background: #f0fdf4; color: #16a34a; }
-    .bank-kpi-icon.purple { background: #f3e8ff; color: #7c3aed; }
+    .bank-kpi-icon.purple { background: #EEFBC9; color: #0A0A0A; }
 
     /* Account Neo-Bank Cards Grid */
     .acct-grid {
@@ -117,20 +117,20 @@
     }
 
     .acct-card {
-        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-        border: 1.5px solid #e2e8f0;
+        background: linear-gradient(135deg, #ffffff 0%, #F7F7F1 100%);
+        border: 1.5px solid #F7F7F1;
         border-radius: 16px;
         padding: 22px 24px;
         cursor: pointer;
         transition: all 0.2s ease;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02);
         position: relative;
         overflow: hidden;
     }
     .acct-card:hover {
-        border-color: #2563eb;
+        border-color: #8DBA12;
         transform: translateY(-2px);
-        box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
+        box-shadow: 0 10px 24px rgba(10,10,10,0.06);
     }
     .acct-card.is-primary-card {
         border-color: #fde047;
@@ -152,8 +152,8 @@
         width: 42px;
         height: 42px;
         border-radius: 10px;
-        background: #eff6ff;
-        color: #2563eb;
+        background: #EEFBC9;
+        color: #0A0A0A;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -162,11 +162,11 @@
     .acct-name {
         font-weight: 800;
         font-size: 15px;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .acct-holder {
         font-size: 11.5px;
-        color: #64748b;
+        color: #5B626B;
         margin-top: 1px;
     }
 
@@ -176,14 +176,14 @@
     .acct-bal-lbl {
         font-size: 11px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
     .acct-bal {
         font-size: 24px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin-top: 2px;
     }
 
@@ -192,7 +192,7 @@
         align-items: center;
         justify-content: space-between;
         padding-top: 14px;
-        border-top: 1px dashed #e2e8f0;
+        border-top: 1px dashed #F7F7F1;
         flex-wrap: wrap;
         gap: 8px;
     }
@@ -200,7 +200,7 @@
         font-family: monospace;
         font-size: 12.5px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         letter-spacing: 1px;
     }
 
@@ -235,18 +235,18 @@
         align-items: center;
         gap: 6px;
         padding: 8px 18px;
-        background: #2563eb;
-        color: #ffffff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border: none;
         border-radius: 8px;
         font-size: 13px;
         font-weight: 800;
         cursor: pointer;
-        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.15);
         transition: all 0.15s ease;
     }
     .btn-topbar-add:hover {
-        background: #1d4ed8;
+        background: #C7FF2E;
     }
 
     /* Empty Hero State */
@@ -254,14 +254,14 @@
         text-align: center;
         padding: 50px 20px;
         background: #ffffff;
-        border: 1.5px dashed #cbd5e1;
+        border: 1.5px dashed #C9D0D6;
         border-radius: 18px;
     }
     .bank-hero-icon {
         width: 68px;
         height: 68px;
-        background: #eff6ff;
-        color: #2563eb;
+        background: #EEFBC9;
+        color: #0A0A0A;
         border-radius: 16px;
         display: inline-flex;
         align-items: center;
@@ -272,12 +272,12 @@
     .bank-hero-title {
         font-size: 20px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0 0 6px 0;
     }
     .bank-hero-sub {
         font-size: 13px;
-        color: #64748b;
+        color: #5B626B;
         max-width: 500px;
         margin: 0 auto 24px;
         line-height: 1.5;
@@ -297,20 +297,20 @@
         }
     }
     .bank-feature-card {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         padding: 18px;
     }
     .bank-feature-title {
         font-size: 13px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin-bottom: 4px;
     }
     .bank-feature-sub {
         font-size: 12px;
-        color: #64748b;
+        color: #5B626B;
         line-height: 1.4;
     }
 
@@ -329,10 +329,10 @@
             width: 54px;
             height: 54px;
             border-radius: 28px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: #ffffff;
+            background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+            color: #0A0A0A;
             font-size: 24px;
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+            box-shadow: 0 6px 20px rgba(10,10,10,0.24);
             border: none;
             cursor: pointer;
             z-index: 99;
@@ -343,7 +343,7 @@
     .modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.55);
+        background: rgba(10,10,10,0.55);
         backdrop-filter: blur(5px);
         display: flex;
         align-items: center;
@@ -364,14 +364,14 @@
         width: 100%;
         max-width: 580px;
         overflow: hidden;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 25px 50px -12px rgba(10,10,10,0.15);
         max-height: 92vh;
         display: flex;
         flex-direction: column;
     }
     .modal-hdr {
         padding: 18px 24px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -380,13 +380,13 @@
         margin: 0;
         font-size: 17px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .modal-hdr button {
         background: none;
         border: none;
         font-size: 22px;
-        color: #94a3b8;
+        color: #5B626B;
         cursor: pointer;
     }
     .modal-bdy {
@@ -402,7 +402,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -411,17 +411,17 @@
         width: 100%;
         box-sizing: border-box;
         padding: 10px 14px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 9px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #fff;
         outline: none;
         transition: border-color 0.15s ease;
     }
     .form-input:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
     .input-wrap {
         position: relative;
@@ -445,7 +445,7 @@
     }
     .form-group.invalid .form-input {
         border-color: #f87171 !important;
-        background-color: #fef2f2 !important;
+        background-color: #F7F7F1 !important;
     }
     .form-group.valid .form-input {
         border-color: #4ade80 !important;
@@ -462,8 +462,8 @@
     }
 
     .req-details-box {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         padding: 16px;
         margin-bottom: 16px;
@@ -471,14 +471,14 @@
     .req-box-title {
         font-size: 11px;
         font-weight: 800;
-        color: #475569;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         margin-bottom: 12px;
     }
     .upi-box {
         background: #fff;
-        border: 1.5px dashed #cbd5e1;
+        border: 1.5px dashed #C9D0D6;
         border-radius: 12px;
         padding: 16px;
         margin-bottom: 16px;
@@ -489,21 +489,21 @@
     .qr-preview-box {
         width: 96px;
         height: 96px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 10px;
-        background: #fafafa;
+        background: #F7F7F1;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 11px;
-        color: #94a3b8;
+        color: #5B626B;
         font-weight: 600;
         flex-shrink: 0;
         text-align: center;
         padding: 4px;
     }
     .primary-banner {
-        background: #fffbeb;
+        background: #F7F7F1;
         border: 1px solid #fef08a;
         border-radius: 12px;
         padding: 12px 16px;
@@ -511,8 +511,8 @@
     }
     .modal-ftr {
         padding: 16px 24px;
-        background: #fafafa;
-        border-top: 1px solid #f1f5f9;
+        background: #F7F7F1;
+        border-top: 1px solid #F7F7F1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -520,23 +520,23 @@
     .btn-modal-cancel {
         padding: 9px 18px;
         background: #fff;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         cursor: pointer;
     }
     .btn-modal-save {
         padding: 9px 24px;
-        background: #2563eb;
-        color: #fff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border: none;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 800;
         cursor: pointer;
-        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.15);
     }
 </style>
 @endpush
@@ -555,7 +555,7 @@
         {{-- Top Navigation Header --}}
         <div class="bank-header-strip">
             <div>
-                <a href="{{ route('cash-bank') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
+                <a href="{{ route('cash-bank') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
                     <i class="ph-bold ph-arrow-left"></i> Cash &amp; Bank Hub
                 </a>
                 <h1>
@@ -584,8 +584,8 @@
                         <i class="ph-bold ph-bank"></i>
                     </div>
                     <div>
-                        <div style="font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Bank Balance</div>
-                        <div style="font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 2px;">
+                        <div style="font-size: 11.5px; font-weight: 700; color: #5B626B; text-transform: uppercase;">Total Bank Balance</div>
+                        <div style="font-size: 20px; font-weight: 800; color: #0A0A0A; margin-top: 2px;">
                             ₹{{ number_format($totalBankBalance, 2) }}
                         </div>
                     </div>
@@ -596,8 +596,8 @@
                         <i class="ph-bold ph-credit-card"></i>
                     </div>
                     <div>
-                        <div style="font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase;">Configured Accounts</div>
-                        <div style="font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 2px;">
+                        <div style="font-size: 11.5px; font-weight: 700; color: #5B626B; text-transform: uppercase;">Configured Accounts</div>
+                        <div style="font-size: 20px; font-weight: 800; color: #0A0A0A; margin-top: 2px;">
                             {{ $accounts->count() }} Accounts
                         </div>
                     </div>
@@ -608,8 +608,8 @@
                         <i class="ph-bold ph-star"></i>
                     </div>
                     <div>
-                        <div style="font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase;">Primary Invoice Account</div>
-                        <div style="font-size: 16px; font-weight: 800; color: #0f172a; margin-top: 2px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
+                        <div style="font-size: 11.5px; font-weight: 700; color: #5B626B; text-transform: uppercase;">Primary Invoice Account</div>
+                        <div style="font-size: 16px; font-weight: 800; color: #0A0A0A; margin-top: 2px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
                             {{ $primaryAccount ? $primaryAccount->type_name : 'None Selected' }}
                         </div>
                     </div>
@@ -631,7 +631,7 @@
                                 </div>
                             </div>
                             <div>
-                                <i class="ph-bold ph-pencil-simple" style="color: #94a3b8; font-size: 16px;"></i>
+                                <i class="ph-bold ph-pencil-simple" style="color: #5B626B; font-size: 16px;"></i>
                             </div>
                         </div>
 
@@ -681,7 +681,7 @@
                 <div class="bank-feature-grid">
                     <div class="bank-feature-card">
                         <div class="bank-feature-title">
-                            <i class="ph-bold ph-printer" style="color: #2563eb;"></i> Bank Details on Invoices
+                            <i class="ph-bold ph-printer" style="color: #0A0A0A;"></i> Bank Details on Invoices
                         </div>
                         <div class="bank-feature-sub">Print account details & IFSC directly on invoices for instant NEFT/RTGS/IMPS payments.</div>
                     </div>
@@ -693,7 +693,7 @@
                     </div>
                     <div class="bank-feature-card">
                         <div class="bank-feature-title">
-                            <i class="ph-bold ph-qr-code" style="color: #7c3aed;"></i> Dynamic UPI QR Code
+                            <i class="ph-bold ph-qr-code" style="color: #0A0A0A;"></i> Dynamic UPI QR Code
                         </div>
                         <div class="bank-feature-sub">Print UPI dynamic QR codes on bills so clients can simply scan and pay via PhonePe, GPay, or Paytm.</div>
                     </div>
@@ -771,10 +771,10 @@
                             <label class="form-label">UPI ID / VPA (Optional)</label>
                             <input type="text" name="upi_id" id="modalUpiId" placeholder="e.g. company@okhdfcbank" class="form-input" oninput="updateQrPreview()">
                         </div>
-                        <div style="font-size: 11px; color: #64748b; line-height: 1.4;">
+                        <div style="font-size: 11px; color: #5B626B; line-height: 1.4;">
                             Enter UPI ID to auto-generate a scannable payment QR code on invoices.
                         </div>
-                        <div class="qr-status waiting" id="qrStatus" style="font-size: 11.5px; font-weight: 700; margin-top: 6px; color: #64748b;">Enter UPI ID to generate</div>
+                        <div class="qr-status waiting" id="qrStatus" style="font-size: 11.5px; font-weight: 700; margin-top: 6px; color: #5B626B;">Enter UPI ID to generate</div>
                     </div>
                     <div class="qr-preview-box" id="qrPreviewBox">
                         No QR yet
@@ -787,7 +787,7 @@
                         <input type="checkbox" name="is_primary" id="modalIsPrimary" value="1" style="margin-top: 3px;">
                         <div>
                             ⭐ Set as Primary Account
-                            <div style="font-size: 11.5px; font-weight: 500; color: #b45309;">QR code and bank details of this account will print on invoices.</div>
+                            <div style="font-size: 11.5px; font-weight: 500; color: #0A0A0A;">QR code and bank details of this account will print on invoices.</div>
                         </div>
                     </label>
                 </div>

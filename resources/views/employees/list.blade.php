@@ -3,8 +3,8 @@
 @section('title', 'Employees Directory — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-users" style="color: #2563eb;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-users" style="color: #0A0A0A;"></i>
         <span>Employees &amp; Staff</span>
     </div>
 @endsection
@@ -22,7 +22,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -59,7 +59,7 @@
     .emp-top-strip h1 {
         font-size: 22px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.5px;
     }
@@ -69,17 +69,17 @@
         align-items: center;
         gap: 6px;
         padding: 8px 18px;
-        background: #2563eb;
-        color: #ffffff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border-radius: 8px;
         font-size: 13px;
         font-weight: 800;
         text-decoration: none;
-        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.15);
         transition: all 0.15s ease;
     }
     .btn-topbar-add:hover {
-        background: #1d4ed8;
+        background: #C7FF2E;
     }
 
     /* KPI Summary Row */
@@ -102,10 +102,10 @@
 
     .emp-kpi-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 18px 20px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
         display: flex;
         align-items: center;
         gap: 14px;
@@ -120,21 +120,21 @@
         font-size: 22px;
         flex-shrink: 0;
     }
-    .emp-kpi-icon.blue { background: #eff6ff; color: #2563eb; }
+    .emp-kpi-icon.blue { background: #EEFBC9; color: #0A0A0A; }
     .emp-kpi-icon.green { background: #dcfce7; color: #16a34a; }
-    .emp-kpi-icon.purple { background: #f3e8ff; color: #7c3aed; }
-    .emp-kpi-icon.amber { background: #fef3c7; color: #d97706; }
+    .emp-kpi-icon.purple { background: #EEFBC9; color: #0A0A0A; }
+    .emp-kpi-icon.amber { background: #fef3c7; color: #0A0A0A; }
 
     .emp-kpi-val {
         font-size: 20px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         line-height: 1.2;
     }
     .emp-kpi-lbl {
         font-size: 11.5px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.4px;
         margin-top: 3px;
@@ -143,7 +143,7 @@
     /* Filter & Search Toolbar */
     .emp-toolbar {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px 14px 0 0;
         padding: 14px 20px;
         display: flex;
@@ -162,14 +162,14 @@
         font-size: 12px;
         font-weight: 700;
         border: 1px solid transparent;
-        background: #f1f5f9;
-        color: #475569;
+        background: #F7F7F1;
+        color: #5B626B;
         cursor: pointer;
         transition: all 0.15s ease;
     }
     .emp-tab-btn.active {
-        background: #2563eb;
-        color: #ffffff;
+        background: #C7FF2E;
+        color: #0A0A0A;
     }
 
     .emp-search-box {
@@ -181,32 +181,32 @@
         left: 12px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 16px;
     }
     .emp-search-input {
         width: 100%;
         padding: 8px 12px 8px 36px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 9px;
         font-size: 13px;
         outline: none;
-        background: #f8fafc;
+        background: #F7F7F1;
         box-sizing: border-box;
     }
     .emp-search-input:focus {
-        border-color: #2563eb;
+        border-color: #8DBA12;
         background: #fff;
     }
 
     /* Main Table Container Card */
     .emp-table-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-top: none;
         border-radius: 0 0 14px 14px;
         overflow: hidden;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02);
         margin-bottom: 24px;
     }
 
@@ -216,21 +216,21 @@
         border-spacing: 0;
     }
     .emp-desktop-table th {
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 12px 18px;
         font-size: 11.5px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .emp-desktop-table td {
         padding: 13px 18px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         font-size: 13px;
-        color: #1e293b;
+        color: #0A0A0A;
         vertical-align: middle;
     }
     .emp-desktop-table tr:hover td {
@@ -242,8 +242,8 @@
         width: 36px;
         height: 36px;
         border-radius: 10px;
-        background: #eff6ff;
-        color: #2563eb;
+        background: #EEFBC9;
+        color: #0A0A0A;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -262,7 +262,7 @@
         font-weight: 800;
     }
     .badge-emp-status.active { background: #dcfce7; color: #15803d; }
-    .badge-emp-status.inactive { background: #f1f5f9; color: #64748b; }
+    .badge-emp-status.inactive { background: #F7F7F1; color: #5B626B; }
 
     /* ── MOBILE ADAPTATIONS ────────────────────────────────────────── */
     .mob-emp-list {
@@ -295,10 +295,10 @@
         }
         .mob-emp-card {
             background: #ffffff;
-            border: 1.5px solid #e2e8f0;
+            border: 1.5px solid #F7F7F1;
             border-radius: 14px;
             padding: 16px;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 2px 6px rgba(10,10,10,0.02);
             text-decoration: none;
             color: inherit;
             display: block;
@@ -312,11 +312,11 @@
         .mob-emp-title {
             font-size: 15px;
             font-weight: 800;
-            color: #0f172a;
+            color: #0A0A0A;
         }
         .mob-emp-desig {
             font-size: 12px;
-            color: #64748b;
+            color: #5B626B;
             font-weight: 600;
             margin-top: 1px;
         }
@@ -325,10 +325,10 @@
             align-items: center;
             justify-content: space-between;
             font-size: 12px;
-            color: #64748b;
+            color: #5B626B;
             margin-top: 10px;
             padding-top: 10px;
-            border-top: 1px dashed #f1f5f9;
+            border-top: 1px dashed #F7F7F1;
         }
 
         .mobile-fab-btn {
@@ -341,10 +341,10 @@
             width: 54px;
             height: 54px;
             border-radius: 28px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: #ffffff;
+            background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+            color: #0A0A0A;
             font-size: 24px;
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+            box-shadow: 0 6px 20px rgba(10,10,10,0.24);
             text-decoration: none;
             z-index: 99;
         }
@@ -366,17 +366,17 @@
         {{-- Top Navigation Header --}}
         <div class="emp-top-strip">
             <div>
-                <a href="{{ route('module.hub', 'staff') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
+                <a href="{{ route('module.hub', 'staff') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
                     <i class="ph-bold ph-arrow-left"></i> Staff &amp; Payroll Hub
                 </a>
                 <h1>Employees Directory</h1>
             </div>
 
             <div style="display: flex; align-items: center; gap: 10px;">
-                <a href="{{ route('attendance') }}" style="padding: 8px 14px; background: #fff; color: #475569; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                <a href="{{ route('attendance') }}" style="padding: 8px 14px; background: #fff; color: #5B626B; border: 1px solid #C9D0D6; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
                     <i class="ph-bold ph-calendar-check"></i> Attendance
                 </a>
-                <a href="{{ route('salary-list') }}" style="padding: 8px 14px; background: #fff; color: #475569; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                <a href="{{ route('salary-list') }}" style="padding: 8px 14px; background: #fff; color: #5B626B; border: 1px solid #C9D0D6; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
                     <i class="ph-bold ph-wallet"></i> Payroll
                 </a>
                 <a href="{{ route('employee-new') }}" class="btn-topbar-add">
@@ -419,7 +419,7 @@
                     <i class="ph-bold ph-currency-inr"></i>
                 </div>
                 <div>
-                    <div class="emp-kpi-val" style="color: #6d28d9;">₹{{ number_format($monthlyWageBill, 0) }}</div>
+                    <div class="emp-kpi-val" style="color: #0A0A0A;">₹{{ number_format($monthlyWageBill, 0) }}</div>
                     <div class="emp-kpi-lbl">Monthly Wage Liability</div>
                 </div>
             </div>
@@ -475,31 +475,31 @@
                                     $initials = collect(explode(' ', $e->employee_name))->map(fn($w) => strtoupper(substr($w, 0, 1)))->take(2)->join('');
                                 @endphp
                                 <tr class="emp-data-row" data-status="{{ $e->status }}" onclick="location.href='{{ route('employee-new') }}?id={{ $e->id }}'" style="cursor: pointer;">
-                                    <td style="color: #94a3b8; font-weight: 700;">{{ $idx + 1 }}</td>
+                                    <td style="color: #5B626B; font-weight: 700;">{{ $idx + 1 }}</td>
                                     <td>
                                         <div style="display: flex; align-items: center; gap: 10px;">
                                             <div class="emp-avatar">{{ $initials ?: 'EM' }}</div>
-                                            <div style="font-weight: 800; color: #0f172a;">{{ $e->employee_name }}</div>
+                                            <div style="font-weight: 800; color: #0A0A0A;">{{ $e->employee_name }}</div>
                                         </div>
                                     </td>
-                                    <td style="color: #475569; font-weight: 600;">
+                                    <td style="color: #5B626B; font-weight: 600;">
                                         {{ $e->phone_number ?: '—' }}
                                     </td>
-                                    <td style="color: #334155; font-weight: 600;">
+                                    <td style="color: #5B626B; font-weight: 600;">
                                         {{ $e->designation ?: 'Staff Member' }}
                                     </td>
                                     <td>
-                                        <span style="font-size: 11.5px; font-weight: 700; color: #475569; background: #f1f5f9; padding: 3px 8px; border-radius: 6px;">
+                                        <span style="font-size: 11.5px; font-weight: 700; color: #5B626B; background: #F7F7F1; padding: 3px 8px; border-radius: 6px;">
                                             {{ $e->salary_type }}
                                         </span>
                                     </td>
-                                    <td style="text-align: right; font-weight: 800; color: #0f172a; font-size: 14px;">
+                                    <td style="text-align: right; font-weight: 800; color: #0A0A0A; font-size: 14px;">
                                         ₹{{ number_format($e->salary_type === 'Monthly' ? ($e->monthly_salary ?? 0) : ($e->daily_wage ?? 0), 2) }}
-                                        <span style="font-size: 11px; font-weight: 600; color: #64748b;">
+                                        <span style="font-size: 11px; font-weight: 600; color: #5B626B;">
                                             {{ $e->salary_type === 'Daily' ? '/day' : '/mo' }}
                                         </span>
                                     </td>
-                                    <td style="text-align: center; color: #64748b; font-weight: 600;">
+                                    <td style="text-align: center; color: #5B626B; font-weight: 600;">
                                         {{ $e->joining_date ? \Carbon\Carbon::parse($e->joining_date)->format('d M Y') : '—' }}
                                     </td>
                                     <td style="text-align: center;">
@@ -508,7 +508,7 @@
                                         </span>
                                     </td>
                                     <td style="text-align: center;">
-                                        <a href="{{ route('employee-new') }}?id={{ $e->id }}" style="color: #2563eb; font-size: 16px; text-decoration: none;" title="Edit Employee">
+                                        <a href="{{ route('employee-new') }}?id={{ $e->id }}" style="color: #0A0A0A; font-size: 16px; text-decoration: none;" title="Edit Employee">
                                             <i class="ph-bold ph-pencil-simple"></i>
                                         </a>
                                     </td>
@@ -544,9 +544,9 @@
                                     @endif
                                     <span>Joined: {{ $e->joining_date ? \Carbon\Carbon::parse($e->joining_date)->format('d M Y') : '—' }}</span>
                                 </div>
-                                <div style="font-weight: 800; color: #0f172a; font-size: 13.5px;">
+                                <div style="font-weight: 800; color: #0A0A0A; font-size: 13.5px;">
                                     ₹{{ number_format($e->salary_type === 'Monthly' ? ($e->monthly_salary ?? 0) : ($e->daily_wage ?? 0), 0) }}
-                                    <span style="font-size: 10.5px; color: #64748b;">{{ $e->salary_type === 'Daily' ? '/d' : '/m' }}</span>
+                                    <span style="font-size: 10.5px; color: #5B626B;">{{ $e->salary_type === 'Daily' ? '/d' : '/m' }}</span>
                                 </div>
                             </div>
                         </a>
@@ -554,10 +554,10 @@
                 </div>
             @else
                 {{-- Empty State --}}
-                <div style="text-align: center; padding: 60px 20px; color: #94a3b8;">
-                    <i class="ph-bold ph-users" style="font-size: 40px; display: block; margin-bottom: 12px; color: #cbd5e1;"></i>
-                    <h2 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 4px 0;">No employees added yet</h2>
-                    <p style="font-size: 13px; color: #64748b; margin: 0 0 20px 0;">Add your first employee to start recording daily attendance, advances, and payroll wages.</p>
+                <div style="text-align: center; padding: 60px 20px; color: #5B626B;">
+                    <i class="ph-bold ph-users" style="font-size: 40px; display: block; margin-bottom: 12px; color: #C9D0D6;"></i>
+                    <h2 style="font-size: 18px; font-weight: 800; color: #0A0A0A; margin: 0 0 4px 0;">No employees added yet</h2>
+                    <p style="font-size: 13px; color: #5B626B; margin: 0 0 20px 0;">Add your first employee to start recording daily attendance, advances, and payroll wages.</p>
                     <a href="{{ route('employee-new') }}" class="btn-topbar-add">
                         <i class="ph-bold ph-user-plus"></i> Add First Employee
                     </a>

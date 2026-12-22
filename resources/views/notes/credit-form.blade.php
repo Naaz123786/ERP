@@ -3,8 +3,8 @@
 @section('title', 'Credit Note > New — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph ph-arrow-u-up-left" style="color: #2563eb;"></i> Credit Note &gt; {{ $note ? 'Edit' : 'New' }}
+    <div style="font-size: 18px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph ph-arrow-u-up-left" style="color: #0A0A0A;"></i> Credit Note &gt; {{ $note ? 'Edit' : 'New' }}
     </div>
 @endsection
 
@@ -36,16 +36,16 @@
 
     .cn-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 16px;
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 4px 20px rgba(10,10,10,0.02);
         padding: 24px;
     }
 
     .cn-label {
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         display: block;
     }
@@ -54,21 +54,21 @@
         width: 100%;
         box-sizing: border-box;
         padding: 9px 12px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #ffffff;
         outline: none;
         transition: all 0.15s ease;
     }
     .cn-input:focus, .cn-select:focus, .cn-textarea:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.06);
     }
 
     .cn-tbl-wrap {
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         overflow: hidden;
         margin-bottom: 12px;
@@ -79,19 +79,19 @@
         font-size: 13px;
     }
     .cn-tbl th {
-        background: #f8fafc;
-        color: #475569;
+        background: #F7F7F1;
+        color: #5B626B;
         font-size: 11px;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         padding: 12px 10px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .cn-tbl td {
         padding: 10px 8px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         vertical-align: top;
     }
 
@@ -101,18 +101,18 @@
         gap: 6px;
         padding: 8px 16px;
         border-radius: 8px;
-        border: 1px solid #e2e8f0;
-        background: #f8fafc;
-        color: #334155;
+        border: 1px solid #F7F7F1;
+        background: #F7F7F1;
+        color: #5B626B;
         font-size: 12.5px;
         font-weight: 700;
         cursor: pointer;
         transition: all 0.15s ease;
     }
     .btn-badge:hover {
-        background: #eff6ff;
-        border-color: #93c5fd;
-        color: #2563eb;
+        background: #EEFBC9;
+        border-color: #8DBA12;
+        color: #0A0A0A;
     }
 
     .action-bottom-bar {
@@ -122,7 +122,7 @@
         gap: 12px;
         margin-top: 24px;
         padding-top: 20px;
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid #F7F7F1;
     }
 
     @media (max-width: 768px) {
@@ -141,22 +141,22 @@
         <!-- Top Breadcrumb & Action Row -->
         <div class="header-flex-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px;">
             <div style="display: flex; align-items: center; gap: 12px;">
-                <h1 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0;">
+                <h1 style="font-size: 20px; font-weight: 800; color: #0A0A0A; margin: 0;">
                     Credit Note (Sales Return) &gt; {{ $note ? 'Edit' : 'New' }}
                 </h1>
-                <a href="{{ route('dashboard') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #475569; text-decoration: none; font-size: 12.5px; font-weight: 700;">
+                <a href="{{ route('dashboard') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #ffffff; border: 1px solid #C9D0D6; border-radius: 8px; color: #5B626B; text-decoration: none; font-size: 12.5px; font-weight: 700;">
                     <i class="ph ph-arrow-left"></i> Dashboard
                 </a>
             </div>
             <div>
-                <a href="{{ route('credit-notes-list') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #0f172a; text-decoration: none; font-size: 13px; font-weight: 700;">
+                <a href="{{ route('credit-notes-list') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: #ffffff; border: 1px solid #C9D0D6; border-radius: 8px; color: #0A0A0A; text-decoration: none; font-size: 13px; font-weight: 700;">
                     <i class="ph ph-arrow-left"></i> Back to List
                 </a>
             </div>
         </div>
 
         @if($errors->any())
-            <div style="background: #fef2f2; border: 1px solid #fca5a5; color: #dc2626; padding: 12px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 600; margin-bottom: 16px;">
+            <div style="background: #F7F7F1; border: 1px solid #fca5a5; color: #dc2626; padding: 12px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 600; margin-bottom: 16px;">
                 <ul style="margin: 0; padding-left: 20px;">
                     @foreach($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -173,8 +173,8 @@
                 @endif
 
                 <!-- Credit Note Sub-header -->
-                <div style="margin-bottom: 18px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">
-                    <h3 style="font-size: 16px; font-weight: 800; color: #0f172a; margin: 0;">
+                <div style="margin-bottom: 18px; border-bottom: 1px solid #F7F7F1; padding-bottom: 12px;">
+                    <h3 style="font-size: 16px; font-weight: 800; color: #0A0A0A; margin: 0;">
                         Credit Note #{{ $note ? $note->id : 2 }}
                     </h3>
                 </div>
@@ -204,7 +204,7 @@
                     <div style="display: flex; flex-direction: column; gap: 10px;">
                         <div style="display: flex; align-items: center; justify-content: space-between;">
                             <label class="cn-label" style="margin: 0;">Return No.</label>
-                            <input type="text" name="return_no" value="{{ $note ? $note->return_no : '2' }}" required class="cn-input" style="width: 180px; font-weight: 800; color: #0f172a; text-align: right;">
+                            <input type="text" name="return_no" value="{{ $note ? $note->return_no : '2' }}" required class="cn-input" style="width: 180px; font-weight: 800; color: #0A0A0A; text-align: right;">
                         </div>
                         <div style="display: flex; align-items: center; justify-content: space-between;">
                             <label class="cn-label" style="margin: 0;">Invoice Number</label>
@@ -253,7 +253,7 @@
                             @if($note && $note->items->isNotEmpty())
                                 @foreach($note->items as $idx => $it)
                                     <tr class="item-row">
-                                        <td style="text-align: center; font-weight: 700; color: #64748b; padding-top: 14px;" class="row-num">{{ $idx + 1 }}</td>
+                                        <td style="text-align: center; font-weight: 700; color: #5B626B; padding-top: 14px;" class="row-num">{{ $idx + 1 }}</td>
                                         <td>
                                             <input type="text" name="item_name[]" value="{{ $it->item_name }}" placeholder="Item name" required class="cn-input">
                                         </td>
@@ -275,7 +275,7 @@
                                         <td>
                                             <input type="number" step="0.01" name="price_per_unit[]" value="{{ $it->price_per_unit }}" oninput="recalc()" required class="cn-input">
                                             <div style="font-size: 10.5px; margin-top: 4px;">
-                                                <a href="javascript:void(0)" onclick="toggleTaxType(this)" style="color: #2563eb; text-decoration: none; font-weight: 600;">Without Tax</a>
+                                                <a href="javascript:void(0)" onclick="toggleTaxType(this)" style="color: #0A0A0A; text-decoration: none; font-weight: 600;">Without Tax</a>
                                                 <input type="hidden" name="tax_type[]" value="without_tax">
                                             </div>
                                         </td>
@@ -291,7 +291,7 @@
                                                 <option value="28" {{ $it->tax_rate == 28 ? 'selected' : '' }}>28%</option>
                                             </select>
                                         </td>
-                                        <td style="text-align: right; font-weight: 800; color: #0f172a; padding-top: 14px;">
+                                        <td style="text-align: right; font-weight: 800; color: #0A0A0A; padding-top: 14px;">
                                             <span class="row-amt">{{ number_format($it->row_amount, 2) }}</span>
                                         </td>
                                         <td style="text-align: center; padding-top: 12px;">
@@ -301,7 +301,7 @@
                                 @endforeach
                             @else
                                 <tr class="item-row">
-                                    <td style="text-align: center; font-weight: 700; color: #64748b; padding-top: 14px;" class="row-num">1</td>
+                                    <td style="text-align: center; font-weight: 700; color: #5B626B; padding-top: 14px;" class="row-num">1</td>
                                     <td>
                                         <input type="text" name="item_name[]" placeholder="Item name" required class="cn-input">
                                     </td>
@@ -323,7 +323,7 @@
                                     <td>
                                         <input type="number" step="0.01" name="price_per_unit[]" value="0" oninput="recalc()" required class="cn-input">
                                         <div style="font-size: 10.5px; margin-top: 4px;">
-                                            <a href="javascript:void(0)" onclick="toggleTaxType(this)" style="color: #2563eb; text-decoration: none; font-weight: 600;">Without Tax</a>
+                                            <a href="javascript:void(0)" onclick="toggleTaxType(this)" style="color: #0A0A0A; text-decoration: none; font-weight: 600;">Without Tax</a>
                                             <input type="hidden" name="tax_type[]" value="without_tax">
                                         </div>
                                     </td>
@@ -339,7 +339,7 @@
                                             <option value="28">28%</option>
                                         </select>
                                     </td>
-                                    <td style="text-align: right; font-weight: 800; color: #0f172a; padding-top: 14px;">
+                                    <td style="text-align: right; font-weight: 800; color: #0A0A0A; padding-top: 14px;">
                                         <span class="row-amt">0.00</span>
                                     </td>
                                     <td style="text-align: center; padding-top: 12px;">
@@ -353,10 +353,10 @@
 
                 <!-- Table Summary Row -->
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
-                    <button type="button" onclick="addRow()" style="background: none; border: none; color: #2563eb; font-weight: 800; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 0;">
+                    <button type="button" onclick="addRow()" style="background: none; border: none; color: #0A0A0A; font-weight: 800; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 0;">
                         <i class="ph ph-plus" style="font-weight: 800;"></i> ADD ROW
                     </button>
-                    <div style="display: flex; gap: 20px; font-size: 13.5px; font-weight: 700; color: #1e293b;">
+                    <div style="display: flex; gap: 20px; font-size: 13.5px; font-weight: 700; color: #0A0A0A;">
                         <span>Total Qty: <span id="lbl_total_qty">0</span></span>
                         <span>Discount: <span id="lbl_total_discount">₹0.00</span></span>
                         <span>Tax: <span id="lbl_total_tax">₹0.00</span></span>
@@ -404,29 +404,29 @@
                     </div>
 
                     <!-- Right: Calculations, Round Off, Received & Balance -->
-                    <div style="display: flex; flex-direction: column; gap: 12px; background: #f8fafc; padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                    <div style="display: flex; flex-direction: column; gap: 12px; background: #F7F7F1; padding: 18px; border-radius: 12px; border: 1px solid #F7F7F1;">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; cursor: pointer;">
-                                <input type="checkbox" id="chk_round" checked onchange="recalc()" style="accent-color: #2563eb;"> Round Off
+                                <input type="checkbox" id="chk_round" checked onchange="recalc()" style="accent-color: #0A0A0A;"> Round Off
                             </label>
                             <input type="number" step="0.01" name="round_off" id="val_round" value="{{ $note ? $note->round_off : 0 }}" oninput="recalc()" class="cn-input" style="width: 120px; text-align: right;">
                         </div>
 
                         <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="font-size: 15px; font-weight: 800; color: #0f172a;">Total</span>
-                            <input type="number" step="0.01" name="total_amount" id="val_total" value="{{ $note ? $note->total_amount : 0 }}" readonly class="cn-input" style="width: 140px; text-align: right; font-size: 18px; font-weight: 900; color: #0f172a;">
+                            <span style="font-size: 15px; font-weight: 800; color: #0A0A0A;">Total</span>
+                            <input type="number" step="0.01" name="total_amount" id="val_total" value="{{ $note ? $note->total_amount : 0 }}" readonly class="cn-input" style="width: 140px; text-align: right; font-size: 18px; font-weight: 900; color: #0A0A0A;">
                         </div>
 
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; cursor: pointer;">
-                                <input type="checkbox" id="chk_received" onchange="toggleReceivedInput(this)" style="accent-color: #2563eb;"> Received
+                                <input type="checkbox" id="chk_received" onchange="toggleReceivedInput(this)" style="accent-color: #0A0A0A;"> Received
                             </label>
                             <input type="number" step="0.01" name="received_amount" id="val_received" value="0" disabled oninput="recalc()" class="cn-input" style="width: 120px; text-align: right;">
                         </div>
 
-                        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 8px; margin-top: 4px;">
-                            <span style="font-size: 13.5px; font-weight: 700; color: #64748b;">Balance</span>
-                            <span id="lbl_balance" style="font-size: 16px; font-weight: 900; color: #2563eb;">₹0.00</span>
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #F7F7F1; padding-top: 8px; margin-top: 4px;">
+                            <span style="font-size: 13.5px; font-weight: 700; color: #5B626B;">Balance</span>
+                            <span id="lbl_balance" style="font-size: 16px; font-weight: 900; color: #0A0A0A;">₹0.00</span>
                         </div>
 
                         <input type="hidden" name="discount_total" id="val_discount_total" value="{{ $note ? $note->discount_total : 0 }}">
@@ -439,10 +439,10 @@
                     <button type="button" onclick="navigator.clipboard?.writeText(window.location.href);alert('Link copied to clipboard!');" class="btn-badge" style="padding: 10px 20px;">
                         <i class="ph ph-share-network"></i> Share
                     </button>
-                    <button type="button" onclick="window.print()" style="padding: 10px 22px; background: #2563eb; color: #ffffff; border: none; border-radius: 9px; font-size: 13.5px; font-weight: 800; cursor: pointer;">
+                    <button type="button" onclick="window.print()" style="padding: 10px 22px; background: #C7FF2E; color: #0A0A0A; border: none; border-radius: 9px; font-size: 13.5px; font-weight: 800; cursor: pointer;">
                         <i class="ph ph-printer ui-ico" aria-hidden="true"></i> Print
                     </button>
-                    <button type="submit" style="padding: 10px 28px; background: #0b1329; color: #ffffff; border: none; border-radius: 9px; font-size: 13.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(11, 19, 41, 0.25);">
+                    <button type="submit" style="padding: 10px 28px; background: #0A0A0A; color: #ffffff; border: none; border-radius: 9px; font-size: 13.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(10,10,10,0.15);">
                         <i class="ph ph-floppy-disk ui-ico" aria-hidden="true"></i> Save
                     </button>
                 </div>
@@ -502,7 +502,7 @@ function addRow() {
     const tr = document.createElement('tr');
     tr.className = 'item-row';
     tr.innerHTML = `
-        <td style="text-align: center; font-weight: 700; color: #64748b; padding-top: 14px;" class="row-num">${rowCount}</td>
+        <td style="text-align: center; font-weight: 700; color: #5B626B; padding-top: 14px;" class="row-num">${rowCount}</td>
         <td>
             <input type="text" name="item_name[]" placeholder="Item name" required class="cn-input">
         </td>
@@ -524,7 +524,7 @@ function addRow() {
         <td>
             <input type="number" step="0.01" name="price_per_unit[]" value="0" oninput="recalc()" required class="cn-input">
             <div style="font-size: 10.5px; margin-top: 4px;">
-                <a href="javascript:void(0)" onclick="toggleTaxType(this)" style="color: #2563eb; text-decoration: none; font-weight: 600;">Without Tax</a>
+                <a href="javascript:void(0)" onclick="toggleTaxType(this)" style="color: #0A0A0A; text-decoration: none; font-weight: 600;">Without Tax</a>
                 <input type="hidden" name="tax_type[]" value="without_tax">
             </div>
         </td>
@@ -540,7 +540,7 @@ function addRow() {
                 <option value="28">28%</option>
             </select>
         </td>
-        <td style="text-align: right; font-weight: 800; color: #0f172a; padding-top: 14px;">
+        <td style="text-align: right; font-weight: 800; color: #0A0A0A; padding-top: 14px;">
             <span class="row-amt">0.00</span>
         </td>
         <td style="text-align: center; padding-top: 12px;">
