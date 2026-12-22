@@ -3,8 +3,8 @@
 @section('title', ($advance ? 'Edit Advance' : 'Give Advance') . ' — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-hand-coins" style="color: #2563eb;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-hand-coins" style="color: #0A0A0A;"></i>
         <span>{{ $advance ? 'Edit Employee Advance' : 'Give Employee Advance' }}</span>
     </div>
 @endsection
@@ -22,7 +22,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -42,18 +42,18 @@
         gap: 6px;
         padding: 8px 14px;
         background: #fff;
-        color: #475569;
+        color: #5B626B;
         border-radius: 9px;
         text-decoration: none;
         font-size: 13px;
         font-weight: 700;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         transition: all 0.15s ease;
     }
     .adv-topbar-back:hover {
-        background: #f1f5f9;
-        color: #0f172a;
-        border-color: #94a3b8;
+        background: #F7F7F1;
+        color: #0A0A0A;
+        border-color: #5B626B;
     }
 
     .adv-wrap {
@@ -67,27 +67,27 @@
         gap: 6px;
         font-size: 13px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-decoration: none;
         margin-bottom: 12px;
         transition: color 0.15s;
     }
     .desktop-back-nav:hover {
-        color: #2563eb;
+        color: #0A0A0A;
     }
 
     .adv-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 4px 20px -2px rgba(10,10,10,0.04), 0 2px 6px -1px rgba(10,10,10,0.02);
     }
 
     .adv-card-hd {
         padding: 22px 28px;
-        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-        border-bottom: 1px solid #edf2f7;
+        background: linear-gradient(180deg, #ffffff 0%, #F7F7F1 100%);
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
@@ -97,7 +97,7 @@
         margin: 0;
         font-size: 18px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         letter-spacing: -0.3px;
         display: flex;
         align-items: center;
@@ -106,16 +106,16 @@
     .adv-card-hd p {
         margin: 6px 0 0;
         font-size: 13px;
-        color: #64748b;
+        color: #5B626B;
         line-height: 1.45;
     }
     .adv-badge {
         font-size: 11px;
         font-weight: 700;
         padding: 4px 10px;
-        background: #eff6ff;
-        color: #2563eb;
-        border: 1px solid #bfdbfe;
+        background: #EEFBC9;
+        color: #0A0A0A;
+        border: 1px solid #C9D0D6;
         border-radius: 20px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -133,7 +133,7 @@
         display: block;
         font-size: 11.5px;
         font-weight: 800;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 8px;
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -143,7 +143,7 @@
     }
     .fgrp input, .fgrp select, .fgrp textarea {
         width: 100%;
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #C9D0D6;
         border-radius: 10px;
         padding: 11px 14px;
         font-size: 14px;
@@ -151,12 +151,12 @@
         background: #fff;
         outline: none;
         box-sizing: border-box;
-        color: #0f172a;
+        color: #0A0A0A;
         transition: all 0.15s ease;
     }
     .fgrp input:focus, .fgrp select:focus, .fgrp textarea:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
         background: #ffffff;
     }
 
@@ -170,14 +170,14 @@
         left: 14px;
         font-size: 16px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         pointer-events: none;
     }
     .amt-input-wrap input {
         padding-left: 32px;
         font-size: 16px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
     }
 
     .frow2 {
@@ -200,12 +200,12 @@
     }
     .quick-amt-btn {
         padding: 6px 12px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
-        background: #f8fafc;
+        background: #F7F7F1;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         cursor: pointer;
         transition: all 0.15s ease;
         display: inline-flex;
@@ -213,20 +213,20 @@
         gap: 4px;
     }
     .quick-amt-btn:hover {
-        border-color: #2563eb;
-        color: #2563eb;
-        background: #eff6ff;
+        border-color: #8DBA12;
+        color: #0A0A0A;
+        background: #EEFBC9;
     }
 
     /* Live Employee ID Preview Card */
     .emp-preview {
         display: none;
-        background: linear-gradient(135deg, #f0f7ff 0%, #f8fbff 100%);
-        border: 1.5px solid #bfdbfe;
+        background: linear-gradient(135deg, #EEFBC9 0%, #f8fbff 100%);
+        border: 1.5px solid #C9D0D6;
         border-radius: 14px;
         padding: 16px 20px;
         margin-bottom: 22px;
-        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.05);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.03);
     }
     .emp-preview.show {
         display: block;
@@ -240,14 +240,14 @@
         width: 44px;
         height: 44px;
         border-radius: 12px;
-        background: linear-gradient(135deg, #2563eb, #1d4ed8);
-        color: #fff;
+        background: linear-gradient(135deg, #C7FF2E, #C7FF2E);
+        color: #0A0A0A;
         font-weight: 800;
         font-size: 16px;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 4px 10px rgba(10,10,10,0.15);
         flex-shrink: 0;
     }
     .emp-preview-title {
@@ -257,7 +257,7 @@
     .emp-preview-name {
         font-size: 16px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -265,7 +265,7 @@
     .emp-preview-role {
         font-size: 12px;
         font-weight: 600;
-        color: #64748b;
+        color: #5B626B;
         margin-top: 1px;
     }
     .emp-preview-meta {
@@ -274,19 +274,19 @@
         gap: 12px;
         margin-top: 14px;
         padding-top: 14px;
-        border-top: 1px dashed #bfdbfe;
+        border-top: 1px dashed #C9D0D6;
     }
     .emp-meta-item-label {
         font-size: 10.5px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.4px;
     }
     .emp-meta-item-val {
         font-size: 14px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin-top: 2px;
     }
 
@@ -297,19 +297,19 @@
         margin-top: 8px;
     }
     .reason-chip {
-        background: #f1f5f9;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 6px;
         padding: 4px 10px;
         font-size: 11.5px;
         font-weight: 600;
-        color: #475569;
+        color: #5B626B;
         cursor: pointer;
         transition: all 0.15s;
     }
     .reason-chip:hover {
-        background: #e2e8f0;
-        color: #0f172a;
+        background: #F7F7F1;
+        color: #0A0A0A;
     }
 
     .adv-actions {
@@ -318,17 +318,17 @@
         justify-content: flex-end;
         gap: 12px;
         padding: 20px 28px;
-        background: #f8fafc;
-        border-top: 1px solid #edf2f7;
+        background: #F7F7F1;
+        border-top: 1px solid #F7F7F1;
     }
     .adv-btn-cancel {
         padding: 10px 20px;
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #C9D0D6;
         border-radius: 10px;
         background: #ffffff;
         font-size: 13.5px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
@@ -337,29 +337,29 @@
         transition: all 0.15s;
     }
     .adv-btn-cancel:hover {
-        background: #f1f5f9;
-        color: #0f172a;
-        border-color: #94a3b8;
+        background: #F7F7F1;
+        color: #0A0A0A;
+        border-color: #5B626B;
     }
     .adv-btn-submit {
         padding: 10px 24px;
         border: none;
         border-radius: 10px;
-        background: #2563eb;
-        color: #ffffff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         font-size: 13.5px;
         font-weight: 700;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 4px 12px rgba(10,10,10,0.15);
         transition: all 0.15s ease;
     }
     .adv-btn-submit:hover {
-        background: #1d4ed8;
+        background: #C7FF2E;
         transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+        box-shadow: 0 6px 16px rgba(10,10,10,0.18);
     }
     .adv-btn-submit:active {
         transform: translateY(0);
@@ -401,7 +401,7 @@
             <div class="adv-card-hd">
                 <div>
                     <h2>
-                        <i class="ph-duotone ph-hand-coins" style="color: #2563eb; font-size: 22px;"></i>
+                        <i class="ph-duotone ph-hand-coins" style="color: #0A0A0A; font-size: 22px;"></i>
                         {{ $advance ? 'Edit Employee Advance' : 'Give Employee Advance' }}
                     </h2>
                     <p>Amount will be recorded in staff ledger and auto-deducted from their monthly salary payout.</p>
@@ -519,8 +519,8 @@
                     </div>
 
                     {{-- Auto Deduct Hint Card --}}
-                    <div style="background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; font-size: 12.5px; color: #92400e; display: flex; gap: 12px; align-items: flex-start; line-height: 1.5;">
-                        <i class="ph-fill ph-info" style="font-size: 20px; color: #d97706; flex-shrink: 0; margin-top: 1px;"></i>
+                    <div style="background: linear-gradient(135deg, #F7F7F1, #fef3c7); border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; font-size: 12.5px; color: #0A0A0A; display: flex; gap: 12px; align-items: flex-start; line-height: 1.5;">
+                        <i class="ph-fill ph-info" style="font-size: 20px; color: #0A0A0A; flex-shrink: 0; margin-top: 1px;"></i>
                         <div>
                             <strong>Automatic Salary Deduction:</strong> This advance will be tracked and auto-deducted during the monthly salary payout until fully recovered. You can also manually record partial or full recoveries anytime from the Advances Register.
                         </div>

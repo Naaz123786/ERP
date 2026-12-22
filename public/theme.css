@@ -7,12 +7,12 @@
 html {
     min-height: 100%;
     /* Claymorphism — soft clay cream base */
-    background: linear-gradient(145deg, #fff8f2 0%, #fff3e8 40%, #ffeedd 100%);
+    background: linear-gradient(145deg, #F7F7F1 0%, #F7F7F1 40%, #F7F7F1 100%);
     background-attachment: fixed;
 }
 
 body {
-    background: linear-gradient(145deg, #fff8f2 0%, #fff3e8 40%, #ffeedd 100%);
+    background: linear-gradient(145deg, #F7F7F1 0%, #F7F7F1 40%, #F7F7F1 100%);
     background-attachment: fixed;
     min-height: 100vh;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -27,11 +27,11 @@ body {
 html body .app .main .am-dropdown,
 html body .app .main .action-dropdown-menu {
     background: #ffffff !important;
-    border: 1.5px solid rgba(249,115,22,0.12) !important;
+    border: 1.5px solid rgba(141,186,18,0.12) !important;
     border-radius: 18px !important;
     box-shadow:
-        0 8px 24px rgba(249,115,22,0.10),
-        0 2px 8px rgba(0,0,0,0.06),
+        0 8px 24px rgba(10,10,10,0.06),
+        0 2px 8px rgba(10,10,10,0.04),
         inset 0 1px 0 rgba(255,255,255,0.9) !important;
     padding: 8px !important;
     overflow: hidden !important;
@@ -49,7 +49,7 @@ html body .app .main .action-dropdown-menu button {
     padding: 10px 16px !important;
     font-size: 13.5px !important;
     font-weight: 600 !important;
-    color: #374151 !important;
+    color: #5B626B !important;
     text-decoration: none !important;
     background: transparent !important;
     border: none !important;
@@ -67,8 +67,8 @@ html body .app .main .am-wrap .am-dropdown a:hover,
 html body .app .main .am-wrap .am-dropdown button:hover,
 html body .app .main .action-dropdown-menu a:hover,
 html body .app .main .action-dropdown-menu button:hover {
-    background-color: #fff3e8 !important;
-    color: #f97316 !important;
+    background-color: #F7F7F1 !important;
+    color: #0A0A0A !important;
     border-radius: 10px !important;
 }
 
@@ -115,7 +115,7 @@ html body .app .main .am-wrap .am-dropdown button.am-delete:hover,
 html body .app .main .action-dropdown-menu button.delete-action:hover,
 html body .app .main .am-wrap .am-dropdown button[onclick*="confirmDelete"]:hover,
 html body .app .main .action-dropdown-menu button[onclick*="Delete"]:hover {
-    background-color: #fef2f2 !important;
+    background-color: #F7F7F1 !important;
     color: #dc2626 !important;
 }
 
@@ -138,7 +138,7 @@ html body .app .main .bulk-btn-del * {
 html body .app .main .am-divider, 
 html body .app .main .action-menu-divider {
     height: 1px !important;
-    background: #f1f5f9 !important;
+    background: #F7F7F1 !important;
     margin: 4px 0 !important;
     width: 100% !important;
     display: block !important;

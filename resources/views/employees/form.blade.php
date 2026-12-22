@@ -3,8 +3,8 @@
 @section('title', ($editMode ? 'Edit ' . ($employee->employee_name ?? 'Employee') : 'Add New Employee') . ' — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-user-plus" style="color: #2563eb;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-user-plus" style="color: #0A0A0A;"></i>
         <span>{{ $editMode ? 'Edit Employee Details' : 'Add New Employee' }}</span>
     </div>
 @endsection
@@ -16,7 +16,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -44,9 +44,9 @@
     /* ── CARD CONTAINER ────────────────────────────────────────────── */
     .emp-card {
         background: #ffffff;
-        border: 1px solid rgba(226, 232, 240, 0.9);
+        border: 1px solid rgba(247,247,241,0.9);
         border-radius: 20px;
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+        box-shadow: 0 4px 20px -2px rgba(10,10,10,0.02), 0 2px 6px -1px rgba(10,10,10,0.01);
         padding: 28px 32px;
     }
     @media (max-width: 768px) {
@@ -60,7 +60,7 @@
     .form-section-box {
         margin-bottom: 24px;
         padding-bottom: 20px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
     }
     .form-section-box:last-of-type {
         border-bottom: none;
@@ -78,8 +78,8 @@
         width: 36px;
         height: 36px;
         border-radius: 10px;
-        background: #eff6ff;
-        color: #2563eb;
+        background: #EEFBC9;
+        color: #0A0A0A;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -89,7 +89,7 @@
     .section-head h3 {
         font-size: 15px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.3px;
     }
@@ -102,7 +102,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -111,18 +111,18 @@
         width: 100%;
         box-sizing: border-box;
         padding: 10px 14px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 10px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #ffffff;
         outline: none;
         transition: all 0.15s ease;
         font-family: inherit;
     }
     .form-control-custom:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
     select.form-control-custom {
         cursor: pointer;
@@ -131,10 +131,10 @@
     /* Segmented pill switcher */
     .segmented-switch {
         display: inline-flex;
-        background: #f1f5f9;
+        background: #F7F7F1;
         padding: 4px;
         border-radius: 10px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
     }
     .segment-btn {
         padding: 7px 18px;
@@ -146,14 +146,14 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: #64748b;
+        color: #5B626B;
         background: transparent;
         transition: all 0.15s ease;
     }
     .segment-btn.active {
-        background: #2563eb;
-        color: #ffffff;
-        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+        background: #C7FF2E;
+        color: #0A0A0A;
+        box-shadow: 0 2px 6px rgba(10,10,10,0.12);
     }
 
     /* Grids */
@@ -176,7 +176,7 @@
         background: rgba(255, 255, 255, 0.95);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid #F7F7F1;
         padding: 14px 28px;
         margin: 28px -32px -28px;
         border-bottom-left-radius: 20px;
@@ -195,9 +195,9 @@
     }
     .btn-action-cancel {
         padding: 10px 20px;
-        background: #f1f5f9;
-        color: #475569;
-        border: 1px solid #cbd5e1;
+        background: #F7F7F1;
+        color: #5B626B;
+        border: 1px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 700;
@@ -208,8 +208,8 @@
     }
     .btn-action-save {
         padding: 10px 28px;
-        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-        color: #ffffff;
+        background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+        color: #0A0A0A;
         border: none;
         border-radius: 9px;
         font-size: 13.5px;
@@ -218,12 +218,12 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+        box-shadow: 0 4px 14px rgba(10,10,10,0.18);
         transition: all 0.2s ease;
     }
     .btn-action-save:hover {
         transform: translateY(-1px);
-        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+        box-shadow: 0 6px 18px rgba(10,10,10,0.24);
     }
 </style>
 @endpush
@@ -234,10 +234,10 @@
 
         {{-- Top Navigation Header --}}
         <div style="margin-bottom: 18px;">
-            <a href="{{ route('employees-list') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
+            <a href="{{ route('employees-list') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
                 <i class="ph-bold ph-arrow-left"></i> Back to Employees List
             </a>
-            <h1 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0; letter-spacing: -0.5px;">
+            <h1 style="font-size: 22px; font-weight: 800; color: #0A0A0A; margin: 0; letter-spacing: -0.5px;">
                 {{ $editMode ? 'Edit Employee: ' . ($employee->employee_name ?? 'Staff') : 'Register New Employee' }}
             </h1>
         </div>
@@ -248,7 +248,7 @@
                 <input type="hidden" name="employee_id" value="{{ $employee?->id }}">
 
                 @if($errors->any())
-                    <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; color: #b91c1c; font-size: 13.5px;">
+                    <div style="background: #F7F7F1; border: 1px solid #fecaca; border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; color: #b91c1c; font-size: 13.5px;">
                         <ul style="margin: 0; padding-left: 20px;">
                             @foreach($errors->all() as $err)
                                 <li>{{ $err }}</li>

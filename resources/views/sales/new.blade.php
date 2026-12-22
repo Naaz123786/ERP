@@ -3,8 +3,8 @@
 @section('title', ($sale ? 'Edit' : 'New') . ' Sale Invoice — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-receipt" style="color: #ea580c;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-receipt" style="color: #0A0A0A;"></i>
         <span>{{ $sale ? 'Edit Sale Invoice' : 'New Sale Invoice' }}</span>
     </div>
 @endsection
@@ -43,9 +43,9 @@
     /* ── CARD SURFACES ────────────────────────────────────────────── */
     .inv-main-card {
         background: #ffffff;
-        border: 1px solid rgba(226, 232, 240, 0.9);
+        border: 1px solid rgba(247,247,241,0.9);
         border-radius: 20px;
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+        box-shadow: 0 4px 20px -2px rgba(10,10,10,0.02), 0 2px 6px -1px rgba(10,10,10,0.01);
         padding: 26px 28px;
     }
     @media (max-width: 768px) {
@@ -72,7 +72,7 @@
     .inv-header-title h1 {
         font-size: 22px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.5px;
     }
@@ -82,15 +82,15 @@
         text-transform: uppercase;
         padding: 4px 10px;
         border-radius: 20px;
-        background: #fff7ed;
-        color: #ea580c;
-        border: 1px solid #ffedd5;
+        background: #F7F7F1;
+        color: #0A0A0A;
+        border: 1px solid #F7F7F1;
     }
 
     /* ── MODE SWITCH TOGGLE (Cash / Credit) ───────────────────────── */
     .sale-mode-segmented {
         display: inline-flex;
-        background: #f1f5f9;
+        background: #F7F7F1;
         padding: 4px;
         border-radius: 12px;
         gap: 4px;
@@ -106,12 +106,12 @@
         font-weight: 700;
         cursor: pointer;
         transition: all 0.2s ease;
-        color: #64748b;
+        color: #5B626B;
     }
     .sale-mode-opt.active.credit {
         background: #ffffff;
-        color: #2563eb;
-        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+        color: #0A0A0A;
+        box-shadow: 0 2px 8px rgba(10,10,10,0.09);
     }
     .sale-mode-opt.active.cash {
         background: #ffffff;
@@ -125,10 +125,10 @@
         grid-template-columns: 1.35fr 1fr;
         gap: 20px;
         margin-bottom: 24px;
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 20px;
         border-radius: 16px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
     }
     @media (max-width: 900px) {
         .inv-meta-grid {
@@ -172,7 +172,7 @@
     .inv-label {
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         display: block;
     }
@@ -181,29 +181,29 @@
         width: 100%;
         box-sizing: border-box;
         padding: 9px 12px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 10px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #ffffff;
         outline: none;
         transition: all 0.15s ease;
     }
     .inv-input:focus, .inv-select:focus, .inv-textarea:focus {
-        border-color: #ea580c;
-        box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
         background: #ffffff;
     }
 
     /* ── ITEMS TABLE ──────────────────────────────────────────────── */
     .inv-tbl-wrap {
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 16px;
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
         margin-bottom: 16px;
         background: #ffffff;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.01);
     }
     .inv-tbl {
         width: 100%;
@@ -212,19 +212,19 @@
         font-size: 13px;
     }
     .inv-tbl th {
-        background: #f8fafc;
-        color: #475569;
+        background: #F7F7F1;
+        color: #5B626B;
         font-size: 11px;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.6px;
         padding: 12px 10px;
-        border-bottom: 1.5px solid #e2e8f0;
+        border-bottom: 1.5px solid #F7F7F1;
         text-align: left;
     }
     .inv-tbl td {
         padding: 10px 8px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         vertical-align: top;
     }
     .inv-tbl tbody tr:hover td {
@@ -235,7 +235,7 @@
     .mobile-scroll-hint {
         display: none;
         font-size: 11.5px;
-        color: #64748b;
+        color: #5B626B;
         font-weight: 600;
         margin-bottom: 6px;
         align-items: center;
@@ -254,14 +254,14 @@
         gap: 14px;
         margin-bottom: 24px;
         padding: 12px 18px;
-        background: #f8fafc;
+        background: #F7F7F1;
         border-radius: 12px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
     }
     .add-row-btn {
         background: none;
         border: none;
-        color: #ea580c;
+        color: #0A0A0A;
         font-weight: 800;
         font-size: 13.5px;
         cursor: pointer;
@@ -270,20 +270,20 @@
         gap: 6px;
         padding: 6px 12px;
         border-radius: 8px;
-        background: #fff7ed;
-        border: 1px solid #ffedd5;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         transition: all 0.15s ease;
     }
     .add-row-btn:hover {
-        background: #ea580c;
-        color: #ffffff;
+        background: #C7FF2E;
+        color: #0A0A0A;
     }
     .inv-live-totals-pills {
         display: flex;
         gap: 16px;
         font-size: 13px;
         font-weight: 700;
-        color: #334155;
+        color: #5B626B;
         flex-wrap: wrap;
     }
 
@@ -302,8 +302,8 @@
     }
 
     .inv-footer-box {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 16px 18px;
     }
@@ -314,30 +314,30 @@
         gap: 6px;
         padding: 8px 14px;
         border-radius: 10px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         background: #ffffff;
-        color: #334155;
+        color: #5B626B;
         font-size: 12px;
         font-weight: 700;
         cursor: pointer;
         transition: all 0.15s ease;
     }
     .btn-badge:hover, .btn-badge.active {
-        background: #fff7ed;
-        border-color: #fdba74;
-        color: #ea580c;
+        background: #F7F7F1;
+        border-color: #8DBA12;
+        color: #0A0A0A;
     }
 
     /* Total Calculations Box */
     .inv-calc-box {
-        background: linear-gradient(135deg, #ffffff, #f8fafc);
-        border: 1.5px solid #e2e8f0;
+        background: linear-gradient(135deg, #ffffff, #F7F7F1);
+        border: 1.5px solid #F7F7F1;
         border-radius: 16px;
         padding: 18px 20px;
         display: flex;
         flex-direction: column;
         gap: 12px;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02);
     }
     .calc-row {
         display: flex;
@@ -354,7 +354,7 @@
         gap: 12px;
         margin-top: 24px;
         padding-top: 20px;
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid #F7F7F1;
     }
     @media (max-width: 768px) {
         .inv-action-bar {
@@ -369,8 +369,8 @@
 
     .btn-save-inv {
         padding: 12px 32px;
-        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-        color: #ffffff;
+        background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+        color: #0A0A0A;
         border: none;
         border-radius: 12px;
         font-size: 14px;
@@ -379,12 +379,12 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 4px 16px rgba(234, 88, 12, 0.35);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.21);
         transition: all 0.2s ease;
     }
     .btn-save-inv:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 22px rgba(234, 88, 12, 0.45);
+        box-shadow: 0 6px 22px rgba(10,10,10,0.27);
     }
     .btn-save-inv:active {
         transform: translateY(0);
@@ -393,8 +393,8 @@
     .btn-print-inv {
         padding: 12px 22px;
         background: #ffffff;
-        color: #334155;
-        border: 1px solid #cbd5e1;
+        color: #5B626B;
+        border: 1px solid #C9D0D6;
         border-radius: 12px;
         font-size: 13.5px;
         font-weight: 700;
@@ -413,23 +413,23 @@
         <!-- Top Breadcrumb & Actions (Desktop only) -->
         <div class="header-flex-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px;">
             <div style="display: flex; align-items: center; gap: 12px;">
-                <h1 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 8px;">
-                    <i class="ph-bold ph-receipt" style="color: #ea580c;"></i>
+                <h1 style="font-size: 20px; font-weight: 800; color: #0A0A0A; margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i class="ph-bold ph-receipt" style="color: #0A0A0A;"></i>
                     Sale &gt; {{ $sale ? 'Edit Invoice' : 'New Invoice' }}
                 </h1>
-                <a href="{{ route('dashboard') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #475569; text-decoration: none; font-size: 12.5px; font-weight: 700;">
+                <a href="{{ route('dashboard') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #ffffff; border: 1px solid #C9D0D6; border-radius: 8px; color: #5B626B; text-decoration: none; font-size: 12.5px; font-weight: 700;">
                     <i class="ph ph-arrow-left"></i> Dashboard
                 </a>
             </div>
             <div>
-                <a href="{{ route('sales-list') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #0f172a; text-decoration: none; font-size: 13px; font-weight: 700;">
+                <a href="{{ route('sales-list') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: #ffffff; border: 1px solid #C9D0D6; border-radius: 8px; color: #0A0A0A; text-decoration: none; font-size: 13px; font-weight: 700;">
                     <i class="ph ph-arrow-left"></i> Back to List
                 </a>
             </div>
         </div>
 
         @if($errors->any())
-            <div style="background: #fef2f2; border: 1px solid #fca5a5; color: #dc2626; padding: 12px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600; margin-bottom: 20px;">
+            <div style="background: #F7F7F1; border: 1px solid #fca5a5; color: #dc2626; padding: 12px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600; margin-bottom: 20px;">
                 <ul style="margin: 0; padding-left: 20px;">
                     @foreach($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -491,7 +491,7 @@
                     <div class="inv-meta-col">
                         <div class="inv-meta-field-row">
                             <label class="inv-label" style="margin: 0;">Invoice Number</label>
-                            <input type="text" name="invoice_number" value="{{ old('invoice_number', $sale ? ($duplicate ? '25' : $sale->invoice_number) : '25') }}" required class="inv-input" style="max-width: 200px; font-weight: 800; color: #ea580c; text-align: right;">
+                            <input type="text" name="invoice_number" value="{{ old('invoice_number', $sale ? ($duplicate ? '25' : $sale->invoice_number) : '25') }}" required class="inv-input" style="max-width: 200px; font-weight: 800; color: #0A0A0A; text-align: right;">
                         </div>
                         <div class="inv-meta-field-row">
                             <label class="inv-label" style="margin: 0;">Invoice Date</label>
@@ -540,7 +540,7 @@
                             @if($sale && $sale->items->isNotEmpty())
                                 @foreach($sale->items as $idx => $it)
                                     <tr class="item-row">
-                                        <td style="text-align: center; font-weight: 700; color: #94a3b8; padding-top: 14px;" class="row-num">{{ $idx + 1 }}</td>
+                                        <td style="text-align: center; font-weight: 700; color: #5B626B; padding-top: 14px;" class="row-num">{{ $idx + 1 }}</td>
                                         <td>
                                             <input type="text" name="item_name[]" value="{{ $it->item_name }}" placeholder="Product or service name" required class="inv-input">
                                         </td>
@@ -562,7 +562,7 @@
                                         <td>
                                             <input type="number" step="0.01" name="price_per_unit[]" value="{{ $it->rate }}" oninput="recalc()" required class="inv-input">
                                             <div style="font-size: 10.5px; margin-top: 4px;">
-                                                <a href="javascript:void(0)" onclick="toggleTaxType(this)" style="color: #ea580c; text-decoration: none; font-weight: 700;">Without Tax</a>
+                                                <a href="javascript:void(0)" onclick="toggleTaxType(this)" style="color: #0A0A0A; text-decoration: none; font-weight: 700;">Without Tax</a>
                                                 <input type="hidden" name="tax_type[]" value="without_tax">
                                             </div>
                                         </td>
@@ -578,7 +578,7 @@
                                                 <option value="28" {{ ($it->gst_rate == 28) ? 'selected' : '' }}>28%</option>
                                             </select>
                                         </td>
-                                        <td style="text-align: right; font-weight: 800; color: #0f172a; padding-top: 14px;">
+                                        <td style="text-align: right; font-weight: 800; color: #0A0A0A; padding-top: 14px;">
                                             <span class="row-amt">0.00</span>
                                         </td>
                                         <td style="text-align: center; padding-top: 12px;">
@@ -590,7 +590,7 @@
                                 @endforeach
                             @else
                                 <tr class="item-row">
-                                    <td style="text-align: center; font-weight: 700; color: #94a3b8; padding-top: 14px;" class="row-num">1</td>
+                                    <td style="text-align: center; font-weight: 700; color: #5B626B; padding-top: 14px;" class="row-num">1</td>
                                     <td>
                                         <input type="text" name="item_name[]" placeholder="Product or service name" required class="inv-input">
                                     </td>
@@ -612,7 +612,7 @@
                                     <td>
                                         <input type="number" step="0.01" name="price_per_unit[]" value="0" oninput="recalc()" required class="inv-input">
                                         <div style="font-size: 10.5px; margin-top: 4px;">
-                                            <a href="javascript:void(0)" onclick="toggleTaxType(this)" style="color: #ea580c; text-decoration: none; font-weight: 700;">Without Tax</a>
+                                            <a href="javascript:void(0)" onclick="toggleTaxType(this)" style="color: #0A0A0A; text-decoration: none; font-weight: 700;">Without Tax</a>
                                             <input type="hidden" name="tax_type[]" value="without_tax">
                                         </div>
                                     </td>
@@ -628,7 +628,7 @@
                                             <option value="28">28%</option>
                                         </select>
                                     </td>
-                                    <td style="text-align: right; font-weight: 800; color: #0f172a; padding-top: 14px;">
+                                    <td style="text-align: right; font-weight: 800; color: #0A0A0A; padding-top: 14px;">
                                         <span class="row-amt">0.00</span>
                                     </td>
                                     <td style="text-align: center; padding-top: 12px;">
@@ -652,7 +652,7 @@
                         <span>Items: <strong id="lbl_total_qty">0</strong></span>
                         <span>Discount: <strong id="lbl_total_discount">₹0.00</strong></span>
                         <span>Tax: <strong id="lbl_total_tax">₹0.00</strong></span>
-                        <span>Subtotal: <strong id="lbl_total_amount" style="color: #ea580c;">₹0.00</strong></span>
+                        <span>Subtotal: <strong id="lbl_total_amount" style="color: #0A0A0A;">₹0.00</strong></span>
                     </div>
                 </div>
 
@@ -720,15 +720,15 @@
                     <!-- Col 3: Grand Calculation Card -->
                     <div class="inv-calc-box">
                         <div class="calc-row">
-                            <label style="display: flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; color: #475569;">
+                            <label style="display: flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; color: #5B626B;">
                                 <input type="checkbox" id="chk_round" onchange="recalc()"> Round Off
                             </label>
                             <input type="number" step="0.01" name="round_off" id="val_round" value="0" oninput="recalc()" class="inv-input" style="width: 110px; text-align: right; padding: 6px 8px;">
                         </div>
 
-                        <div class="calc-row" style="border-top: 1px solid #e2e8f0; padding-top: 10px;">
-                            <span style="font-size: 16px; font-weight: 800; color: #0f172a;">Grand Total</span>
-                            <input type="number" step="0.01" name="total_amount" id="val_total" value="0" readonly class="inv-input" style="width: 140px; text-align: right; font-size: 19px; font-weight: 900; color: #ea580c; border-color: #fdba74; background: #fff7ed;">
+                        <div class="calc-row" style="border-top: 1px solid #F7F7F1; padding-top: 10px;">
+                            <span style="font-size: 16px; font-weight: 800; color: #0A0A0A;">Grand Total</span>
+                            <input type="number" step="0.01" name="total_amount" id="val_total" value="0" readonly class="inv-input" style="width: 140px; text-align: right; font-size: 19px; font-weight: 900; color: #0A0A0A; border-color: #8DBA12; background: #F7F7F1;">
                         </div>
 
                         <div class="calc-row">
@@ -738,9 +738,9 @@
                             <input type="number" step="0.01" name="paid_amount" id="val_paid" value="0" oninput="recalc()" class="inv-input" style="width: 140px; text-align: right; font-weight: 700; color: #059669; border-color: #a7f3d0;">
                         </div>
 
-                        <div class="calc-row" style="border-top: 1px dashed #cbd5e1; padding-top: 10px;">
-                            <span style="font-size: 13.5px; font-weight: 700; color: #64748b;">Remaining Due</span>
-                            <span id="val_balance" style="font-size: 17px; font-weight: 900; color: #2563eb;">₹0.00</span>
+                        <div class="calc-row" style="border-top: 1px dashed #C9D0D6; padding-top: 10px;">
+                            <span style="font-size: 13.5px; font-weight: 700; color: #5B626B;">Remaining Due</span>
+                            <span id="val_balance" style="font-size: 17px; font-weight: 900; color: #0A0A0A;">₹0.00</span>
                         </div>
 
                         <input type="hidden" name="discount_total" id="val_discount_total" value="0">
@@ -848,7 +848,7 @@ function addRow() {
     const tr = document.createElement('tr');
     tr.className = 'item-row';
     tr.innerHTML = `
-        <td style="text-align: center; font-weight: 700; color: #94a3b8; padding-top: 14px;" class="row-num">${num}</td>
+        <td style="text-align: center; font-weight: 700; color: #5B626B; padding-top: 14px;" class="row-num">${num}</td>
         <td><input type="text" name="item_name[]" placeholder="Product or service name" required class="inv-input"></td>
         <td><input type="number" step="0.001" name="qty[]" value="1" oninput="recalc()" required class="inv-input"></td>
         <td>
@@ -866,7 +866,7 @@ function addRow() {
         <td>
             <input type="number" step="0.01" name="price_per_unit[]" value="0" oninput="recalc()" required class="inv-input">
             <div style="font-size: 10.5px; margin-top: 4px;">
-                <a href="javascript:void(0)" onclick="toggleTaxType(this)" style="color: #ea580c; text-decoration: none; font-weight: 700;">Without Tax</a>
+                <a href="javascript:void(0)" onclick="toggleTaxType(this)" style="color: #0A0A0A; text-decoration: none; font-weight: 700;">Without Tax</a>
                 <input type="hidden" name="tax_type[]" value="without_tax">
             </div>
         </td>
@@ -880,7 +880,7 @@ function addRow() {
                 <option value="28">28%</option>
             </select>
         </td>
-        <td style="text-align: right; font-weight: 800; color: #0f172a; padding-top: 14px;"><span class="row-amt">0.00</span></td>
+        <td style="text-align: right; font-weight: 800; color: #0A0A0A; padding-top: 14px;"><span class="row-amt">0.00</span></td>
         <td style="text-align: center; padding-top: 12px;">
             <button type="button" onclick="removeRow(this)" style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 18px;" title="Remove row">
                 <i class="ph-bold ph-trash"></i>

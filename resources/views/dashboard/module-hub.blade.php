@@ -3,7 +3,7 @@
 @section('title', ($moduleData['title'] ?? 'Module Hub') . ' — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 18px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 10px;">
+    <div style="font-size: 18px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 10px;">
         <i class="{{ $moduleData['icon'] ?? 'ph-fill ph-squares-four' }}" style="color: {{ $moduleData['color'] ?? '#f97316' }};"></i>
         <span>{{ $moduleData['title'] ?? 'Module Hub' }}</span>
     </div>
@@ -25,14 +25,14 @@
     /* 🏷️ Claymorphic Header Banner */
     .hub-banner {
         background: #ffffff;
-        border: 1.5px solid rgba(249, 115, 22, 0.16);
+        border: 1.5px solid rgba(141,186,18,0.16);
         border-radius: 20px;
         padding: 16px 18px;
         display: flex;
         align-items: center;
         gap: 14px;
         margin-bottom: 18px;
-        box-shadow: 4px 6px 18px rgba(217, 119, 6, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        box-shadow: 4px 6px 18px rgba(10,10,10,0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
         position: relative;
         overflow: hidden;
         box-sizing: border-box;
@@ -72,7 +72,7 @@
     .hub-banner-title {
         font-size: 19px;
         font-weight: 900;
-        color: #1e293b;
+        color: #0A0A0A;
         margin: 0 0 3px 0;
         letter-spacing: -0.3px;
         line-height: 1.2;
@@ -80,7 +80,7 @@
     }
     .hub-banner-sub {
         font-size: 12.5px;
-        color: #64748b;
+        color: #5B626B;
         margin: 0;
         line-height: 1.35;
         font-weight: 500;
@@ -100,7 +100,7 @@
     .hub-section-title {
         font-size: 13px;
         font-weight: 800;
-        color: #475569;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.6px;
         display: flex;
@@ -110,8 +110,8 @@
     .hub-count-badge {
         font-size: 11px;
         font-weight: 800;
-        background: #f1f5f9;
-        color: #475569;
+        background: #F7F7F1;
+        color: #5B626B;
         padding: 2px 8px;
         border-radius: 10px;
     }
@@ -127,7 +127,7 @@
 
     .hub-card {
         background: #ffffff;
-        border: 1.5px solid rgba(249, 115, 22, 0.12);
+        border: 1.5px solid rgba(141,186,18,0.12);
         border-radius: 18px;
         padding: 13px 14px;
         display: flex;
@@ -135,7 +135,7 @@
         gap: 12px;
         text-decoration: none;
         color: inherit;
-        box-shadow: 3px 4px 14px rgba(217, 119, 6, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        box-shadow: 3px 4px 14px rgba(10,10,10,0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95);
         transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         -webkit-tap-highlight-color: transparent;
         position: relative;
@@ -147,8 +147,8 @@
     }
     .hub-card:active {
         transform: scale(0.98);
-        background: #fffaf5;
-        border-color: rgba(249, 115, 22, 0.35);
+        background: #F7F7F1;
+        border-color: rgba(141,186,18,0.35);
     }
 
     .hub-card-icon {
@@ -181,7 +181,7 @@
     .hub-card-title {
         font-size: 14.5px;
         font-weight: 800;
-        color: #1e293b;
+        color: #0A0A0A;
         letter-spacing: -0.2px;
         line-height: 1.25;
         word-break: break-word;
@@ -199,7 +199,7 @@
     }
     .hub-card-desc {
         font-size: 12px;
-        color: #64748b;
+        color: #5B626B;
         margin: 0;
         line-height: 1.35;
         font-weight: 500;
@@ -207,7 +207,7 @@
     }
 
     .hub-card-arrow {
-        color: #cbd5e1;
+        color: #C9D0D6;
         font-size: 18px;
         display: flex;
         align-items: center;
@@ -217,7 +217,7 @@
         transition: transform 0.15s ease, color 0.15s ease;
     }
     .hub-card:active .hub-card-arrow {
-        color: #ea580c;
+        color: #0A0A0A;
         transform: translateX(3px);
     }
 
@@ -233,14 +233,14 @@
         align-items: center;
         gap: 8px;
         background: #ffffff;
-        border: 1.5px solid rgba(249, 115, 22, 0.20);
+        border: 1.5px solid rgba(141,186,18,0.20);
         padding: 10px 22px;
         border-radius: 14px;
-        color: #ea580c;
+        color: #0A0A0A;
         font-size: 13.5px;
         font-weight: 800;
         text-decoration: none;
-        box-shadow: 2px 3px 10px rgba(217, 119, 6, 0.10);
+        box-shadow: 2px 3px 10px rgba(10,10,10,0.06);
         transition: transform 0.15s ease;
         -webkit-tap-highlight-color: transparent;
     }
@@ -291,7 +291,7 @@
 
 <div class="hub-container">
     {{-- Desktop Back Navigation --}}
-    <a href="{{ route('dashboard') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 12px;">
+    <a href="{{ route('dashboard') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 12px;">
         <i class="ph-bold ph-arrow-left"></i> Back to Dashboard
     </a>
 

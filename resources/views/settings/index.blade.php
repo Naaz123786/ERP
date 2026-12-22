@@ -3,20 +3,20 @@
 @section('title', 'Settings — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph ph-gear" style="color: #2563eb;"></i> Settings
+    <div style="font-size: 18px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph ph-gear" style="color: #0A0A0A;"></i> Settings
     </div>
 @endsection
 
 @push('head')
 <style>
     :root {
-        --blue: #2563eb;
-        --blue-hover: #1d4ed8;
-        --border: #e2e8f0;
-        --muted: #64748b;
-        --text: #0f172a;
-        --bg-subtle: #f8fafc;
+        --blue: #C7FF2E;
+        --blue-hover: #C7FF2E;
+        --border: #F7F7F1;
+        --muted: #5B626B;
+        --text: #0A0A0A;
+        --bg-subtle: #F7F7F1;
     }
 
     html body .app .main {
@@ -77,7 +77,7 @@
         border: 1px solid var(--border);
         border-radius: 12px;
         padding: 24px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        box-shadow: 0 1px 3px rgba(10,10,10,0.02);
     }
 
     .settings-card h3 {
@@ -98,7 +98,7 @@
         width: 110px;
         height: 110px;
         border-radius: 10px;
-        background: #f1f5f9;
+        background: #F7F7F1;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -106,7 +106,7 @@
         font-weight: 700;
         color: var(--muted);
         overflow: hidden;
-        border: 2px dashed #cbd5e1;
+        border: 2px dashed #C9D0D6;
         margin-bottom: 14px;
         position: relative;
     }
@@ -120,19 +120,19 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: #f8fafc;
+        background: #F7F7F1;
         border: 1px solid var(--border);
         padding: 8px 16px;
         border-radius: 6px;
         font-size: 13px;
         font-weight: 600;
-        color: var(--blue);
+        color: #0A0A0A;
         cursor: pointer;
         transition: all 0.15s;
     }
     .upload-btn:hover {
-        background: #eff6ff;
-        border-color: #bfdbfe;
+        background: #EEFBC9;
+        border-color: #C9D0D6;
     }
 
     /* Firms List */
@@ -149,8 +149,8 @@
         transition: border-color 0.15s;
     }
     .firm-row.active-firm {
-        border-color: #93c5fd;
-        background: #f0f7ff;
+        border-color: #8DBA12;
+        background: #EEFBC9;
     }
     .firm-name {
         font-weight: 700;
@@ -165,10 +165,10 @@
     .firm-active-badge {
         font-size: 10.5px;
         font-weight: 700;
-        color: var(--blue);
+        color: #0A0A0A;
         text-transform: uppercase;
         letter-spacing: .4px;
-        background: #dbeafe;
+        background: #EEFBC9;
         padding: 4px 10px;
         border-radius: 9999px;
         margin-right: 8px;
@@ -176,16 +176,16 @@
     .firm-switch-btn {
         font-size: 11px;
         font-weight: 600;
-        color: #475569;
+        color: #5B626B;
         text-decoration: none;
-        background: #e2e8f0;
+        background: #F7F7F1;
         padding: 4px 10px;
         border-radius: 9999px;
         margin-right: 8px;
         transition: background 0.15s;
     }
     .firm-switch-btn:hover {
-        background: #cbd5e1;
+        background: #C9D0D6;
     }
 
     /* 3-Dot Action Menu */
@@ -200,7 +200,7 @@
         border-radius: 4px;
     }
     .firm-dots-btn:hover {
-        background: #f1f5f9;
+        background: #F7F7F1;
         color: var(--text);
     }
     .firm-action-menu {
@@ -211,7 +211,7 @@
         background: #fff;
         border: 1px solid var(--border);
         border-radius: 8px;
-        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.07);
         z-index: 50;
         min-width: 130px;
         overflow: hidden;
@@ -226,27 +226,27 @@
         padding: 10px 14px;
         font-size: 13px;
         font-weight: 600;
-        color: #334155;
+        color: #5B626B;
         text-decoration: none;
         cursor: pointer;
         background: none;
         border: none;
         width: 100%;
         text-align: left;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
     }
     .firm-action-item:last-child {
         border-bottom: none;
     }
     .firm-action-item:hover {
-        background: #f8fafc;
-        color: var(--blue);
+        background: #F7F7F1;
+        color: #0A0A0A;
     }
     .firm-action-item.delete {
         color: #dc2626;
     }
     .firm-action-item.delete:hover {
-        background: #fef2f2;
+        background: #F7F7F1;
         color: #b91c1c;
     }
 
@@ -277,7 +277,7 @@
     }
     .form-control:focus {
         border-color: var(--blue);
-        box-shadow: 0 0 0 2px rgba(37,99,235,0.1);
+        box-shadow: 0 0 0 2px rgba(10,10,10,0.06);
     }
     .form-helper {
         font-size: 11px;
@@ -287,7 +287,7 @@
 
     .btn-primary {
         background: var(--blue);
-        color: #fff;
+        color: #0A0A0A;
         border: none;
         padding: 10px 20px;
         border-radius: 6px;
@@ -304,7 +304,7 @@
         background: var(--blue-hover);
     }
     .btn-primary:disabled {
-        background: #94a3b8;
+        background: #5B626B;
         cursor: not-allowed;
     }
 
@@ -313,7 +313,7 @@
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.5);
+        background: rgba(10,10,10,0.5);
         z-index: 1000;
         align-items: center;
         justify-content: center;
@@ -330,7 +330,7 @@
         padding: 28px;
         max-height: 90vh;
         overflow-y: auto;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        box-shadow: 0 10px 25px rgba(10,10,10,0.09);
     }
     .firm-modal-box h3 {
         font-size: 16px;
@@ -345,7 +345,7 @@
     <div class="settings-container">
 
     @if(session('success') || request('saved'))
-        <div style="background: #e7f7ee; color: #166534; border: 1px solid #bbf7d0; padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+        <div style="background: #F7F7F1; color: #166534; border: 1px solid #bbf7d0; padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
             <i class="ph-fill ph-check-circle" style="font-size: 18px; color: #16a34a;"></i> Settings saved successfully!
         </div>
     @endif
@@ -451,7 +451,7 @@
                             @php $isLocked = isset($lockedPagesMap[$key]); @endphp
                             <label style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid {{ $isLocked ? '#fca5a5' : 'var(--border)' }}; background: {{ $isLocked ? '#fef2f2' : '#fff' }}; border-radius: 8px; cursor: pointer; transition: all 0.2s;">
                                 <input type="checkbox" class="page-lock-checkbox" value="{{ $key }}" {{ $isLocked ? 'checked' : '' }} style="width: 16px; height: 16px; accent-color: var(--blue);" onchange="this.parentElement.style.background = this.checked ? '#fef2f2' : '#fff'; this.parentElement.style.borderColor = this.checked ? '#fca5a5' : 'var(--border)';">
-                                <span style="font-size: 13px; font-weight: 600; color: #334155;">{{ $label }}</span>
+                                <span style="font-size: 13px; font-weight: 600; color: #5B626B;">{{ $label }}</span>
                             </label>
                         @endforeach
                     </div>

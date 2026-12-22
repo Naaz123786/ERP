@@ -3,17 +3,17 @@
     html body .app .main .topbar { display: flex !important; align-items: center !important; justify-content: flex-start !important; padding: 16px 28px !important; gap: clamp(20px, 4vw, 60px) !important; }
     html body .app .main .topbar .topbar-title { flex: 0 0 auto !important; margin: 0 !important; font-size: 19px !important; }
     html body .app .main .topbar .topbar-actions { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 1 1 auto !important; margin: 0 !important; gap: 16px !important; }
-    html body .app .main .topbar .topbar-actions > a.btn, html body .app .main .topbar .topbar-actions > button.btn { order: 1 !important; margin-right: auto !important; padding: 11px 26px !important; font-size: 14.5px !important; font-weight: 800 !important; border-radius: 8px !important; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25) !important; transition: all 0.2s ease !important; white-space: nowrap !important; }
-    html body .app .main .topbar .topbar-actions > a.btn:hover, html body .app .main .topbar .topbar-actions > button.btn:hover { transform: translateY(-2px) !important; box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35) !important; }
+    html body .app .main .topbar .topbar-actions > a.btn, html body .app .main .topbar .topbar-actions > button.btn { order: 1 !important; margin-right: auto !important; padding: 11px 26px !important; font-size: 14.5px !important; font-weight: 800 !important; border-radius: 8px !important; box-shadow: 0 4px 12px rgba(10,10,10,0.15) !important; transition: all 0.2s ease !important; white-space: nowrap !important; }
+    html body .app .main .topbar .topbar-actions > a.btn:hover, html body .app .main .topbar .topbar-actions > button.btn:hover { transform: translateY(-2px) !important; box-shadow: 0 6px 18px rgba(10,10,10,0.21) !important; }
     html body .app .main .topbar .topbar-actions .export-toolbar { order: 2 !important; margin-left: 0 !important; }
 }
 
-html body .app .main .am-dropdown a, html body .app .main .am-dropdown button, html body .app .main .action-dropdown-menu a, html body .app .main .action-dropdown-menu button, html body .app .main .am-safe-item { display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 0 !important; padding: 10px 16px !important; width: 100% !important; box-sizing: border-box !important; background: transparent !important; border: none !important; color: #374151 !important; font-size: 13.5px !important; font-weight: 600 !important; text-decoration: none !important; cursor: pointer !important; transition: background 0.15s, color 0.15s !important; text-align: left !important; }
+html body .app .main .am-dropdown a, html body .app .main .am-dropdown button, html body .app .main .action-dropdown-menu a, html body .app .main .action-dropdown-menu button, html body .app .main .am-safe-item { display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 0 !important; padding: 10px 16px !important; width: 100% !important; box-sizing: border-box !important; background: transparent !important; border: none !important; color: #5B626B !important; font-size: 13.5px !important; font-weight: 600 !important; text-decoration: none !important; cursor: pointer !important; transition: background 0.15s, color 0.15s !important; text-align: left !important; }
 html body .app .main .am-fixed-icon { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 24px !important; min-width: 24px !important; max-width: 24px !important; height: 24px !important; font-size: 16px !important; margin: 0 10px 0 0 !important; flex-shrink: 0 !important; font-style: normal !important; }
 html body .app .main .am-safe-item > span:not(.am-fixed-icon), html body .app .main .action-dropdown-menu a > span:not(.am-fixed-icon), html body .app .main .action-dropdown-menu button > span:not(.am-fixed-icon) { flex: 1 !important; text-align: left !important; margin: 0 !important; white-space: nowrap !important; }
-html body .app .main .am-dropdown a:hover, html body .app .main .am-dropdown button:hover, html body .app .main .action-dropdown-menu a:hover, html body .app .main .action-dropdown-menu button:hover, html body .app .main .am-safe-item:hover { background-color: #fff7ed !important; color: #f97316 !important; }
+html body .app .main .am-dropdown a:hover, html body .app .main .am-dropdown button:hover, html body .app .main .action-dropdown-menu a:hover, html body .app .main .action-dropdown-menu button:hover, html body .app .main .am-safe-item:hover { background-color: #F7F7F1 !important; color: #0A0A0A !important; }
 html body .app .main .am-delete, html body .app .main .delete-action, html body .app .main [onclick*="Delete"], html body .app .main [onclick*="delete"] { color: #ef4444 !important; }
-html body .app .main .am-delete:hover, html body .app .main .delete-action:hover, html body .app .main [onclick*="Delete"]:hover, html body .app .main [onclick*="delete"]:hover { background-color: #fef2f2 !important; color: #dc2626 !important; }
+html body .app .main .am-delete:hover, html body .app .main .delete-action:hover, html body .app .main [onclick*="Delete"]:hover, html body .app .main [onclick*="delete"]:hover { background-color: #F7F7F1 !important; color: #dc2626 !important; }
 
 #appSidebar .sb-sub { transition: none !important; animation: none !important; }
 
@@ -35,15 +35,15 @@ html body .app .main .am-delete:hover, html body .app .main .delete-action:hover
     body.sidebar-is-collapsed #appSidebar .sb-item { padding: 14px 0 !important; justify-content: center !important; margin-bottom: 6px !important; border-radius: 12px !important; }
     body.sidebar-is-collapsed #appSidebar .sb-item .ic { margin: 0 !important; font-size: 24px !important; }
     body.sidebar-is-collapsed #appSidebar .sb-item > div { flex: unset !important; justify-content: center !important; gap: 0 !important; }
-    .sidebar-toggle-btn { display: flex; position: absolute; right: -18px; top: 26px; width: 18px; height: 42px; background: #f97316; color: #fff; border-radius: 0 42px 42px 0; align-items: center; justify-content: flex-start; cursor: pointer; z-index: 101; box-shadow: 4px 0 12px rgba(249,115,22,0.25); transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); font-size: 13px; padding-left: 2px; }
-    .sidebar-toggle-btn:hover { background: #ea580c; width: 22px; right: -22px; padding-left: 4px; }
+    .sidebar-toggle-btn { display: flex; position: absolute; right: -18px; top: 26px; width: 18px; height: 42px; background: #C7FF2E; color: #0A0A0A; border-radius: 0 42px 42px 0; align-items: center; justify-content: flex-start; cursor: pointer; z-index: 101; box-shadow: 4px 0 12px rgba(10,10,10,0.15); transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); font-size: 13px; padding-left: 2px; }
+    .sidebar-toggle-btn:hover { background: #C7FF2E; width: 22px; right: -22px; padding-left: 4px; }
     .sidebar-toggle-btn i { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
     body.sidebar-is-collapsed #appSidebar .sidebar-toggle-btn i { transform: rotate(180deg); }
-    .co-icon-collapsed { display: none; font-size: 20px; color: #fff; text-align: center; margin: 10px auto 24px; font-weight: 900; background: linear-gradient(135deg, #f97316, #ea580c); border-radius: 12px; width: 44px; height: 44px; line-height: 44px; box-shadow: 0 4px 10px rgba(249,115,22,0.3); cursor: pointer; }
+    .co-icon-collapsed { display: none; font-size: 20px; color: #0A0A0A; text-align: center; margin: 10px auto 24px; font-weight: 900; background: linear-gradient(135deg, #C7FF2E, #C7FF2E); border-radius: 12px; width: 44px; height: 44px; line-height: 44px; box-shadow: 0 4px 10px rgba(10,10,10,0.18); cursor: pointer; }
     body.sidebar-is-collapsed #appSidebar .co-icon-collapsed { display: block; }
     body.sidebar-is-collapsed #appSidebar .co-full-header { display: none !important; }
-    body.sidebar-is-collapsed #appSidebar .sb-sub { position: fixed !important; left: 76px !important; width: 230px !important; background: #1c1917 !important; border-radius: 0 12px 12px 0 !important; box-shadow: 8px 8px 30px rgba(0,0,0,0.35) !important; border: 1px solid rgba(255,255,255,0.06) !important; border-left: none !important; padding: 8px 0 !important; z-index: 999999 !important; }
-    body.sidebar-is-collapsed #appSidebar .sb-sub::before { content: ''; position: absolute; left: -6px; top: 18px; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-right: 6px solid #1c1917; }
+    body.sidebar-is-collapsed #appSidebar .sb-sub { position: fixed !important; left: 76px !important; width: 230px !important; background: #0A0A0A !important; border-radius: 0 12px 12px 0 !important; box-shadow: 8px 8px 30px rgba(10,10,10,0.21) !important; border: 1px solid rgba(255,255,255,0.06) !important; border-left: none !important; padding: 8px 0 !important; z-index: 999999 !important; }
+    body.sidebar-is-collapsed #appSidebar .sb-sub::before { content: ''; position: absolute; left: -6px; top: 18px; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-right: 6px solid #0A0A0A; }
 }
 
 .sb-lock-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; background: #ef4444; color: #ffffff; border: none; cursor: pointer; flex-shrink: 0; margin-left: 4px; transition: background 0.2s, color 0.2s; font-size: 16px; }
@@ -66,7 +66,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
         </div>
 
         <div class="co-full-header" style="padding-left: 10px;">
-            <div style="display: inline-block; font-size: 10.5px; color: #cbd5e1; letter-spacing: 0.5px; text-transform: uppercase; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 100px; font-weight: 700; margin-bottom: 10px;">
+            <div style="display: inline-block; font-size: 10.5px; color: #C9D0D6; letter-spacing: 0.5px; text-transform: uppercase; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 100px; font-weight: 700; margin-bottom: 10px;">
                 <i class="<?php echo $isCompanyPortal ? 'ph-fill ph-buildings' : 'ph-fill ph-storefront'; ?>" style="vertical-align: middle; margin-right: 4px;"></i>
                 <?php echo $isCompanyPortal ? 'Company User' : 'Shop User'; ?>
             </div>
@@ -74,7 +74,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
                 <div class="notranslate" translate="no" style="font-size: 16px; font-weight: 800; color: #ffffff; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                     <?php echo htmlspecialchars(session('company_name', 'Success Works')); ?>
                 </div>
-                <i class="ph-fill ph-pencil-simple" style="color: #93c5fd; font-size: 16px; flex-shrink: 0; margin-left: 8px;" title="Edit Company"></i>
+                <i class="ph-fill ph-pencil-simple" style="color: #C7FF2E; font-size: 16px; flex-shrink: 0; margin-left: 8px;" title="Edit Company"></i>
             </a>
             <button type="button" class="sw-lang-btn" onclick="SWLang.open()" style="margin-top: 10px; margin-left: -12px; width: calc(100% + 24px); justify-content: flex-start;" aria-label="Change language">
                 <i class="ph ph-globe-hemisphere-east"></i> <span data-sw-lang-label>English</span>
@@ -125,15 +125,15 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
         <div class="sb-sub" id="partiesSub" style="<?php echo ($activePage=='partydetails' || $currentPage=='party_ledger.php' || $currentPage=='customer_credit_score.php') ? 'display:block;' : 'display:none;'; ?>">
             <div class="sb-sub-item <?php echo $currentPage=='parties.php' ? 'active' : ''; ?>" onclick="window.location.href='{{ url('parties') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Party Details</div>
-                <a href="{{ url('parties') }}?action=add" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('parties') }}?action=add" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='party_ledger.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('party-ledger') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;"><i class="ph-fill ph-book-open-text ui-ico sb-feat-ic" aria-hidden="true"></i> Party Ledger Statement</div>
-                <span class="badge" style="background:#6366f1; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">Ledger</span>
+                <span class="badge" style="background:#C7FF2E; color:#0A0A0A; font-size:10px; padding:2px 6px; border-radius:10px;">Ledger</span>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='customer_credit_score.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('customer-credit-score') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;"><i class="ph-fill ph-gauge ui-ico sb-feat-ic" aria-hidden="true"></i> Customer Credit Rating</div>
-                <span class="badge" style="background:#3b82f6; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">Risk</span>
+                <span class="badge" style="background:#C7FF2E; color:#0A0A0A; font-size:10px; padding:2px 6px; border-radius:10px;">Risk</span>
             </div>
         </div>
         
@@ -163,11 +163,11 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
         <div class="sb-sub" id="itemsSub" style="<?php echo ($activePage=='items' || $currentPage=='items.php' || $currentPage=='ai_demand_forecasting.php' || $currentPage=='godown_transfer.php' || $currentPage=='stock_ledger.php') ? 'display:block;' : 'display:none;'; ?>">
             <div class="sb-sub-item <?php echo ($currentPage=='items.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('items') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;"><i class="ph ph-package ui-ico sb-feat-ic" aria-hidden="true"></i> Inventory Items Master</div>
-                <a href="{{ url('items') }}?action=add" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('items') }}?action=add" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='ai_demand_forecasting.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('ai-demand-forecasting') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;"><i class="ph-fill ph-trend-up ui-ico sb-feat-ic" aria-hidden="true"></i> AI Demand Forecasting</div>
-                <span class="badge" style="background:#6366f1; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">AI</span>
+                <span class="badge" style="background:#C7FF2E; color:#0A0A0A; font-size:10px; padding:2px 6px; border-radius:10px;">AI</span>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='stock_ledger.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('stock-ledger') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;"><i class="ph-fill ph-arrows-left-right ui-ico sb-feat-ic" aria-hidden="true"></i> Stock Movement Ledger</div>
@@ -193,27 +193,27 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
         <div class="sb-sub" id="saleSub" style="<?php echo $activePage=='sale' ? 'display:block;' : 'display:none;'; ?>">
             <div class="sb-sub-item <?php echo ($currentPage=='sales_list.php' || $currentPage=='sale_invoice_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('sales-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Sale Invoices</div>
-                <a href="{{ url('sale-invoice-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('sale-invoice-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='estimates_list.php' || $currentPage=='estimate_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('estimates-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Estimate/ Quotation</div>
-                <a href="{{ url('estimate-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('estimate-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='proformas_list.php' || $currentPage=='proforma_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('proformas-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Proforma Invoice</div>
-                <a href="{{ url('proforma-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('proforma-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='sale_orders_list.php' || $currentPage=='sale_order_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('sale-orders-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Sale Order</div>
-                <a href="{{ url('sale-order-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('sale-order-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='delivery_challans_list.php' || $currentPage=='delivery_challan_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('delivery-challans-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Delivery Challan</div>
-                <a href="{{ url('delivery-challan-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('delivery-challan-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='credit_notes_list.php' || $currentPage=='credit_note_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('credit-notes-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Sale Return/ Credit Note</div>
-                <a href="{{ url('credit-note-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('credit-note-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
 
         </div>
@@ -237,27 +237,27 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
         <div class="sb-sub" id="purchaseSub" style="<?php echo $activePage=='purchase' ? 'display:block;' : 'display:none;'; ?>">
             <div class="sb-sub-item <?php echo ($currentPage=='purchase_bills_list.php' || $currentPage=='purchase_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('purchase-bills-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Purchase Bills</div>
-                <a href="{{ url('purchase-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('purchase-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='payment_out_list.php' || $currentPage=='payment_out_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('payment-out-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Payment-Out</div>
-                <a href="{{ url('payment-out-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('payment-out-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='payments_in_list.php' || $currentPage=='payment_in_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('payments-in-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Payment-In</div>
-                <a href="{{ url('payment-in-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('payment-in-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='expenses_list.php' || $currentPage=='expense_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('expenses-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Expenses</div>
-                <a href="{{ url('expense-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('expense-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='purchase_orders_list.php' || $currentPage=='purchase_order_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('purchase-orders-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Purchase Order</div>
-                <a href="{{ url('purchase-order-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('purchase-order-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='debit_notes_list.php' || $currentPage=='debit_note_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('debit-notes-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Purchase Return/ Debit Note</div>
-                <a href="{{ url('debit-note-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('debit-note-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
         </div>
         <?php endif; ?>
@@ -280,13 +280,13 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
         <div class="sb-sub" id="cashBankSub" style="<?php echo ($activePage=='cash_bank' || $currentPage=='bank_reconciliation.php') ? 'display:block;' : 'display:none;'; ?>">
             <div class="sb-sub-item <?php echo $currentPage=='bank_accounts_list.php' ? 'active' : ''; ?>" onclick="window.location.href='{{ url('bank-accounts-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Bank Accounts</div>
-                <a href="{{ url('bank-accounts-list') }}?add=1" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('bank-accounts-list') }}?add=1" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <a href="{{ url('cash-in-hand') }}" class="sb-sub-item <?php echo $currentPage=='cash_in_hand.php' ? 'active' : ''; ?>" style="display:block; text-decoration:none; color:inherit; touch-action: manipulation !important;">Cash In Hand</a>
             <a href="{{ url('cheques-list') }}" class="sb-sub-item <?php echo $currentPage=='cheques_list.php' ? 'active' : ''; ?>" style="display:block; text-decoration:none; color:inherit; touch-action: manipulation !important;">Cheques</a>
             <div class="sb-sub-item <?php echo $currentPage=='loan_accounts_list.php' ? 'active' : ''; ?>" onclick="window.location.href='{{ url('loan-accounts-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Loan Accounts</div>
-                <a href="{{ url('loan-accounts-list') }}?add=1" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('loan-accounts-list') }}?add=1" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
         </div>
 
@@ -313,7 +313,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
         <div class="sb-sub" id="costingSub" style="<?php echo $isCostingPage ? 'display:block;' : 'display:none;'; ?>">
             <div class="sb-sub-item <?php echo ($currentPage=='product_list.php' || $currentPage=='product_costing.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('product-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Add Costing</div>
-                <a href="{{ url('product-list') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('product-list') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <?php
             // Load manufacturing departments (saved via Product Costing)
@@ -364,7 +364,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
         </div>
         <div class="sb-sub" id="productionSub" style="<?php echo $isProductionPage ? 'display:block;' : 'display:none;'; ?>">
             <div class="sb-sub-item" style="cursor:pointer; touch-action: manipulation !important;" onclick="window.openQuickAddDeptModal();">
-                <div style="color:var(--blue-d);font-weight:700;">+ Add Department</div>
+                <div style="color:#0A0A0A;font-weight:700;">+ Add Department</div>
             </div>
             <?php
                         $currentDeptId = (int)($_GET['department_id'] ?? 0);
@@ -396,13 +396,13 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
         <div class="sb-sub" id="salarySub" style="<?php echo $activePage=='salary_labor' ? 'display:block;' : 'display:none;'; ?>">
             <div class="sb-sub-item <?php echo $currentPage=='employees_list.php' || $currentPage=='employee_new.php' ?'active':''; ?>" onclick="window.location.href='{{ url('employees-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Employees</div>
-                <a href="{{ url('employee-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('employee-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
             <a href="{{ url('attendance') }}" class="sb-sub-item <?php echo $currentPage=='attendance.php' ? 'active' : ''; ?>" style="display:block; text-decoration:none; color:inherit; touch-action: manipulation !important;">Attendance</a>
             <a href="{{ url('salary-list') }}" class="sb-sub-item <?php echo $currentPage=='salary_list.php' ? 'active' : ''; ?>" style="display:block; text-decoration:none; color:inherit; touch-action: manipulation !important;">Salary / Payroll</a>
             <div class="sb-sub-item <?php echo ($currentPage=='advances_list.php' || $currentPage=='advance_new.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('advances-list') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;">Employee Advance</div>
-                <a href="{{ url('advance-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#7a8497;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
+                <a href="{{ url('advance-new') }}" onclick="event.stopPropagation();" class="sb-add-btn" style="color:#5B626B;font-size:18px;text-decoration:none;font-weight:700; padding:6px;"><i class="ph ph-plus-circle"></i></a>
             </div>
         </div>
 
@@ -431,7 +431,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
             <a href="{{ url('reports') }}" class="sb-sub-item <?php echo $currentPage=='reports.php' ? 'active' : ''; ?>" style="display:block; text-decoration:none; color:inherit; touch-action: manipulation !important;"><i class="ph-fill ph-squares-four ui-ico" aria-hidden="true"></i> All Reports Hub</a>
             <div class="sb-sub-item <?php echo ($currentPage=='trial_balance_pl.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('trial-balance-pl') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;"><i class="ph-fill ph-scales ui-ico sb-feat-ic" aria-hidden="true"></i> Trial Balance &amp; P&amp;L</div>
-                <span class="badge" style="background:#3b82f6; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">Live</span>
+                <span class="badge" style="background:#C7FF2E; color:#0A0A0A; font-size:10px; padding:2px 6px; border-radius:10px;">Live</span>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='gst_return_summary.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('gst-return-summary') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;"><i class="ph-fill ph-seal-percent ui-ico sb-feat-ic" aria-hidden="true"></i> GSTR-1 &amp; GSTR-3B Summary</div>
@@ -443,7 +443,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='day_book.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('day-book') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;"><i class="ph-fill ph-notebook ui-ico sb-feat-ic" aria-hidden="true"></i> Day Book &amp; Cash Flow</div>
-                <span class="badge" style="background:#8b5cf6; color:#fff; font-size:10px; padding:2px 6px; border-radius:10px;">Daily</span>
+                <span class="badge" style="background:#C7FF2E; color:#0A0A0A; font-size:10px; padding:2px 6px; border-radius:10px;">Daily</span>
             </div>
             <div class="sb-sub-item <?php echo ($currentPage=='item_profit_report.php') ? 'active' : ''; ?>" onclick="window.location.href='{{ url('item-profit-report') }}'" style="display:flex;justify-content:space-between;align-items:center;padding-right:14px; cursor:pointer; touch-action: manipulation !important;">
                 <div style="color:inherit;flex:1;"><i class="ph-fill ph-coins ui-ico sb-feat-ic" aria-hidden="true"></i> Item-wise Profit &amp; Margins</div>
@@ -494,7 +494,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
             }
         </style>
         <div class="trial-banner-wrap" style="margin-top: auto; padding: 16px 16px 12px; border-top: 1px solid rgba(255,255,255,0.06);">
-            <a href="{{ url('plans-pricing') }}" style="display: block; text-decoration: none; color: #93c5fd; text-align: left; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+            <a href="{{ url('plans-pricing') }}" style="display: block; text-decoration: none; color: #C7FF2E; text-align: left; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
                 
                 <?php if ($trialDaysLeft > 0): ?>
                     <!-- When Trial is Active -->
@@ -502,8 +502,8 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
                         ⏳ <?php echo $trialDaysLeft; ?> days left in trial
                     </div>
                     <?php if ($trialExpiryDate): ?>
-                    <div style="font-size: 11px; color: #94a3b8; margin-top: 2px; font-weight: 500;">
-                        Expires on <?php echo $trialExpiryDate; ?> — <span style="color: #93c5fd; text-decoration: underline;">Upgrade</span>
+                    <div style="font-size: 11px; color: #5B626B; margin-top: 2px; font-weight: 500;">
+                        Expires on <?php echo $trialExpiryDate; ?> — <span style="color: #C7FF2E; text-decoration: underline;">Upgrade</span>
                     </div>
                     <?php endif; ?>
                 <?php else: ?>
@@ -512,11 +512,11 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
                         <i class="ph ph-warning ui-ico" aria-hidden="true"></i> Trial Finished!
                     </div>
                     <?php if ($trialExpiryDate): ?>
-                    <div style="font-size: 11px; color: #94a3b8; margin-top: 2px; font-weight: 500;">
+                    <div style="font-size: 11px; color: #5B626B; margin-top: 2px; font-weight: 500;">
                         Expired on <?php echo $trialExpiryDate; ?> — <span style="color: #ef4444; text-decoration: underline;">Renew Now</span>
                     </div>
                     <?php else: ?>
-                    <div style="font-size: 11px; color: #94a3b8; margin-top: 2px; font-weight: 500;">
+                    <div style="font-size: 11px; color: #5B626B; margin-top: 2px; font-weight: 500;">
                         <span style="color: #ef4444; text-decoration: underline;">Renew Now</span>
                     </div>
                     <?php endif; ?>
@@ -538,11 +538,11 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
             }
         </style>
         <div class="plan-banner-wrap" style="margin-top: auto; padding: 16px 16px 12px; border-top: 1px solid rgba(255,255,255,0.06);">
-            <a href="{{ url('plans-pricing') }}" style="display: block; text-decoration: none; color: #93c5fd; text-align: left; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+            <a href="{{ url('plans-pricing') }}" style="display: block; text-decoration: none; color: #C7FF2E; text-align: left; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
                 <div style="font-size: 13px; font-weight: 700; color: <?php echo ($planDaysLeft <= 7) ? '#f59e0b' : '#34d399'; ?>; text-transform: capitalize;">
                     &#10003; <?php echo htmlspecialchars($planBillingPeriod); ?> Plan &mdash; Active
                 </div>
-                <div style="font-size: 11px; color: #94a3b8; margin-top: 2px; font-weight: 500;">
+                <div style="font-size: 11px; color: #5B626B; margin-top: 2px; font-weight: 500;">
                     Expires on <?php echo $planExpiryDate; ?> (<?php echo $planDaysLeft; ?> days left)
                 </div>
             </a>
@@ -558,10 +558,10 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
     @media (max-width: 640px) { .ts-modal-grid { grid-template-columns: 1fr; } }
 </style>
 <div class="modal-backdrop" id="techSupportModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999999;align-items:center;justify-content:center;backdrop-filter:blur(3px);">
-    <div class="modal-box" style="background:#fff;border-radius:16px;width:100%;max-width:650px;overflow:hidden; box-sizing: border-box; text-align: left; box-shadow: 0 24px 50px rgba(0,0,0,0.25); margin: 16px;">
-        <div style="padding:24px 30px;border-bottom:1px solid #edf2f7;display:flex;justify-content:space-between;align-items:center;background:#f8fafc;">
-            <h3 style="margin:0;font-size:18px;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:12px;">
-                <div style="background:#eef4ff;color:#2563eb;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+    <div class="modal-box" style="background:#fff;border-radius:16px;width:100%;max-width:650px;overflow:hidden; box-sizing: border-box; text-align: left; box-shadow: 0 24px 50px rgba(10,10,10,0.15); margin: 16px;">
+        <div style="padding:24px 30px;border-bottom:1px solid #F7F7F1;display:flex;justify-content:space-between;align-items:center;background:#F7F7F1;">
+            <h3 style="margin:0;font-size:18px;font-weight:800;color:#0A0A0A;display:flex;align-items:center;gap:12px;">
+                <div style="background:#EEFBC9;color:#0A0A0A;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
                         <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
@@ -569,19 +569,19 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
                 </div> 
                 Technical Support
             </h3>
-            <button type="button" onclick="window.closeTechSupportModal()" style="background:none;border:none;font-size:28px;color:#a0aec0;cursor:pointer;padding:0;line-height:1;transition:color 0.2s; touch-action: manipulation !important;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='#a0aec0'">&times;</button>
+            <button type="button" onclick="window.closeTechSupportModal()" style="background:none;border:none;font-size:28px;color:#C9D0D6;cursor:pointer;padding:0;line-height:1;transition:color 0.2s; touch-action: manipulation !important;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='#a0aec0'">&times;</button>
         </div>
         <div style="padding:30px;">
-            <div style="display:flex;align-items:center;gap:20px;margin-bottom:30px;padding-bottom:30px;border-bottom:1px dashed #e2e8f0;">
-                <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg, #eef4ff, #dbeafe);display:flex;align-items:center;justify-content:center;color:#2563eb;flex-shrink:0;box-shadow:inset 0 2px 4px rgba(255,255,255,0.8), 0 4px 10px rgba(37,99,235,0.15);">
+            <div style="display:flex;align-items:center;gap:20px;margin-bottom:30px;padding-bottom:30px;border-bottom:1px dashed #F7F7F1;">
+                <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg, #EEFBC9, #EEFBC9);display:flex;align-items:center;justify-content:center;color:#0A0A0A;flex-shrink:0;box-shadow:inset 0 2px 4px rgba(255,255,255,0.8), 0 4px 10px rgba(10,10,10,0.09);">
                     <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg>
                 </div>
                 <div>
-                    <div style="font-size:20px;font-weight:800;color:#0f172a;letter-spacing:-0.3px;">Technical Support Engineer</div>
-                    <div style="font-size:14px;font-weight:600;color:#64748b;margin-top:4px;">System Specialist (Dummy)</div>
+                    <div style="font-size:20px;font-weight:800;color:#0A0A0A;letter-spacing:-0.3px;">Technical Support Engineer</div>
+                    <div style="font-size:14px;font-weight:600;color:#5B626B;margin-top:4px;">System Specialist (Dummy)</div>
                 </div>
             </div>
             
@@ -597,7 +597,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
                         <div style="font-size:16px;font-weight:800;color:#065f46;margin-top:2px;">+91 9876543211</div>
                     </div>
                 </a>
-                <a href="mailto:tech-support@example.com" style="display:flex;align-items:center;gap:16px;text-decoration:none;background:#fef2f2;padding:16px 20px;border-radius:12px;border:1px solid #fecaca;transition:transform 0.2s, box-shadow 0.2s; touch-action: manipulation !important;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(220,38,38,0.1)'" onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
+                <a href="mailto:tech-support@example.com" style="display:flex;align-items:center;gap:16px;text-decoration:none;background:#F7F7F1;padding:16px 20px;border-radius:12px;border:1px solid #fecaca;transition:transform 0.2s, box-shadow 0.2s; touch-action: manipulation !important;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(220,38,38,0.1)'" onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
                     <div style="color:#dc2626;font-size:28px;display:flex;align-items:center;justify-content:center;"><i class="ph ph-envelope-simple"></i></div>
                     <div>
                         <div style="font-size:12px;font-weight:800;color:#dc2626;text-transform:uppercase;letter-spacing:0.5px;">Email Support</div>
@@ -606,14 +606,14 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
                 </a>
             </div>
             
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:24px;">
-                <div style="font-size:13px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px;">
-                    <i class="ph ph-desktop" style="font-size:18px;color:#475569;"></i> Remote Assistance
+            <div style="background:#F7F7F1;border:1px solid #F7F7F1;border-radius:12px;padding:24px;">
+                <div style="font-size:13px;font-weight:800;color:#5B626B;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px;">
+                    <i class="ph ph-desktop" style="font-size:18px;color:#5B626B;"></i> Remote Assistance
                 </div>
-                <p style="font-size:14px;color:#64748b;margin:0 0 20px 0;line-height:1.6;">For direct system troubleshooting, please download a remote desktop tool on your computer:</p>
+                <p style="font-size:14px;color:#5B626B;margin:0 0 20px 0;line-height:1.6;">For direct system troubleshooting, please download a remote desktop tool on your computer:</p>
                 <div style="display:flex;gap:16px;">
                     <a href="https://anydesk.com/en/downloads" target="_blank" style="flex: 1;background:#fff;border:1px solid #ef4444;padding:12px;border-radius:8px;text-align:center;font-size:14px;font-weight:800;color:#ef4444;text-decoration:none;transition:all 0.2s; touch-action: manipulation !important;" onmouseover="this.style.background='#ef4444'; this.style.color='#fff'" onmouseout="this.style.background='#fff'; this.style.color='#ef4444'">AnyDesk</a>
-                    <a href="https://www.teamviewer.com/en/download/" target="_blank" style="flex:1;background:#fff;border:1px solid #2563eb;padding:12px;border-radius:8px;text-align:center;font-size:14px;font-weight:800;color:#2563eb;text-decoration:none;transition:all 0.2s; touch-action: manipulation !important;" onmouseover="this.style.background='#2563eb'; this.style.color='#fff'" onmouseout="this.style.background='#fff'; this.style.color='#2563eb'">TeamViewer</a>
+                    <a href="https://www.teamviewer.com/en/download/" target="_blank" style="flex:1;background:#fff;border:1px solid #8DBA12;padding:12px;border-radius:8px;text-align:center;font-size:14px;font-weight:800;color:#0A0A0A;text-decoration:none;transition:all 0.2s; touch-action: manipulation !important;" onmouseover="this.style.background='#2563eb'; this.style.color='#fff'" onmouseout="this.style.background='#fff'; this.style.color='#2563eb'">TeamViewer</a>
                 </div>
             </div>
         </div>
@@ -639,15 +639,15 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
 <!-- Global Modals for Sidebar Context Menu -->
 <div class="modal-backdrop" id="sidebarRenameModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;align-items:center;justify-content:center;">
     <div class="modal-box" style="background:#fff;border-radius:12px;width:100%;max-width:400px;overflow:hidden; box-sizing: border-box; text-align: left;">
-        <div style="padding:16px 20px;border-bottom:1px solid #edf2f7;display:flex;justify-content:space-between;align-items:center;">
+        <div style="padding:16px 20px;border-bottom:1px solid #F7F7F1;display:flex;justify-content:space-between;align-items:center;">
             <h3 style="margin:0;font-size:15px;font-weight:700;">Rename Department</h3>
-            <button type="button" onclick="closeSidebarRenameModal()" style="background:none;border:none;font-size:20px;color:#a0aec0;cursor:pointer; touch-action: manipulation !important;">&times;</button>
+            <button type="button" onclick="closeSidebarRenameModal()" style="background:none;border:none;font-size:20px;color:#C9D0D6;cursor:pointer; touch-action: manipulation !important;">&times;</button>
         </div>
         <div style="padding:20px;">
             <label style="font-size:11px;color:var(--muted);font-weight:600;display:block;margin-bottom:5px;text-transform:uppercase;">Department Name *</label>
             <input type="text" id="sidebarRenameInput" style="width:100%;border:1px solid var(--border);border-radius:6px;padding:9px 10px;font-size:13px;box-sizing:border-box;" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('sidebarSaveRenameBtn').click();}">
         </div>
-        <div style="padding:14px 20px;background:#f7fafc;border-top:1px solid #edf2f7;display:flex;justify-content:flex-end;gap:12px;">
+        <div style="padding:14px 20px;background:#F7F7F1;border-top:1px solid #F7F7F1;display:flex;justify-content:flex-end;gap:12px;">
             <button type="button" class="btn-cancel" onclick="closeSidebarRenameModal()" style="touch-action: manipulation !important;">Cancel</button>
             <button type="button" class="btn-save2" id="sidebarSaveRenameBtn" style="touch-action: manipulation !important;">Save</button>
         </div>
@@ -665,15 +665,15 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
     </div>
 </div>
 
-<div id="sidebarDeptActionDropdown" style="display: none; position: fixed; width: 130px; background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 999999; overflow: hidden; text-align: left;">
+<div id="sidebarDeptActionDropdown" style="display: none; position: fixed; width: 130px; background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 12px rgba(10,10,10,0.09); z-index: 999999; overflow: hidden; text-align: left;">
     <button type="button" onclick="event.stopPropagation(); triggerSidebarRename()" style="display: flex; align-items: center; width: 100%; padding: 8px 12px; font-size: 12.5px; font-weight: 600; color: var(--text); border: none; background: none; cursor: pointer; text-align: left; font-family: inherit; transition: background 0.1s; touch-action: manipulation !important;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='none'"><i class="ph ph-pencil-simple ui-ico" aria-hidden="true"></i>  Rename</button>
-    <button type="button" onclick="event.stopPropagation(); triggerSidebarDelete()" style="display: flex; align-items: center; width: 100%; padding: 8px 12px; font-size: 12.5px; font-weight: 600; color: #dc2626; border: none; background: none; cursor: pointer; text-align: left; border-top: 1px solid #f3f4f6; font-family: inherit; transition: background 0.1s; touch-action: manipulation !important;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='none'"><i class="ph ph-trash ui-ico" aria-hidden="true"></i>  Delete</button>
+    <button type="button" onclick="event.stopPropagation(); triggerSidebarDelete()" style="display: flex; align-items: center; width: 100%; padding: 8px 12px; font-size: 12.5px; font-weight: 600; color: #dc2626; border: none; background: none; cursor: pointer; text-align: left; border-top: 1px solid #F7F7F1; font-family: inherit; transition: background 0.1s; touch-action: manipulation !important;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='none'"><i class="ph ph-trash ui-ico" aria-hidden="true"></i>  Delete</button>
 </div>
 
 <!-- Mfg Item 3-dot floating menu -->
-<div id="mfgItemActionDropdown" style="display: none; position: fixed; width: 130px; background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 999999; overflow: hidden; text-align: left;">
+<div id="mfgItemActionDropdown" style="display: none; position: fixed; width: 130px; background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 12px rgba(10,10,10,0.09); z-index: 999999; overflow: hidden; text-align: left;">
     <button type="button" onclick="event.stopPropagation(); triggerMfgItemEdit()" style="display: flex; align-items: center; width: 100%; padding: 8px 12px; font-size: 12.5px; font-weight: 600; color: var(--text); border: none; background: none; cursor: pointer; text-align: left; font-family: inherit; touch-action: manipulation !important;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='none'"><i class="ph ph-pencil-simple ui-ico" aria-hidden="true"></i>  Edit</button>
-    <button type="button" onclick="event.stopPropagation(); triggerMfgItemDelete()" style="display: flex; align-items: center; width: 100%; padding: 8px 12px; font-size: 12.5px; font-weight: 600; color: #dc2626; border: none; background: none; cursor: pointer; text-align: left; border-top: 1px solid #f3f4f6; font-family: inherit; touch-action: manipulation !important;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='none'"><i class="ph ph-trash ui-ico" aria-hidden="true"></i>  Delete</button>
+    <button type="button" onclick="event.stopPropagation(); triggerMfgItemDelete()" style="display: flex; align-items: center; width: 100%; padding: 8px 12px; font-size: 12.5px; font-weight: 600; color: #dc2626; border: none; background: none; cursor: pointer; text-align: left; border-top: 1px solid #F7F7F1; font-family: inherit; touch-action: manipulation !important;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='none'"><i class="ph ph-trash ui-ico" aria-hidden="true"></i>  Delete</button>
 </div>
 
 <!-- Mfg Item Delete Confirmation Modal -->
@@ -681,7 +681,7 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
     <div style="background:#fff; border-radius:12px; width:100%; max-width:360px; padding:26px 20px; box-sizing:border-box; text-align:center; margin: 20px;">
         <div style="font-size:2rem; margin-bottom:10px;"><i class="ph ph-trash ui-ico" aria-hidden="true"></i> </div>
         <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:700;">Delete Item?</h3>
-        <p id="mfgItemDeleteText" style="color:#64748b; font-size:13px; margin:0 0 20px 0; line-height:1.4;"></p>
+        <p id="mfgItemDeleteText" style="color:#5B626B; font-size:13px; margin:0 0 20px 0; line-height:1.4;"></p>
         <div style="display:flex; justify-content:center; gap:12px;">
             <button type="button" onclick="document.getElementById('mfgItemDeleteModal').style.display='none'" style="padding:8px 20px; border:1px solid var(--border); border-radius:7px; background:#fff; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit;">Cancel</button>
             <button type="button" id="mfgItemConfirmDeleteBtn" style="padding:8px 20px; border:none; border-radius:7px; background:#dc2626; color:#fff; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit;">Yes, Delete</button>
@@ -691,22 +691,22 @@ body.sidebar-is-collapsed #appSidebar .sb-lock-btn { display: none !important; }
 
 <!-- Add Department Modal (Product Manufacturing) -->
 <div id="mfgAddDeptModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:9999999; align-items:center; justify-content:center;" onclick="if(event.target===this) closeMfgAddDeptModal()">
-    <div style="background:#fff; border-radius:14px; width:100%; max-width:380px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.25); margin:20px;">
-        <div style="padding:18px 20px 14px; border-bottom:1px solid #edf2f7; display:flex; justify-content:space-between; align-items:center;">
-            <h3 style="margin:0; font-size:15px; font-weight:700; color:#1e293b;">Add Department</h3>
-            <button type="button" onclick="closeMfgAddDeptModal()" style="background:none; border:none; font-size:22px; color:#a0aec0; cursor:pointer; padding:0; line-height:1;">&#x2715;</button>
+    <div style="background:#fff; border-radius:14px; width:100%; max-width:380px; overflow:hidden; box-shadow:0 20px 60px rgba(10,10,10,0.15); margin:20px;">
+        <div style="padding:18px 20px 14px; border-bottom:1px solid #F7F7F1; display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0; font-size:15px; font-weight:700; color:#0A0A0A;">Add Department</h3>
+            <button type="button" onclick="closeMfgAddDeptModal()" style="background:none; border:none; font-size:22px; color:#C9D0D6; cursor:pointer; padding:0; line-height:1;">&#x2715;</button>
         </div>
         <div style="padding:20px;">
-            <label style="font-size:11px; color:#64748b; font-weight:700; display:block; margin-bottom:6px; text-transform:uppercase; letter-spacing:.5px;">Department Name *</label>
+            <label style="font-size:11px; color:#5B626B; font-weight:700; display:block; margin-bottom:6px; text-transform:uppercase; letter-spacing:.5px;">Department Name *</label>
             <input type="text" id="mfgAddDeptNameInput" placeholder="e.g. Cutting, Stitching, Packing..." autocomplete="off"
-                style="width:100%; border:1.5px solid #e2e8f0; border-radius:8px; padding:10px 12px; font-size:13.5px; box-sizing:border-box; font-family:inherit; outline:none;"
+                style="width:100%; border:1.5px solid #F7F7F1; border-radius:8px; padding:10px 12px; font-size:13.5px; box-sizing:border-box; font-family:inherit; outline:none;"
                 onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e2e8f0'"
                 onkeydown="if(event.key==='Enter') saveMfgAddDept()">
             <div id="mfgAddDeptError" style="display:none; color:#dc2626; font-size:12px; margin-top:8px; font-weight:600;"></div>
         </div>
-        <div style="padding:14px 20px 18px; background:#f8fafc; border-top:1px solid #edf2f7; display:flex; justify-content:flex-end; gap:10px;">
-            <button type="button" onclick="closeMfgAddDeptModal()" style="padding:8px 18px; border:1px solid #e2e8f0; border-radius:8px; background:#fff; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; color:#374151;">Cancel</button>
-            <button type="button" id="mfgAddDeptSaveBtn" onclick="saveMfgAddDept()" style="padding:8px 22px; border:none; border-radius:8px; background:#3b82f6; color:#fff; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit;">Create</button>
+        <div style="padding:14px 20px 18px; background:#F7F7F1; border-top:1px solid #F7F7F1; display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" onclick="closeMfgAddDeptModal()" style="padding:8px 18px; border:1px solid #F7F7F1; border-radius:8px; background:#fff; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; color:#5B626B;">Cancel</button>
+            <button type="button" id="mfgAddDeptSaveBtn" onclick="saveMfgAddDept()" style="padding:8px 22px; border:none; border-radius:8px; background:#C7FF2E; color:#0A0A0A; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit;">Create</button>
         </div>
     </div>
 </div>
@@ -841,7 +841,7 @@ html body .app .main .content .btn-expand {
     cursor: pointer !important;
     overflow: hidden !important;
     transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, background 0.2s, transform 0.2s !important;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.12) !important;
+    box-shadow: 0 4px 10px rgba(10,10,10,0.07) !important;
     padding: 0 !important;
     white-space: nowrap !important;
     text-decoration: none !important;
@@ -896,7 +896,7 @@ html body .app .main .content a.btn-expand[href]:hover,
 html body .app .main .content button[type="submit"].btn-expand:hover,
 html body .app .main .content .btn-expand:hover {
     width: 110px !important;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.18) !important;
+    box-shadow: 0 6px 14px rgba(10,10,10,0.11) !important;
     transform: translateY(-2px) !important;
 }
 
@@ -921,18 +921,18 @@ html body .app .main .content .btn-share:hover { background: #059669 !important;
 
 html body .app .main .content button.btn-print,
 html body .app .main .content a.btn-print,
-html body .app .main .content .btn-print { background: #3b82f6 !important; }
+html body .app .main .content .btn-print { background: #C7FF2E !important; }
 
 html body .app .main .content button.btn-print:hover,
 html body .app .main .content a.btn-print:hover,
-html body .app .main .content .btn-print:hover { background: #2563eb !important; }
+html body .app .main .content .btn-print:hover { background: #C7FF2E !important; }
 
 /* 🚀 Dashboard back button — injected into every page's .topbar-actions */
 #sidebarDashboardBtn { 
     background: #ffffff !important; 
-    color: #0f172a !important; 
-    border: 1px solid #cbd5e1 !important; 
-    box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important; 
+    color: #0A0A0A !important; 
+    border: 1px solid #C9D0D6 !important; 
+    box-shadow: 0 1px 2px rgba(10,10,10,0.03) !important; 
     margin: 0 auto 0 0 !important; 
     font-weight: 700 !important; 
     padding: 8px 16px !important; 
@@ -944,8 +944,8 @@ html body .app .main .content .btn-print:hover { background: #2563eb !important;
     text-decoration: none !important;
 }
 #sidebarDashboardBtn:hover { 
-    background: #f8fafc !important; 
-    border-color: #94a3b8 !important; 
+    background: #F7F7F1 !important; 
+    border-color: #5B626B !important; 
 }
 
 @media screen and (max-width: 768px) {
@@ -1817,12 +1817,12 @@ window.sanitizeAccordionState = function() {
 }
 
 input[data-original-type="date"].fp-auto-done + input.form-control {
-    border: 1px solid var(--border, #e2e8f0) !important;
+    border: 1px solid var(--border, #F7F7F1) !important;
     border-radius: 6px !important;
     padding: 8px 10px !important;
     font-size: 12.5px !important;
     background: #fff !important;
-    color: var(--text, #0f172a) !important;
+    color: var(--text, #0A0A0A) !important;
 }
 </style>
 
@@ -2014,12 +2014,12 @@ window.addEventListener('keydown', function(e) {
 
 <!-- PAGE LOCK MODAL (Sidebar) -->
 <div class="am-overlay" id="sidebarPageLockModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:9999999; align-items:center; justify-content:center;" onclick="if(event.target===this) closeSidebarPageLock()">
-    <div class="am-box" style="max-width: 400px; width: 90%; background: #fff; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); display: flex; flex-direction: column; padding: 32px 28px 24px;">
+    <div class="am-box" style="max-width: 400px; width: 90%; background: #fff; border-radius: 14px; box-shadow: 0 20px 60px rgba(10,10,10,0.12); display: flex; flex-direction: column; padding: 32px 28px 24px;">
         <div class="am-header" style="display:flex; align-items:center; margin-bottom: 12px;">
-            <h3 style="margin: 0; font-size: 17px; color: #111; display:flex; align-items:center; gap:8px;"><i class="ph ph-lock-key" style="color:var(--blue);"></i> Authentication Required</h3>
+            <h3 style="margin: 0; font-size: 17px; color: #0A0A0A; display:flex; align-items:center; gap:8px;"><i class="ph ph-lock-key" style="color:#0A0A0A;"></i> Authentication Required</h3>
         </div>
         <div class="am-body">
-            <p style="font-size:13px; color:#6b7280; line-height:1.6; margin:0 0 24px;">This page is protected. Please enter the password to continue.</p>
+            <p style="font-size:13px; color:#5B626B; line-height:1.6; margin:0 0 24px;">This page is protected. Please enter the password to continue.</p>
             <input type="hidden" id="sbLockKey" value="">
             <input type="hidden" id="sbLockTargetUrl" value="">
             
@@ -2030,12 +2030,12 @@ window.addEventListener('keydown', function(e) {
                     <button type="button" class="pw-toggle-btn" data-target="sbLockPassword" style="position:absolute;right:0;top:0;height:100%;width:38px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:0;"></button>
                 </div>
                 <div style="text-align:right; margin-top: 8px;">
-                    <button type="button" onclick="toggleForgotSection()" style="background:none; border:none; color:var(--blue); font-size:12px; font-weight:600; cursor:pointer; padding:0; outline:none; text-decoration:underline;">Forgot Password?</button>
+                    <button type="button" onclick="toggleForgotSection()" style="background:none; border:none; color:#0A0A0A; font-size:12px; font-weight:600; cursor:pointer; padding:0; outline:none; text-decoration:underline;">Forgot Password?</button>
                 </div>
             </div>
             
             <div id="sbForgotSection" style="display:none; text-align: left; margin-bottom: 20px; border-top: 1px dashed var(--border); padding-top: 16px;">
-                <p style="font-size:12px; color:#4b5563; margin:0 0 12px; line-height:1.5;">Forgot your lock password? Enter your <strong>Account Login Password</strong> to reset and disable all page locks.</p>
+                <p style="font-size:12px; color:#5B626B; margin:0 0 12px; line-height:1.5;">Forgot your lock password? Enter your <strong>Account Login Password</strong> to reset and disable all page locks.</p>
                 <div style="margin-bottom: 12px;">
                     <label style="display:block; font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px;">Account Login Password</label>
                     <div style="position:relative;">
@@ -2046,11 +2046,11 @@ window.addEventListener('keydown', function(e) {
                 <button type="button" onclick="submitResetPageLocks()" style="width:100%; padding:10px 12px; border:none; background:#ef4444; color:#fff; border-radius:8px; font-weight:600; font-size:13px; cursor:pointer; transition:background .2s;" onmouseover="this.style.background='#dc2626'" onmouseout="this.style.background='#ef4444'">Reset and Disable All Locks</button>
             </div>
             
-            <div id="sbLockMessage" style="display:none;font-size:12px;padding:10px 12px;border-radius:6px;margin-bottom:16px;background:#fef2f2;color:#dc2626; text-align:left;"></div>
+            <div id="sbLockMessage" style="display:none;font-size:12px;padding:10px 12px;border-radius:6px;margin-bottom:16px;background:#F7F7F1;color:#dc2626; text-align:left;"></div>
         </div>
         <div class="am-footer" style="display:flex; gap:12px; justify-content:flex-end;">
-            <button class="btn btn-outline" style="padding:10px 24px; border:1px solid #d1d5db; background:#fff; color:#374151; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px;" onclick="closeSidebarPageLock()">Cancel</button>
-            <button class="btn btn-blue" style="padding:10px 24px; border:none; background:var(--blue); color:#fff; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px;" onclick="submitSidebarPageLock()">Unlock</button>
+            <button class="btn btn-outline" style="padding:10px 24px; border:1px solid #C9D0D6; background:#fff; color:#5B626B; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px;" onclick="closeSidebarPageLock()">Cancel</button>
+            <button class="btn btn-blue" style="padding:10px 24px; border:none; background:var(--blue); color:#0A0A0A; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px;" onclick="submitSidebarPageLock()">Unlock</button>
         </div>
     </div>
 </div>

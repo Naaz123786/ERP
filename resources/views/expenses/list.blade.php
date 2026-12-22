@@ -3,7 +3,7 @@
 @section('title', 'Expenses Register — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
         <i class="ph-bold ph-receipt" style="color: #ef4444;"></i>
         <span>Expenses & Vouchers</span>
     </div>
@@ -22,7 +22,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .expenses-page-wrapper {
@@ -37,7 +37,7 @@
     .exp-kpi-strip {
         padding: 16px 24px;
         background: #ffffff;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 16px;
@@ -57,8 +57,8 @@
     }
 
     .exp-kpi-card {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         padding: 12px 16px;
         display: flex;
@@ -75,21 +75,21 @@
         font-size: 19px;
         flex-shrink: 0;
     }
-    .exp-kpi-icon.red { background: #fee2e2; color: #dc2626; }
-    .exp-kpi-icon.blue { background: #e0f2fe; color: #0284c7; }
-    .exp-kpi-icon.purple { background: #f3e8ff; color: #9333ea; }
-    .exp-kpi-icon.amber { background: #fef3c7; color: #d97706; }
+    .exp-kpi-icon.red { background: #F7F7F1; color: #dc2626; }
+    .exp-kpi-icon.blue { background: #EEFBC9; color: #0A0A0A; }
+    .exp-kpi-icon.purple { background: #EEFBC9; color: #0A0A0A; }
+    .exp-kpi-icon.amber { background: #fef3c7; color: #0A0A0A; }
 
     .exp-kpi-val {
         font-size: 17px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         line-height: 1.2;
     }
     .exp-kpi-lbl {
         font-size: 11.5px;
         font-weight: 600;
-        color: #64748b;
+        color: #5B626B;
         margin-top: 2px;
     }
 
@@ -105,14 +105,14 @@
         width: 300px;
         min-width: 260px;
         background: #ffffff;
-        border-right: 1px solid #e2e8f0;
+        border-right: 1px solid #F7F7F1;
         display: flex;
         flex-direction: column;
         flex-shrink: 0;
     }
     .exp-cat-header {
         padding: 14px 18px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -120,7 +120,7 @@
     .exp-cat-header span {
         font-size: 12px;
         font-weight: 800;
-        color: #475569;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
@@ -134,13 +134,13 @@
         align-items: center;
         justify-content: space-between;
         padding: 12px 18px;
-        border-bottom: 1px solid #f8fafc;
+        border-bottom: 1px solid #F7F7F1;
         text-decoration: none;
         transition: all 0.15s ease;
         border-left: 3px solid transparent;
     }
     .exp-cat-item:hover {
-        background: #f8fafc;
+        background: #F7F7F1;
     }
     .exp-cat-item.active {
         background: #f0fdf4;
@@ -149,7 +149,7 @@
     .exp-cat-name {
         font-size: 13px;
         font-weight: 600;
-        color: #1e293b;
+        color: #0A0A0A;
     }
     .exp-cat-item.active .exp-cat-name {
         font-weight: 800;
@@ -158,7 +158,7 @@
     .exp-cat-badge {
         font-size: 12px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
     }
     .exp-cat-item.active .exp-cat-badge {
         color: #16a34a;
@@ -170,14 +170,14 @@
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     /* Content Toolbar */
     .exp-content-toolbar {
         padding: 14px 24px;
         background: #ffffff;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -192,7 +192,7 @@
     .exp-category-title {
         font-size: 17px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
     }
     .exp-category-pill {
@@ -200,7 +200,7 @@
         align-items: center;
         padding: 4px 10px;
         border-radius: 6px;
-        background: #fee2e2;
+        background: #F7F7F1;
         color: #b91c1c;
         font-size: 12px;
         font-weight: 800;
@@ -215,17 +215,17 @@
         left: 10px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 15px;
     }
     .exp-search-input {
         width: 100%;
         padding: 7px 12px 7px 32px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
         font-size: 12.5px;
         outline: none;
-        background: #f8fafc;
+        background: #F7F7F1;
         box-sizing: border-box;
     }
     .exp-search-input:focus {
@@ -248,10 +248,10 @@
 
     .exp-table-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         overflow: hidden;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
     }
 
     .exp-desktop-table {
@@ -260,21 +260,21 @@
         border-spacing: 0;
     }
     .exp-desktop-table th {
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 12px 16px;
         font-size: 11.5px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .exp-desktop-table td {
         padding: 13px 16px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         font-size: 13px;
-        color: #1e293b;
+        color: #0A0A0A;
         vertical-align: middle;
     }
     .exp-desktop-table tr:hover td {
@@ -288,12 +288,12 @@
         border-radius: 6px;
         font-size: 11px;
         font-weight: 700;
-        background: #f1f5f9;
-        color: #475569;
+        background: #F7F7F1;
+        color: #5B626B;
     }
     .badge-payment.cash { background: #dcfce7; color: #166534; }
-    .badge-payment.bank { background: #e0f2fe; color: #075985; }
-    .badge-payment.upi { background: #f3e8ff; color: #6b21a8; }
+    .badge-payment.bank { background: #EEFBC9; color: #075985; }
+    .badge-payment.upi { background: #EEFBC9; color: #0A0A0A; }
 
     /* Topbar Add Button */
     .btn-topbar-add {
@@ -301,17 +301,17 @@
         align-items: center;
         gap: 6px;
         padding: 7px 16px;
-        background: #0f172a;
+        background: #0A0A0A;
         color: #ffffff;
         border-radius: 8px;
         font-size: 12.5px;
         font-weight: 700;
         text-decoration: none;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+        box-shadow: 0 2px 6px rgba(10,10,10,0.09);
         transition: all 0.15s ease;
     }
     .btn-topbar-add:hover {
-        background: #1e293b;
+        background: #0A0A0A;
         color: #fff;
     }
 
@@ -355,7 +355,7 @@
             overflow-x: auto;
             padding: 10px 14px;
             background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #F7F7F1;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
         }
@@ -367,19 +367,19 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: 700;
-            background: #f1f5f9;
-            color: #475569;
+            background: #F7F7F1;
+            color: #5B626B;
             text-decoration: none;
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #F7F7F1;
         }
         .mob-cat-chip.active {
-            background: #0f172a;
+            background: #0A0A0A;
             color: #ffffff;
-            border-color: #0f172a;
+            border-color: #0A0A0A;
         }
 
         .mob-expense-cards-list {
@@ -390,10 +390,10 @@
 
         .mob-exp-card {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #F7F7F1;
             border-radius: 12px;
             padding: 14px 16px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 1px 3px rgba(10,10,10,0.02);
             text-decoration: none;
             color: inherit;
             display: block;
@@ -401,7 +401,7 @@
         }
         .mob-exp-card:active {
             transform: scale(0.99);
-            background: #f8fafc;
+            background: #F7F7F1;
         }
 
         .mob-exp-top {
@@ -413,7 +413,7 @@
         .mob-exp-title {
             font-size: 14px;
             font-weight: 800;
-            color: #0f172a;
+            color: #0A0A0A;
         }
         .mob-exp-amount {
             font-size: 15px;
@@ -426,7 +426,7 @@
             align-items: center;
             justify-content: space-between;
             font-size: 11.5px;
-            color: #64748b;
+            color: #5B626B;
         }
 
         /* Mobile FAB Button */
@@ -520,7 +520,7 @@
         <div class="exp-category-sidebar">
             <div class="exp-cat-header">
                 <span>Expense Categories</span>
-                <span style="font-size: 11px; background: #f1f5f9; padding: 2px 8px; border-radius: 10px; color: #64748b; font-weight: 700;">
+                <span style="font-size: 11px; background: #F7F7F1; padding: 2px 8px; border-radius: 10px; color: #5B626B; font-weight: 700;">
                     {{ $categories->count() }}
                 </span>
             </div>
@@ -532,7 +532,7 @@
                         <div class="exp-cat-badge">₹{{ number_format($cat->expenses_sum_total_amount ?? 0, 0) }}</div>
                     </a>
                 @empty
-                    <div style="padding: 28px; text-align: center; color: #94a3b8; font-size: 13px;">
+                    <div style="padding: 28px; text-align: center; color: #5B626B; font-size: 13px;">
                         No expense categories found.
                     </div>
                 @endforelse
@@ -584,18 +584,18 @@
                             <tbody>
                                 @forelse($expenses as $exp)
                                     <tr class="exp-data-row" onclick="location.href='{{ route('expense-new') }}?id={{ $exp->id }}'" style="cursor: pointer;">
-                                        <td style="font-weight: 700; color: #475569;">
+                                        <td style="font-weight: 700; color: #5B626B;">
                                             {{ \Carbon\Carbon::parse($exp->expense_date)->format('d M Y') }}
                                         </td>
-                                        <td style="font-weight: 800; color: #0f172a;">
+                                        <td style="font-weight: 800; color: #0A0A0A;">
                                             #{{ $exp->expense_no ?? $exp->id }}
                                         </td>
                                         <td>
-                                            <div style="font-weight: 700; color: #0f172a;">
+                                            <div style="font-weight: 700; color: #0A0A0A;">
                                                 {{ $exp->party?->party_name ?? $exp->notes ?? 'Expense Voucher' }}
                                             </div>
                                             @if($exp->description && $exp->description !== $exp->notes)
-                                                <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">{{ Str::limit($exp->description, 45) }}</div>
+                                                <div style="font-size: 11.5px; color: #5B626B; margin-top: 2px;">{{ Str::limit($exp->description, 45) }}</div>
                                             @endif
                                         </td>
                                         <td>
@@ -611,14 +611,14 @@
                                             ₹{{ number_format($exp->total_amount, 2) }}
                                         </td>
                                         <td style="text-align: center;">
-                                            <a href="{{ route('expense-new') }}?id={{ $exp->id }}" style="color: #6366f1; font-size: 16px; text-decoration: none;" title="Edit Voucher">
+                                            <a href="{{ route('expense-new') }}?id={{ $exp->id }}" style="color: #C7FF2E; font-size: 16px; text-decoration: none;" title="Edit Voucher">
                                                 <i class="ph-bold ph-pencil-simple"></i>
                                             </a>
                                         </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="6" style="padding: 40px; text-align: center; color: #94a3b8;">
+                                        <td colspan="6" style="padding: 40px; text-align: center; color: #5B626B;">
                                             <i class="ph-bold ph-receipt" style="font-size: 32px; display: block; margin-bottom: 8px;"></i>
                                             No expenses recorded in this category yet.
                                         </td>
@@ -637,7 +637,7 @@
                                         <div class="mob-exp-title">
                                             {{ $exp->party?->party_name ?? $exp->notes ?? 'Expense Voucher' }}
                                         </div>
-                                        <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">
+                                        <div style="font-size: 11.5px; color: #5B626B; margin-top: 2px;">
                                             #{{ $exp->expense_no ?? $exp->id }} · {{ \Carbon\Carbon::parse($exp->expense_date)->format('d M Y') }}
                                         </div>
                                     </div>
@@ -649,11 +649,11 @@
                                     <span class="badge-payment">
                                         {{ $exp->payment_type ?? 'Cash' }}
                                     </span>
-                                    <span style="color: #6366f1; font-weight: 700;">Edit →</span>
+                                    <span style="color: #C7FF2E; font-weight: 700;">Edit →</span>
                                 </div>
                             </a>
                         @empty
-                            <div style="padding: 40px 20px; text-align: center; color: #94a3b8; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0;">
+                            <div style="padding: 40px 20px; text-align: center; color: #5B626B; background: #fff; border-radius: 12px; border: 1px solid #F7F7F1;">
                                 <i class="ph-bold ph-receipt" style="font-size: 32px; display: block; margin-bottom: 8px;"></i>
                                 No expenses in this category.
                             </div>
@@ -661,8 +661,8 @@
                     </div>
 
                 @else
-                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 300px; color: #94a3b8;">
-                        <i class="ph-bold ph-folder-open" style="font-size: 40px; margin-bottom: 12px; color: #cbd5e1;"></i>
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 300px; color: #5B626B;">
+                        <i class="ph-bold ph-folder-open" style="font-size: 40px; margin-bottom: 12px; color: #C9D0D6;"></i>
                         <p style="font-size: 14px; font-weight: 600;">Select a category to view and record expenses.</p>
                     </div>
                 @endif

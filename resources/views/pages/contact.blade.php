@@ -4,8 +4,8 @@
     @section('title', 'Contact Us — Successworks')
 
     @section('topbar-title')
-        <div style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-            <i class="ph ph-phone-call" style="color: #2563eb;"></i> Contact Us
+        <div style="font-size: 18px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+            <i class="ph ph-phone-call" style="color: #0A0A0A;"></i> Contact Us
         </div>
     @endsection
 
@@ -41,7 +41,7 @@
                 align-items: center;
                 justify-content: space-between;
                 padding: 16px 28px;
-                background: #0f172a;
+                background: #0A0A0A;
             }
             .public-topbar .brand {
                 color: #fff;
@@ -53,7 +53,7 @@
                 gap: 8px;
             }
             .public-topbar .login-link {
-                color: #cbd5e1;
+                color: #C9D0D6;
                 font-weight: 600;
                 font-size: 13.5px;
                 text-decoration: none;
@@ -68,14 +68,14 @@
             }
         </style>
     </head>
-    <body style="background: #f8fafc; margin: 0; padding: 0;">
+    <body style="background: #F7F7F1; margin: 0; padding: 0;">
         <div class="public-topbar">
             <div style="display:flex; align-items:center; gap:12px;">
                 <a href="{{ route('login') }}" onclick="if(document.referrer && document.referrer.indexOf(window.location.host) !== -1 && document.referrer !== window.location.href){ history.back(); return false; }" style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; background:rgba(255,255,255,0.12); color:#fff; text-decoration:none; font-size:18px;" title="Back">
                     <i class="ph-bold ph-arrow-left"></i>
                 </a>
                 <a class="brand" href="{{ route('login') }}">
-                    <i class="ph-fill ph-buildings" style="color: #3b82f6; font-size: 20px;"></i> Successworks
+                    <i class="ph-fill ph-buildings" style="color: #0A0A0A; font-size: 20px;"></i> Successworks
                 </a>
             </div>
             <a class="login-link" href="{{ route('login') }}">Log in</a>

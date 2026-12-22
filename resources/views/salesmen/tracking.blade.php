@@ -3,8 +3,8 @@
 @section('title', 'Salesman Live GPS Tracking — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-map-pin" style="color: #2563eb;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-map-pin" style="color: #0A0A0A;"></i>
         <span>Live GPS Route &amp; Field Map</span>
     </div>
 @endsection
@@ -24,7 +24,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -55,17 +55,17 @@
         gap: 6px;
         padding: 8px 14px;
         background: #fff;
-        color: #475569;
+        color: #5B626B;
         border-radius: 9px;
         text-decoration: none;
         font-size: 13px;
         font-weight: 700;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         transition: all 0.15s ease;
     }
     .btn-topbar-back:hover {
-        background: #f1f5f9;
-        color: #0f172a;
+        background: #F7F7F1;
+        color: #0A0A0A;
     }
 
     .desktop-back-nav {
@@ -74,13 +74,13 @@
         gap: 6px;
         font-size: 13px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-decoration: none;
         margin-bottom: 8px;
         transition: color 0.15s;
     }
     .desktop-back-nav:hover {
-        color: #2563eb;
+        color: #0A0A0A;
     }
 
     .tr-top-strip {
@@ -94,24 +94,24 @@
     .tr-top-strip h1 {
         font-size: 22px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.4px;
     }
     .tr-top-strip p {
         font-size: 13px;
-        color: #64748b;
+        color: #5B626B;
         margin: 4px 0 0;
     }
 
     /* Filter Bar */
     .tr-filter-bar {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 14px 18px;
         margin-bottom: 20px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.01);
     }
     .tr-filter-form {
         display: flex;
@@ -121,21 +121,21 @@
     }
     .tr-select, .tr-date {
         padding: 9px 14px;
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13.5px;
         font-weight: 700;
         background: #fff;
-        color: #0f172a;
+        color: #0A0A0A;
         outline: none;
     }
     .tr-select:focus, .tr-date:focus {
-        border-color: #2563eb;
+        border-color: #8DBA12;
     }
     .tr-btn-refresh {
         padding: 9px 18px;
-        background: #2563eb;
-        color: #fff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border: none;
         border-radius: 9px;
         font-weight: 700;
@@ -144,17 +144,17 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 4px 12px rgba(10,10,10,0.15);
         transition: all 0.15s ease;
     }
     .tr-btn-refresh:hover {
-        background: #1d4ed8;
+        background: #C7FF2E;
     }
 
     /* Agent Info Card */
     .agent-status-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 18px 22px;
         margin-bottom: 20px;
@@ -163,7 +163,7 @@
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 16px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
     }
     .agent-status-left {
         display: flex;
@@ -174,23 +174,23 @@
         width: 48px;
         height: 48px;
         border-radius: 14px;
-        background: linear-gradient(135deg, #2563eb, #1d4ed8);
-        color: #fff;
+        background: linear-gradient(135deg, #C7FF2E, #C7FF2E);
+        color: #0A0A0A;
         font-size: 18px;
         font-weight: 800;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 4px 12px rgba(10,10,10,0.15);
     }
     .agent-status-name {
         font-size: 17px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .agent-status-sub {
         font-size: 12.5px;
-        color: #64748b;
+        color: #5B626B;
         margin-top: 2px;
     }
     .agent-status-right {
@@ -206,30 +206,30 @@
     .stat-pill-label {
         font-size: 10.5px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.4px;
     }
     .stat-pill-val {
         font-size: 16px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin-top: 2px;
     }
 
     /* Map Box */
     .map-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 16px;
         margin-bottom: 22px;
         overflow: hidden;
-        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 4px 18px rgba(10,10,10,0.03);
     }
     .map-header {
         padding: 16px 22px;
         background: #ffffff;
-        border-bottom: 1px solid #edf2f7;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -239,7 +239,7 @@
     .map-title {
         font-size: 15px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         display: flex;
         align-items: center;
         gap: 8px;
@@ -247,7 +247,7 @@
     #trackingMap {
         width: 100%;
         height: 500px;
-        background: #f1f5f9;
+        background: #F7F7F1;
     }
     @media (max-width: 768px) {
         #trackingMap {
@@ -258,15 +258,15 @@
     /* Checkpoint Table Card */
     .rep-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02);
     }
     .rep-card-header {
         padding: 16px 22px;
         background: #ffffff;
-        border-bottom: 1px solid #edf2f7;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -279,20 +279,20 @@
         font-size: 13.5px;
     }
     .rep-tbl th {
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 12px 18px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         font-size: 11.5px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .rep-tbl td {
         padding: 14px 18px;
-        border-bottom: 1px solid #f1f5f9;
-        color: #1e293b;
+        border-bottom: 1px solid #F7F7F1;
+        color: #0A0A0A;
         vertical-align: middle;
     }
     .rep-tbl tr:hover td {
@@ -320,7 +320,7 @@
         <div class="tr-filter-bar">
             <form method="GET" action="{{ route('salesmen-tracking') }}" class="tr-filter-form">
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <label style="font-size: 12px; font-weight: 800; color: #475569; text-transform: uppercase;">Agent:</label>
+                    <label style="font-size: 12px; font-weight: 800; color: #5B626B; text-transform: uppercase;">Agent:</label>
                     <select name="salesman_id" onchange="this.form.submit()" class="tr-select">
                         @forelse($salesmen as $sm)
                             <option value="{{ $sm->id }}" {{ $salesmanId == $sm->id ? 'selected' : '' }}>
@@ -333,7 +333,7 @@
                 </div>
 
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <label style="font-size: 12px; font-weight: 800; color: #475569; text-transform: uppercase;">Date:</label>
+                    <label style="font-size: 12px; font-weight: 800; color: #5B626B; text-transform: uppercase;">Date:</label>
                     <input type="date" name="date" value="{{ $date }}" onchange="this.form.submit()" class="tr-date">
                 </div>
 
@@ -382,10 +382,10 @@
         <div class="map-card">
             <div class="map-header">
                 <div class="map-title">
-                    <i class="ph-bold ph-map-trifold" style="color: #2563eb;"></i>
+                    <i class="ph-bold ph-map-trifold" style="color: #0A0A0A;"></i>
                     <span>Travel Route Map ({{ \Carbon\Carbon::parse($date)->format('d M Y') }})</span>
                 </div>
-                <span style="font-size: 12px; color: #64748b; font-weight: 600;">Interactive GPS Waypoints &bull; OpenStreetMap</span>
+                <span style="font-size: 12px; color: #5B626B; font-weight: 600;">Interactive GPS Waypoints &bull; OpenStreetMap</span>
             </div>
             <div id="trackingMap"></div>
         </div>
@@ -393,11 +393,11 @@
         {{-- Checkpoints Log Table --}}
         <div class="rep-card">
             <div class="rep-card-header">
-                <div style="font-size: 15px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-                    <i class="ph-bold ph-list-numbers" style="color: #2563eb;"></i>
+                <div style="font-size: 15px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+                    <i class="ph-bold ph-list-numbers" style="color: #0A0A0A;"></i>
                     <span>Waypoints &amp; Checkpoint History ({{ $locations->count() }})</span>
                 </div>
-                <span style="font-size: 12px; color: #64748b;">Chronological GPS fixes</span>
+                <span style="font-size: 12px; color: #5B626B;">Chronological GPS fixes</span>
             </div>
 
             <div style="overflow-x: auto;">
@@ -415,30 +415,30 @@
                     <tbody>
                         @forelse($locations as $idx => $loc)
                         <tr>
-                            <td style="color: #94a3b8; font-weight: 700;">{{ $idx + 1 }}</td>
-                            <td style="font-weight: 700; color: #0f172a;">
-                                <i class="ph-bold ph-clock" style="color: #64748b; font-size: 13px; margin-right: 4px;"></i>
+                            <td style="color: #5B626B; font-weight: 700;">{{ $idx + 1 }}</td>
+                            <td style="font-weight: 700; color: #0A0A0A;">
+                                <i class="ph-bold ph-clock" style="color: #5B626B; font-size: 13px; margin-right: 4px;"></i>
                                 {{ \Carbon\Carbon::parse($loc->tracked_at)->format('h:i:s A') }}
                             </td>
-                            <td style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #334155; font-weight: 600;">{{ $loc->lat }}</td>
-                            <td style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #334155; font-weight: 600;">{{ $loc->lng }}</td>
+                            <td style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #5B626B; font-weight: 600;">{{ $loc->lat }}</td>
+                            <td style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #5B626B; font-weight: 600;">{{ $loc->lng }}</td>
                             <td>
-                                <span style="background: #eff6ff; color: #1d4ed8; padding: 3px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; border: 1px solid #bfdbfe;">
+                                <span style="background: #EEFBC9; color: #0A0A0A; padding: 3px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; border: 1px solid #C9D0D6;">
                                     {{ $loc->status ?: 'online' }}
                                 </span>
                             </td>
                             <td style="text-align: right;">
-                                <a href="https://www.google.com/maps?q={{ $loc->lat }},{{ $loc->lng }}" target="_blank" style="padding: 6px 12px; background: #f8fafc; color: #2563eb; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                <a href="https://www.google.com/maps?q={{ $loc->lat }},{{ $loc->lng }}" target="_blank" style="padding: 6px 12px; background: #F7F7F1; color: #0A0A0A; border: 1px solid #C9D0D6; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
                                     <i class="ph-bold ph-arrow-square-out"></i> GMaps
                                 </a>
                             </td>
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="6" style="text-align: center; padding: 56px 20px; color: #94a3b8;">
-                                <i class="ph-duotone ph-navigation-arrow" style="font-size: 40px; display: block; margin-bottom: 10px; color: #cbd5e1;"></i>
-                                <div style="font-size: 15px; font-weight: 700; color: #475569;">No GPS coordinate fixes logged for this salesman</div>
-                                <div style="font-size: 12.5px; color: #94a3b8; margin-top: 4px;">Date: {{ \Carbon\Carbon::parse($date)->format('d M Y') }}. Ask the agent to open the tracker screen on their mobile device.</div>
+                            <td colspan="6" style="text-align: center; padding: 56px 20px; color: #5B626B;">
+                                <i class="ph-duotone ph-navigation-arrow" style="font-size: 40px; display: block; margin-bottom: 10px; color: #C9D0D6;"></i>
+                                <div style="font-size: 15px; font-weight: 700; color: #5B626B;">No GPS coordinate fixes logged for this salesman</div>
+                                <div style="font-size: 12.5px; color: #5B626B; margin-top: 4px;">Date: {{ \Carbon\Carbon::parse($date)->format('d M Y') }}. Ask the agent to open the tracker screen on their mobile device.</div>
                             </td>
                         </tr>
                         @endforelse

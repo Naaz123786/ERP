@@ -3,8 +3,8 @@
 @section('title', 'Purchase Bills – Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-shopping-cart-simple" style="color: #2563eb;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-shopping-cart-simple" style="color: #0A0A0A;"></i>
         <span>Purchase Bills</span>
     </div>
 @endsection
@@ -55,7 +55,7 @@
     .purch-title-block h1 {
         font-size: 24px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0 0 4px 0;
         letter-spacing: -0.5px;
         display: flex;
@@ -64,7 +64,7 @@
     }
     .purch-title-block p {
         font-size: 13px;
-        color: #64748b;
+        color: #5B626B;
         margin: 0;
         font-weight: 500;
     }
@@ -74,20 +74,20 @@
         align-items: center;
         gap: 8px;
         padding: 10px 20px;
-        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-        color: #ffffff !important;
+        background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+        color: #0A0A0A !important;
         border-radius: 12px;
         font-size: 13.5px;
         font-weight: 700;
         text-decoration: none;
-        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+        box-shadow: 0 4px 14px rgba(10,10,10,0.21);
         transition: all 0.2s ease;
         border: none;
         cursor: pointer;
     }
     .sw-btn-purch:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+        box-shadow: 0 6px 20px rgba(10,10,10,0.27);
         color: #ffffff;
     }
 
@@ -109,13 +109,13 @@
         background: #ffffff;
         border-radius: 18px;
         padding: 18px 20px;
-        border: 1px solid rgba(226, 232, 240, 0.85);
-        box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+        border: 1px solid rgba(247,247,241,0.85);
+        box-shadow: 0 4px 16px -2px rgba(10,10,10,0.02);
         transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .purch-kpi-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 10px 24px -4px rgba(10,10,10,0.05);
     }
     @media (max-width: 600px) {
         .purch-kpi-card { padding: 14px; border-radius: 14px; }
@@ -130,7 +130,7 @@
     .kpi-label {
         font-size: 12.5px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
@@ -153,7 +153,7 @@
     .kpi-value {
         font-size: 24px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin-bottom: 4px;
         letter-spacing: -0.5px;
         line-height: 1.2;
@@ -164,7 +164,7 @@
 
     .kpi-sub {
         font-size: 12px;
-        color: #94a3b8;
+        color: #5B626B;
         font-weight: 600;
         display: flex;
         align-items: center;
@@ -174,18 +174,18 @@
         .kpi-sub { font-size: 10.5px; }
     }
 
-    .kpi-purch .kpi-icon-pill { background: #eff6ff; color: #2563eb; }
+    .kpi-purch .kpi-icon-pill { background: #EEFBC9; color: #0A0A0A; }
     .kpi-paid .kpi-icon-pill { background: #ecfdf5; color: #059669; }
-    .kpi-due .kpi-icon-pill { background: #fef2f2; color: #dc2626; }
-    .kpi-count .kpi-icon-pill { background: #fff7ed; color: #ea580c; }
+    .kpi-due .kpi-icon-pill { background: #F7F7F1; color: #dc2626; }
+    .kpi-count .kpi-icon-pill { background: #F7F7F1; color: #0A0A0A; }
 
     /* ── FILTER TOOLBAR ───────────────────────────────────────────── */
     .purch-toolbar {
         background: #ffffff;
         border-radius: 18px;
         padding: 16px 20px;
-        border: 1px solid rgba(226, 232, 240, 0.85);
-        box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.03);
+        border: 1px solid rgba(247,247,241,0.85);
+        box-shadow: 0 4px 16px -2px rgba(10,10,10,0.02);
         margin-bottom: 22px;
         display: flex;
         flex-direction: column;
@@ -211,35 +211,35 @@
         left: 14px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 18px;
         pointer-events: none;
     }
     .search-input {
         width: 100%;
         padding: 10px 14px 10px 42px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         box-sizing: border-box;
         transition: all 0.2s ease;
         outline: none;
     }
     .search-input:focus {
         background: #ffffff;
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
     .filter-select {
         padding: 10px 14px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         font-size: 13px;
         font-weight: 600;
-        color: #334155;
+        color: #5B626B;
         outline: none;
         cursor: pointer;
     }
@@ -261,25 +261,25 @@
         border-radius: 20px;
         font-size: 12.5px;
         font-weight: 700;
-        color: #64748b;
-        background: #f1f5f9;
+        color: #5B626B;
+        background: #F7F7F1;
         border: 1px solid transparent;
         cursor: pointer;
         transition: all 0.15s ease;
         white-space: nowrap;
     }
-    .status-tab:hover { background: #e2e8f0; color: #1e293b; }
+    .status-tab:hover { background: #F7F7F1; color: #0A0A0A; }
     .status-tab.active {
-        background: #0f172a;
+        background: #0A0A0A;
         color: #ffffff;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.12);
     }
     .status-tab .tab-badge {
         font-size: 11px;
         padding: 1px 7px;
         border-radius: 10px;
-        background: #cbd5e1;
-        color: #334155;
+        background: #C9D0D6;
+        color: #5B626B;
     }
     .status-tab.active .tab-badge {
         background: rgba(255, 255, 255, 0.2);
@@ -290,8 +290,8 @@
     .purch-table-card {
         background: #ffffff;
         border-radius: 18px;
-        border: 1px solid rgba(226, 232, 240, 0.85);
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+        border: 1px solid rgba(247,247,241,0.85);
+        box-shadow: 0 4px 20px -2px rgba(10,10,10,0.02);
         overflow: hidden;
     }
     @media (max-width: 768px) {
@@ -309,33 +309,33 @@
         text-align: left;
         font-size: 11px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.6px;
-        background: #f8fafc;
-        border-bottom: 1.5px solid #e2e8f0;
+        background: #F7F7F1;
+        border-bottom: 1.5px solid #F7F7F1;
     }
     .sw-data-table td {
         padding: 14px 18px;
-        color: #334155;
-        border-bottom: 1px solid #f1f5f9;
+        color: #5B626B;
+        border-bottom: 1px solid #F7F7F1;
         vertical-align: middle;
     }
     .sw-data-table tbody tr { cursor: pointer; }
-    .sw-data-table tbody tr:hover td { background: #fafafa; }
+    .sw-data-table tbody tr:hover td { background: #F7F7F1; }
     .sw-data-table tbody tr:last-child td { border-bottom: none; }
 
     .party-cell { display: flex; align-items: center; gap: 12px; }
     .party-avatar {
         width: 36px; height: 36px; border-radius: 10px;
-        background: linear-gradient(135deg, #eff6ff, #dbeafe);
-        color: #2563eb; display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #EEFBC9, #EEFBC9);
+        color: #0A0A0A; display: flex; align-items: center; justify-content: center;
         font-weight: 800; font-size: 13px; flex-shrink: 0;
     }
     .inv-chip {
         display: inline-flex; align-items: center; gap: 5px; font-family: monospace;
-        font-weight: 700; font-size: 12.5px; color: #0f172a; background: #f8fafc;
-        padding: 4px 8px; border-radius: 8px; border: 1px solid #e2e8f0;
+        font-weight: 700; font-size: 12.5px; color: #0A0A0A; background: #F7F7F1;
+        padding: 4px 8px; border-radius: 8px; border: 1px solid #F7F7F1;
     }
 
     .badge-status {
@@ -344,19 +344,19 @@
         text-transform: uppercase;
     }
     .badge-status.paid { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
-    .badge-status.partial { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-    .badge-status.unpaid { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .badge-status.partial { background: #F7F7F1; color: #0A0A0A; border: 1px solid #fde68a; }
+    .badge-status.unpaid { background: #F7F7F1; color: #dc2626; border: 1px solid #fecaca; }
 
     .action-btn-group { display: inline-flex; align-items: center; gap: 6px; }
     .action-btn {
         width: 32px; height: 32px; border-radius: 8px; display: flex;
-        align-items: center; justify-content: center; border: 1px solid #e2e8f0;
-        background: #ffffff; color: #64748b; font-size: 15px; cursor: pointer;
+        align-items: center; justify-content: center; border: 1px solid #F7F7F1;
+        background: #ffffff; color: #5B626B; font-size: 15px; cursor: pointer;
         text-decoration: none; transition: all 0.15s ease;
     }
-    .action-btn:hover { background: #f8fafc; color: #0f172a; }
-    .action-btn.edit:hover { color: #2563eb; background: #eff6ff; }
-    .action-btn.delete:hover { color: #dc2626; background: #fef2f2; }
+    .action-btn:hover { background: #F7F7F1; color: #0A0A0A; }
+    .action-btn.edit:hover { color: #0A0A0A; background: #EEFBC9; }
+    .action-btn.delete:hover { color: #dc2626; background: #F7F7F1; }
 
     /* ── MOBILE CARDS VIEW ────────────────────────────────────────── */
     .purch-mobile-list {
@@ -371,8 +371,8 @@
     .purch-mob-card {
         background: #ffffff;
         border-radius: 16px;
-        border: 1px solid rgba(226, 232, 240, 0.9);
-        box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.04);
+        border: 1px solid rgba(247,247,241,0.9);
+        box-shadow: 0 4px 14px -2px rgba(10,10,10,0.02);
         padding: 16px;
     }
     .mob-card-head {
@@ -383,34 +383,34 @@
     }
     .mob-party-avatar {
         width: 40px; height: 40px; border-radius: 12px;
-        background: linear-gradient(135deg, #eff6ff, #dbeafe);
-        color: #2563eb; display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #EEFBC9, #EEFBC9);
+        color: #0A0A0A; display: flex; align-items: center; justify-content: center;
         font-size: 15px; font-weight: 800; flex-shrink: 0;
     }
     .mob-party-info h3 {
-        font-size: 15px; font-weight: 800; color: #0f172a; margin: 0; line-height: 1.25;
+        font-size: 15px; font-weight: 800; color: #0A0A0A; margin: 0; line-height: 1.25;
     }
-    .mob-party-info span { font-size: 11.5px; color: #64748b; font-weight: 600; }
+    .mob-party-info span { font-size: 11.5px; color: #5B626B; font-weight: 600; }
 
     .mob-finance-strip {
         display: grid; grid-template-columns: 1fr 1fr 1fr;
-        background: #f8fafc; border-radius: 12px; padding: 10px 12px;
-        margin-bottom: 14px; border: 1px solid #f1f5f9; text-align: center;
+        background: #F7F7F1; border-radius: 12px; padding: 10px 12px;
+        margin-bottom: 14px; border: 1px solid #F7F7F1; text-align: center;
     }
     .mob-fin-col { display: flex; flex-direction: column; gap: 2px; }
-    .mob-fin-col:not(:last-child) { border-right: 1px solid #e2e8f0; }
-    .mob-fin-label { font-size: 10.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
-    .mob-fin-val { font-size: 13.5px; font-weight: 800; color: #0f172a; }
+    .mob-fin-col:not(:last-child) { border-right: 1px solid #F7F7F1; }
+    .mob-fin-label { font-size: 10.5px; font-weight: 700; color: #5B626B; text-transform: uppercase; }
+    .mob-fin-val { font-size: 13.5px; font-weight: 800; color: #0A0A0A; }
 
     .mob-action-row {
-        display: flex; align-items: center; gap: 8px; border-top: 1px solid #f1f5f9; padding-top: 12px;
+        display: flex; align-items: center; gap: 8px; border-top: 1px solid #F7F7F1; padding-top: 12px;
     }
     .mob-act-btn {
         flex: 1; display: inline-flex; align-items: center; justify-content: center;
         gap: 6px; padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
-        text-decoration: none; border: 1px solid #e2e8f0; background: #ffffff; color: #334155;
+        text-decoration: none; border: 1px solid #F7F7F1; background: #ffffff; color: #5B626B;
     }
-    .mob-act-btn.primary { background: #f8fafc; color: #2563eb; border-color: #bfdbfe; }
+    .mob-act-btn.primary { background: #F7F7F1; color: #0A0A0A; border-color: #C9D0D6; }
     .mob-act-btn.del { flex: 0 0 36px; color: #dc2626; border-color: #fecaca; }
 
     /* Mobile FAB */
@@ -418,20 +418,20 @@
     @media (max-width: 768px) {
         .mobile-fab-btn {
             display: flex; position: fixed; bottom: 24px; right: 20px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: #ffffff !important; padding: 12px 20px; border-radius: 30px;
+            background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+            color: #0A0A0A !important; padding: 12px 20px; border-radius: 30px;
             font-size: 14px; font-weight: 800; align-items: center; gap: 8px;
-            box-shadow: 0 6px 24px rgba(37, 99, 235, 0.45); text-decoration: none; z-index: 999;
+            box-shadow: 0 6px 24px rgba(10,10,10,0.27); text-decoration: none; z-index: 999;
         }
     }
 
     .sw-empty-state {
         text-align: center; padding: 60px 20px; background: #ffffff;
-        border-radius: 18px; border: 1px dashed #cbd5e1;
+        border-radius: 18px; border: 1px dashed #C9D0D6;
     }
     .sw-empty-icon {
-        width: 64px; height: 64px; border-radius: 20px; background: #eff6ff;
-        color: #2563eb; display: inline-flex; align-items: center; justify-content: center;
+        width: 64px; height: 64px; border-radius: 20px; background: #EEFBC9;
+        color: #0A0A0A; display: inline-flex; align-items: center; justify-content: center;
         font-size: 32px; margin-bottom: 16px;
     }
 </style>
@@ -444,7 +444,7 @@
     <div class="purch-header-row">
         <div class="purch-title-block">
             <h1>
-                <i class="ph-bold ph-shopping-bag" style="color: #2563eb;"></i>
+                <i class="ph-bold ph-shopping-bag" style="color: #0A0A0A;"></i>
                 Purchase Bills
             </h1>
             <p>Manage and track all supplier invoices, raw materials, and purchases</p>
@@ -470,7 +470,7 @@
             <div class="kpi-sub">
                 <span>{{ $totalCount }} {{ $totalCount === 1 ? 'Bill' : 'Bills' }}</span>
                 &bull;
-                <span style="color:#2563eb;">Total Billed</span>
+                <span style="color:#0A0A0A;">Total Billed</span>
             </div>
         </div>
 
@@ -513,7 +513,7 @@
                     <i class="ph-bold ph-files"></i>
                 </div>
             </div>
-            <div class="kpi-value" style="color: #ea580c;">{{ $totalCount }}</div>
+            <div class="kpi-value" style="color: #0A0A0A;">{{ $totalCount }}</div>
             <div class="kpi-sub">
                 <span>In Selected Period</span>
             </div>
@@ -547,9 +547,9 @@
                 @if($range === 'custom')
                 <div style="display:flex; align-items:center; gap:8px;">
                     <input type="date" name="from" value="{{ $from }}" class="filter-select" style="padding:7px 10px;">
-                    <span style="color:#94a3b8; font-weight:700;">to</span>
+                    <span style="color:#5B626B; font-weight:700;">to</span>
                     <input type="date" name="to" value="{{ $to }}" class="filter-select" style="padding:7px 10px;">
-                    <button type="submit" style="padding:8px 14px; background:#0f172a; color:#fff; border:none; border-radius:10px; font-weight:700; cursor:pointer;">Apply</button>
+                    <button type="submit" style="padding:8px 14px; background:#0A0A0A; color:#fff; border:none; border-radius:10px; font-weight:700; cursor:pointer;">Apply</button>
                 </div>
                 @endif
             </div>
@@ -610,11 +610,11 @@
                         data-search="{{ strtolower($partyName . ' ' . $p->bill_number) }}"
                         onclick="location.href='{{ route('purchase-new') }}?id={{ $p->id }}'">
                         
-                        <td style="text-align: center; color: #94a3b8; font-weight: 600;">{{ $i + 1 }}</td>
+                        <td style="text-align: center; color: #5B626B; font-weight: 600;">{{ $i + 1 }}</td>
 
                         <td>
                             <div class="inv-chip">
-                                <i class="ph-bold ph-file-text" style="color: #2563eb;"></i>
+                                <i class="ph-bold ph-file-text" style="color: #0A0A0A;"></i>
                                 {{ $p->bill_number ?: '—' }}
                             </div>
                         </td>
@@ -622,15 +622,15 @@
                         <td>
                             <div class="party-cell">
                                 <div class="party-avatar">{{ $initials }}</div>
-                                <span style="font-weight: 700; color: #0f172a;">{{ $partyName }}</span>
+                                <span style="font-weight: 700; color: #0A0A0A;">{{ $partyName }}</span>
                             </div>
                         </td>
 
-                        <td style="text-align: center; color: #64748b; font-weight: 600;">
+                        <td style="text-align: center; color: #5B626B; font-weight: 600;">
                             {{ \Carbon\Carbon::parse($p->bill_date)->format('d M Y') }}
                         </td>
 
-                        <td style="text-align: right; font-weight: 800; font-size: 14px; color: #0f172a;">
+                        <td style="text-align: right; font-weight: 800; font-size: 14px; color: #0A0A0A;">
                             ₹{{ number_format($p->total_amount, 2) }}
                         </td>
 
@@ -666,8 +666,8 @@
                                 <div class="sw-empty-icon">
                                     <i class="ph-bold ph-shopping-bag"></i>
                                 </div>
-                                <h3 style="font-size:18px; font-weight:800; color:#0f172a; margin:0 0 6px 0;">No Purchase Bills Found</h3>
-                                <p style="font-size:13.5px; color:#64748b; margin:0 0 20px 0;">No vendor bills recorded in this period.</p>
+                                <h3 style="font-size:18px; font-weight:800; color:#0A0A0A; margin:0 0 6px 0;">No Purchase Bills Found</h3>
+                                <p style="font-size:13.5px; color:#5B626B; margin:0 0 20px 0;">No vendor bills recorded in this period.</p>
                                 <a href="{{ route('purchase-new') }}" class="sw-btn-purch" style="display:inline-flex; margin:0 auto;">
                                     <i class="ph-bold ph-plus-circle"></i> Add First Bill
                                 </a>
@@ -698,7 +698,7 @@
                 
                 <div class="mob-card-head">
                     <div class="inv-chip">
-                        <i class="ph-bold ph-file-text" style="color: #2563eb;"></i>
+                        <i class="ph-bold ph-file-text" style="color: #0A0A0A;"></i>
                         <span>{{ $p->bill_number ?: '—' }}</span>
                     </div>
                     <span class="badge-status {{ $statusClass }}">
@@ -745,8 +745,8 @@
                 <div class="sw-empty-icon">
                     <i class="ph-bold ph-shopping-bag"></i>
                 </div>
-                <h3 style="font-size:18px; font-weight:800; color:#0f172a; margin:0 0 6px 0;">No Purchase Bills</h3>
-                <p style="font-size:13.5px; color:#64748b; margin:0 0 16px 0;">No bills found for this time period.</p>
+                <h3 style="font-size:18px; font-weight:800; color:#0A0A0A; margin:0 0 6px 0;">No Purchase Bills</h3>
+                <p style="font-size:13.5px; color:#5B626B; margin:0 0 16px 0;">No bills found for this time period.</p>
                 <a href="{{ route('purchase-new') }}" class="sw-btn-purch" style="display:inline-flex; margin:0 auto;">
                     <i class="ph-bold ph-plus-circle"></i> Add Bill
                 </a>

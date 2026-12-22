@@ -3,8 +3,8 @@
 @section('title', 'Cheques Register — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-receipt" style="color: #6366f1;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-receipt" style="color: #C7FF2E;"></i>
         <span>Cheque Details &amp; Clearance</span>
     </div>
 @endsection
@@ -22,7 +22,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -59,7 +59,7 @@
     .chq-top-strip h1 {
         font-size: 22px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.5px;
     }
@@ -69,18 +69,18 @@
         align-items: center;
         gap: 6px;
         padding: 8px 18px;
-        background: #4f46e5;
-        color: #ffffff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border: none;
         border-radius: 8px;
         font-size: 13px;
         font-weight: 800;
         cursor: pointer;
-        box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.15);
         transition: all 0.15s ease;
     }
     .btn-topbar-cheque:hover {
-        background: #4338ca;
+        background: #C7FF2E;
     }
 
     /* KPI Summary Row */
@@ -103,10 +103,10 @@
 
     .chq-kpi-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 18px 20px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
         display: flex;
         align-items: center;
         gap: 14px;
@@ -121,21 +121,21 @@
         font-size: 22px;
         flex-shrink: 0;
     }
-    .chq-kpi-icon.indigo { background: #eef2ff; color: #4f46e5; }
-    .chq-kpi-icon.amber { background: #fef3c7; color: #d97706; }
+    .chq-kpi-icon.indigo { background: #EEFBC9; color: #0A0A0A; }
+    .chq-kpi-icon.amber { background: #fef3c7; color: #0A0A0A; }
     .chq-kpi-icon.green { background: #dcfce7; color: #16a34a; }
-    .chq-kpi-icon.blue { background: #e0f2fe; color: #0284c7; }
+    .chq-kpi-icon.blue { background: #EEFBC9; color: #0A0A0A; }
 
     .chq-kpi-val {
         font-size: 19px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         line-height: 1.2;
     }
     .chq-kpi-lbl {
         font-size: 11.5px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.4px;
         margin-top: 3px;
@@ -144,7 +144,7 @@
     /* Toolbar & Search & Tabs */
     .chq-toolbar {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px 14px 0 0;
         padding: 14px 20px;
         display: flex;
@@ -164,14 +164,14 @@
         font-size: 12px;
         font-weight: 700;
         border: 1px solid transparent;
-        background: #f1f5f9;
-        color: #475569;
+        background: #F7F7F1;
+        color: #5B626B;
         cursor: pointer;
         transition: all 0.15s ease;
     }
     .chq-tab-btn.active {
-        background: #4f46e5;
-        color: #ffffff;
+        background: #C7FF2E;
+        color: #0A0A0A;
     }
 
     .chq-search-box {
@@ -183,32 +183,32 @@
         left: 12px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 16px;
     }
     .chq-search-input {
         width: 100%;
         padding: 8px 12px 8px 36px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 9px;
         font-size: 13px;
         outline: none;
-        background: #f8fafc;
+        background: #F7F7F1;
         box-sizing: border-box;
     }
     .chq-search-input:focus {
-        border-color: #4f46e5;
+        border-color: #8DBA12;
         background: #fff;
     }
 
     /* Table Container Card */
     .chq-table-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-top: none;
         border-radius: 0 0 14px 14px;
         overflow: hidden;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02);
         margin-bottom: 24px;
     }
 
@@ -218,21 +218,21 @@
         border-spacing: 0;
     }
     .chq-desktop-table th {
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 12px 18px;
         font-size: 11.5px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .chq-desktop-table td {
         padding: 13px 18px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         font-size: 13px;
-        color: #1e293b;
+        color: #0A0A0A;
         vertical-align: middle;
     }
     .chq-desktop-table tr:hover td {
@@ -250,8 +250,8 @@
         text-transform: capitalize;
     }
     .badge-status.cleared { background: #dcfce7; color: #15803d; }
-    .badge-status.pending { background: #fef3c7; color: #b45309; }
-    .badge-status.bounced, .badge-status.cancelled { background: #fee2e2; color: #b91c1c; }
+    .badge-status.pending { background: #fef3c7; color: #0A0A0A; }
+    .badge-status.bounced, .badge-status.cancelled { background: #F7F7F1; color: #b91c1c; }
 
     .badge-direction {
         display: inline-flex;
@@ -262,7 +262,7 @@
         font-weight: 700;
     }
     .badge-direction.received { background: #dcfce7; color: #166534; }
-    .badge-direction.issued { background: #eff6ff; color: #1e40af; }
+    .badge-direction.issued { background: #EEFBC9; color: #0A0A0A; }
 
     /* ── MOBILE ADAPTATIONS ────────────────────────────────────────── */
     .mob-cheque-list {
@@ -292,10 +292,10 @@
         }
         .mob-cheque-card {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #F7F7F1;
             border-radius: 14px;
             padding: 14px 16px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 1px 3px rgba(10,10,10,0.02);
         }
         .mob-cheque-top {
             display: flex;
@@ -306,13 +306,13 @@
         .mob-cheque-num {
             font-size: 14.5px;
             font-weight: 800;
-            color: #0f172a;
+            color: #0A0A0A;
             letter-spacing: 0.5px;
         }
         .mob-cheque-party {
             font-size: 13px;
             font-weight: 700;
-            color: #334155;
+            color: #5B626B;
             margin-top: 2px;
         }
         .mob-cheque-meta {
@@ -320,10 +320,10 @@
             align-items: center;
             justify-content: space-between;
             font-size: 12px;
-            color: #64748b;
+            color: #5B626B;
             margin-top: 8px;
             padding-top: 8px;
-            border-top: 1px dashed #f1f5f9;
+            border-top: 1px dashed #F7F7F1;
         }
 
         .mobile-fab-btn {
@@ -336,10 +336,10 @@
             width: 54px;
             height: 54px;
             border-radius: 28px;
-            background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
-            color: #ffffff;
+            background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+            color: #0A0A0A;
             font-size: 24px;
-            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+            box-shadow: 0 6px 20px rgba(10,10,10,0.24);
             border: none;
             cursor: pointer;
             z-index: 99;
@@ -350,7 +350,7 @@
     .modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.55);
+        background: rgba(10,10,10,0.55);
         backdrop-filter: blur(5px);
         display: flex;
         align-items: center;
@@ -371,11 +371,11 @@
         width: 100%;
         max-width: 460px;
         overflow: hidden;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 25px 50px -12px rgba(10,10,10,0.15);
     }
     .modal-hdr {
         padding: 18px 22px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -384,13 +384,13 @@
         margin: 0;
         font-size: 17px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .modal-hdr button {
         background: none;
         border: none;
         font-size: 22px;
-        color: #94a3b8;
+        color: #5B626B;
         cursor: pointer;
     }
     .modal-bdy {
@@ -403,7 +403,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -412,23 +412,23 @@
         width: 100%;
         box-sizing: border-box;
         padding: 9px 13px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 9px;
         font-size: 13px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #fff;
         outline: none;
         transition: border-color 0.15s ease;
     }
     .form-input-custom:focus {
-        border-color: #4f46e5;
-        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
 
     .modal-ftr {
         padding: 16px 22px;
-        background: #fafafa;
-        border-top: 1px solid #f1f5f9;
+        background: #F7F7F1;
+        border-top: 1px solid #F7F7F1;
         display: flex;
         justify-content: flex-end;
         gap: 10px;
@@ -436,23 +436,23 @@
     .btn-modal-cancel {
         padding: 9px 18px;
         background: #fff;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         cursor: pointer;
     }
     .btn-modal-save {
         padding: 9px 24px;
-        background: #4f46e5;
-        color: #fff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border: none;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 800;
         cursor: pointer;
-        box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.15);
     }
 </style>
 @endpush
@@ -471,7 +471,7 @@
         {{-- Top Navigation Header --}}
         <div class="chq-top-strip">
             <div>
-                <a href="{{ route('cash-bank') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
+                <a href="{{ route('cash-bank') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
                     <i class="ph-bold ph-arrow-left"></i> Cash &amp; Bank Hub
                 </a>
                 <h1>Cheque Details</h1>
@@ -507,7 +507,7 @@
                     <i class="ph-bold ph-clock"></i>
                 </div>
                 <div>
-                    <div class="chq-kpi-val" style="color: #b45309;">₹{{ number_format($pendingTotal, 2) }}</div>
+                    <div class="chq-kpi-val" style="color: #0A0A0A;">₹{{ number_format($pendingTotal, 2) }}</div>
                     <div class="chq-kpi-lbl">Pending Clearance</div>
                 </div>
             </div>
@@ -571,8 +571,8 @@
                         <tbody>
                             @foreach($cheques as $idx => $c)
                                 <tr class="chq-data-row" data-status="{{ $c->status }}" data-type="{{ $c->cheque_type }}">
-                                    <td style="color: #94a3b8; font-weight: 700;">{{ $idx + 1 }}</td>
-                                    <td style="font-weight: 800; color: #0f172a; font-family: monospace; font-size: 13.5px;">
+                                    <td style="color: #5B626B; font-weight: 700;">{{ $idx + 1 }}</td>
+                                    <td style="font-weight: 800; color: #0A0A0A; font-family: monospace; font-size: 13.5px;">
                                         {{ $c->cheque_number }}
                                     </td>
                                     <td>
@@ -580,13 +580,13 @@
                                             {{ $c->cheque_type }}
                                         </span>
                                     </td>
-                                    <td style="font-weight: 700; color: #0f172a;">
+                                    <td style="font-weight: 700; color: #0A0A0A;">
                                         {{ $c->party->party_name ?? '—' }}
                                     </td>
-                                    <td style="color: #475569;">
+                                    <td style="color: #5B626B;">
                                         {{ $c->bank_name ?: '—' }}
                                     </td>
-                                    <td style="color: #64748b; font-weight: 600;">
+                                    <td style="color: #5B626B; font-weight: 600;">
                                         {{ \Carbon\Carbon::parse($c->cheque_date)->format('d M Y') }}
                                     </td>
                                     <td>
@@ -594,7 +594,7 @@
                                             {{ $c->status }}
                                         </span>
                                     </td>
-                                    <td style="text-align: right; font-weight: 800; color: #0f172a; font-size: 14px;">
+                                    <td style="text-align: right; font-weight: 800; color: #0A0A0A; font-size: 14px;">
                                         ₹{{ number_format($c->amount, 2) }}
                                     </td>
                                 </tr>
@@ -612,10 +612,10 @@
                                     <div class="mob-cheque-num">#{{ $c->cheque_number }}</div>
                                     <div class="mob-cheque-party">{{ $c->party->party_name ?? 'General Party' }}</div>
                                     @if($c->bank_name)
-                                        <div style="font-size: 11px; color: #64748b; margin-top: 1px;">{{ $c->bank_name }}</div>
+                                        <div style="font-size: 11px; color: #5B626B; margin-top: 1px;">{{ $c->bank_name }}</div>
                                     @endif
                                 </div>
-                                <div style="font-size: 15px; font-weight: 800; color: #0f172a;">
+                                <div style="font-size: 15px; font-weight: 800; color: #0A0A0A;">
                                     ₹{{ number_format($c->amount, 2) }}
                                 </div>
                             </div>
@@ -631,10 +631,10 @@
                 </div>
             @else
                 {{-- Empty State --}}
-                <div style="text-align: center; padding: 60px 20px; color: #94a3b8;">
-                    <i class="ph-bold ph-receipt" style="font-size: 40px; display: block; margin-bottom: 12px; color: #cbd5e1;"></i>
-                    <h2 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 4px 0;">No Cheques to Show</h2>
-                    <p style="font-size: 13px; color: #64748b; margin: 0 0 20px 0;">You haven't recorded any post-dated or cleared cheques yet.</p>
+                <div style="text-align: center; padding: 60px 20px; color: #5B626B;">
+                    <i class="ph-bold ph-receipt" style="font-size: 40px; display: block; margin-bottom: 12px; color: #C9D0D6;"></i>
+                    <h2 style="font-size: 18px; font-weight: 800; color: #0A0A0A; margin: 0 0 4px 0;">No Cheques to Show</h2>
+                    <p style="font-size: 13px; color: #5B626B; margin: 0 0 20px 0;">You haven't recorded any post-dated or cleared cheques yet.</p>
                     <button type="button" class="btn-topbar-cheque" onclick="openChequeModal()">
                         <i class="ph-bold ph-plus"></i> Add Your First Cheque
                     </button>
@@ -663,11 +663,11 @@
             @csrf
             <div class="modal-bdy">
                 <div style="display: flex; gap: 20px; margin-bottom: 16px;">
-                    <label style="display: flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; color: #0f172a; font-weight: 700;">
-                        <input type="radio" name="cheque_type" value="Received" checked style="accent-color: #4f46e5;"> Received (Payment In)
+                    <label style="display: flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; color: #0A0A0A; font-weight: 700;">
+                        <input type="radio" name="cheque_type" value="Received" checked style="accent-color: #0A0A0A;"> Received (Payment In)
                     </label>
-                    <label style="display: flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; color: #0f172a; font-weight: 700;">
-                        <input type="radio" name="cheque_type" value="Issued" style="accent-color: #4f46e5;"> Issued (Payment Out)
+                    <label style="display: flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; color: #0A0A0A; font-weight: 700;">
+                        <input type="radio" name="cheque_type" value="Issued" style="accent-color: #0A0A0A;"> Issued (Payment Out)
                     </label>
                 </div>
 

@@ -19,7 +19,7 @@
         width: 100%;
         height: calc(100vh - 60px);
         -webkit-overflow-scrolling: touch;
-        background: #f1f5f9;
+        background: #F7F7F1;
     }
 
     .report-container {
@@ -31,9 +31,9 @@
 
     .pay-card {
         background: #fff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 4px 20px rgba(10,10,10,0.03);
         overflow: hidden;
     }
 
@@ -42,18 +42,18 @@
         align-items: center;
         justify-content: space-between;
         padding: 18px 28px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
     }
 
     .pay-title {
         font-size: 18px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
     }
 
     .pay-close-btn {
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 18px;
         text-decoration: none;
         font-weight: bold;
@@ -61,7 +61,7 @@
     }
 
     .pay-close-btn:hover {
-        color: #0f172a;
+        color: #0A0A0A;
     }
 
     .pay-body-grid {
@@ -79,7 +79,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 8px;
     }
 
@@ -87,10 +87,10 @@
         width: 100%;
         box-sizing: border-box;
         padding: 10px 14px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #fff;
         outline: none;
         transition: border-color 0.15s, box-shadow 0.15s;
@@ -102,21 +102,21 @@
     }
 
     .nested-pay-box {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         padding: 16px;
         margin-bottom: 18px;
     }
 
     .btn-attach {
-        background: #f8fafc;
-        border: 1px solid #cbd5e1;
+        background: #F7F7F1;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
         padding: 8px 14px;
         font-size: 12px;
         font-weight: 700;
-        color: #334155;
+        color: #5B626B;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
@@ -129,15 +129,15 @@
         justify-content: flex-end;
         gap: 10px;
         padding: 16px 28px;
-        background: #fafafa;
-        border-top: 1px solid #f1f5f9;
+        background: #F7F7F1;
+        border-top: 1px solid #F7F7F1;
     }
 
     .btn-cancel {
         padding: 9px 20px;
         background: #fff;
-        color: #475569;
-        border: 1px solid #cbd5e1;
+        color: #5B626B;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
         font-size: 13px;
         font-weight: 700;
@@ -147,8 +147,8 @@
     .btn-save-new {
         padding: 9px 20px;
         background: #fff;
-        color: #0f172a;
-        border: 1px solid #cbd5e1;
+        color: #0A0A0A;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
         font-size: 13px;
         font-weight: 800;
@@ -223,9 +223,9 @@
                                 <input type="text" name="reference_no" placeholder="Reference No." class="form-input">
                             </div>
 
-                            <a href="javascript:void(0)" style="font-size: 12px; font-weight: 700; color: #2563eb; text-decoration: none; display: block; margin-bottom: 14px;">+ Add Payment type</a>
+                            <a href="javascript:void(0)" style="font-size: 12px; font-weight: 700; color: #0A0A0A; text-decoration: none; display: block; margin-bottom: 14px;">+ Add Payment type</a>
 
-                            <div style="font-size: 13.5px; font-weight: 800; color: #0f172a; border-top: 1px solid #e2e8f0; padding-top: 10px;">
+                            <div style="font-size: 13.5px; font-weight: 800; color: #0A0A0A; border-top: 1px solid #F7F7F1; padding-top: 10px;">
                                 Total payment: ₹<span id="totalPaymentSpan">0.00</span>
                             </div>
                         </div>
@@ -263,7 +263,7 @@
 
                         <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; margin-top: 24px;">
                             <label class="form-label" style="margin-bottom: 0; width: 100px; font-size: 14px;">Received</label>
-                            <input type="number" step="0.01" min="0.01" name="total_received" id="totalReceivedInput" value="{{ $payment ? $payment->total_received : '' }}" required placeholder="0.00" class="form-input" style="flex: 1; font-size: 16px; font-weight: 800; color: #0f172a;" oninput="syncFromReceived(this.value)">
+                            <input type="number" step="0.01" min="0.01" name="total_received" id="totalReceivedInput" value="{{ $payment ? $payment->total_received : '' }}" required placeholder="0.00" class="form-input" style="flex: 1; font-size: 16px; font-weight: 800; color: #0A0A0A;" oninput="syncFromReceived(this.value)">
                         </div>
                     </div>
                 </div>

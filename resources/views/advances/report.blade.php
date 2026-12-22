@@ -3,8 +3,8 @@
 @section('title', 'Employee Advances Report — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph ph-chart-bar" style="color: #2563eb;"></i> Employee Advances Statement
+    <div style="font-size: 18px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph ph-chart-bar" style="color: #0A0A0A;"></i> Employee Advances Statement
     </div>
 @endsection
 
@@ -36,9 +36,9 @@
 
     .rep-card {
         background: #fff;
-        border: 1px solid var(--border, #e2e8f0);
+        border: 1px solid var(--border, #F7F7F1);
         border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(20,40,80,.04);
+        box-shadow: 0 2px 10px rgba(10,10,10,0.02);
         margin-bottom: 24px;
         overflow: hidden;
     }
@@ -47,9 +47,9 @@
         padding: 14px 20px;
         font-size: 14px;
         font-weight: 800;
-        color: #0f172a;
-        background: #f8fafc;
-        border-bottom: 1px solid var(--border, #e2e8f0);
+        color: #0A0A0A;
+        background: #F7F7F1;
+        border-bottom: 1px solid var(--border, #F7F7F1);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -61,19 +61,19 @@
         font-size: 13px;
     }
     .rep-tbl th {
-        background: #fafbfc;
+        background: #F7F7F1;
         padding: 12px 16px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         font-size: 11.5px;
         text-transform: uppercase;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .rep-tbl td {
         padding: 12px 16px;
-        border-bottom: 1px solid #f1f5f9;
-        color: #1e293b;
+        border-bottom: 1px solid #F7F7F1;
+        color: #0A0A0A;
     }
 </style>
 @endpush
@@ -85,21 +85,21 @@
         <!-- Header Actions & Filters -->
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
             <div>
-                <a href="{{ route('advances-list') }}" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px;">
+                <a href="{{ route('advances-list') }}" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px;">
                     <i class="ph ph-arrow-left"></i> Back to Advances
                 </a>
-                <h1 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0;">Employee Advances &amp; Recoveries Statement</h1>
-                <p style="font-size: 13px; color: #64748b; margin: 2px 0 0;">Employee-wise consolidated summary of advances, total recovered, and outstanding balance.</p>
+                <h1 style="font-size: 22px; font-weight: 800; color: #0A0A0A; margin: 0;">Employee Advances &amp; Recoveries Statement</h1>
+                <p style="font-size: 13px; color: #5B626B; margin: 2px 0 0;">Employee-wise consolidated summary of advances, total recovered, and outstanding balance.</p>
             </div>
 
             <form method="GET" action="{{ route('advance-report') }}" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <select name="range" onchange="this.form.submit()" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 600; background: #fff; color: #334155;">
+                <select name="range" onchange="this.form.submit()" style="padding: 8px 12px; border: 1px solid #C9D0D6; border-radius: 8px; font-size: 13px; font-weight: 600; background: #fff; color: #5B626B;">
                     <option value="this_month" {{ $range == 'this_month' ? 'selected' : '' }}>This Month</option>
                     <option value="last_month" {{ $range == 'last_month' ? 'selected' : '' }}>Last Month</option>
                     <option value="this_year" {{ $range == 'this_year' ? 'selected' : '' }}>This Year</option>
                 </select>
 
-                <select name="employee_id" onchange="this.form.submit()" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 600; background: #fff; color: #334155;">
+                <select name="employee_id" onchange="this.form.submit()" style="padding: 8px 12px; border: 1px solid #C9D0D6; border-radius: 8px; font-size: 13px; font-weight: 600; background: #fff; color: #5B626B;">
                     <option value="">All Employees</option>
                     @foreach($employees as $emp)
                         <option value="{{ $emp->id }}" {{ $employeeId == $emp->id ? 'selected' : '' }}>
@@ -108,7 +108,7 @@
                     @endforeach
                 </select>
 
-                <button type="button" onclick="window.print()" style="padding: 8px 14px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                <button type="button" onclick="window.print()" style="padding: 8px 14px; background: #F7F7F1; color: #5B626B; border: 1px solid #C9D0D6; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
                     <i class="ph ph-printer"></i> Print
                 </button>
             </form>
@@ -117,21 +117,21 @@
         <!-- Summary Totals -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px;">
             <div class="rep-card" style="padding: 18px 20px; margin-bottom: 0;">
-                <div style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Advances Issued</div>
-                <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin-top: 4px;">
+                <div style="font-size: 12px; font-weight: 700; color: #5B626B; text-transform: uppercase;">Total Advances Issued</div>
+                <div style="font-size: 22px; font-weight: 800; color: #0A0A0A; margin-top: 4px;">
                     ₹{{ number_format($reportData->sum('total_given'), 2) }}
                 </div>
             </div>
 
             <div class="rep-card" style="padding: 18px 20px; margin-bottom: 0;">
-                <div style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Recovered</div>
+                <div style="font-size: 12px; font-weight: 700; color: #5B626B; text-transform: uppercase;">Total Recovered</div>
                 <div style="font-size: 22px; font-weight: 800; color: #16a34a; margin-top: 4px;">
                     ₹{{ number_format($reportData->sum('total_recovered'), 2) }}
                 </div>
             </div>
 
             <div class="rep-card" style="padding: 18px 20px; margin-bottom: 0;">
-                <div style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Outstanding</div>
+                <div style="font-size: 12px; font-weight: 700; color: #5B626B; text-transform: uppercase;">Total Outstanding</div>
                 <div style="font-size: 22px; font-weight: 800; color: #ef4444; margin-top: 4px;">
                     ₹{{ number_format($reportData->sum('total_pending'), 2) }}
                 </div>
@@ -142,7 +142,7 @@
         <div class="rep-card">
             <div class="rep-card-header">
                 <span><i class="ph ph-users"></i> Staff Advance Balances ({{ $reportData->count() }} Employees)</span>
-                <span style="font-size: 12px; color: #64748b; font-weight: 600;">Period: {{ \Carbon\Carbon::parse($from)->format('d M Y') }} - {{ \Carbon\Carbon::parse($to)->format('d M Y') }}</span>
+                <span style="font-size: 12px; color: #5B626B; font-weight: 600;">Period: {{ \Carbon\Carbon::parse($from)->format('d M Y') }} - {{ \Carbon\Carbon::parse($to)->format('d M Y') }}</span>
             </div>
 
             <div style="overflow-x: auto;">
@@ -162,12 +162,12 @@
                     <tbody>
                         @forelse($reportData as $i => $row)
                         <tr>
-                            <td style="color: #94a3b8; font-weight: 600;">{{ $i + 1 }}</td>
-                            <td style="font-weight: 700; color: #0f172a;">{{ $row->employee_name }}</td>
-                            <td style="color: #475569;">{{ $row->designation ?: '—' }}</td>
-                            <td style="color: #64748b;">{{ $row->phone_number ?: '—' }}</td>
-                            <td style="text-align: center; font-weight: 600; color: #2563eb;">{{ $row->advance_count }}</td>
-                            <td style="text-align: right; font-weight: 700; color: #0f172a;">₹{{ number_format($row->total_given, 2) }}</td>
+                            <td style="color: #5B626B; font-weight: 600;">{{ $i + 1 }}</td>
+                            <td style="font-weight: 700; color: #0A0A0A;">{{ $row->employee_name }}</td>
+                            <td style="color: #5B626B;">{{ $row->designation ?: '—' }}</td>
+                            <td style="color: #5B626B;">{{ $row->phone_number ?: '—' }}</td>
+                            <td style="text-align: center; font-weight: 600; color: #0A0A0A;">{{ $row->advance_count }}</td>
+                            <td style="text-align: right; font-weight: 700; color: #0A0A0A;">₹{{ number_format($row->total_given, 2) }}</td>
                             <td style="text-align: right; font-weight: 700; color: #16a34a;">₹{{ number_format($row->total_recovered, 2) }}</td>
                             <td style="text-align: right; font-weight: 800; color: {{ $row->total_pending > 0 ? '#ef4444' : '#16a34a' }};">
                                 ₹{{ number_format(max(0, $row->total_pending), 2) }}
@@ -175,7 +175,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="8" style="text-align: center; padding: 40px; color: #94a3b8;">
+                            <td colspan="8" style="text-align: center; padding: 40px; color: #5B626B;">
                                 No employee advance records found for this period.
                             </td>
                         </tr>

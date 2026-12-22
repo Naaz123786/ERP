@@ -3,8 +3,8 @@
 @section('title', 'Salesman Master & Field Agents — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-map-pin-line" style="color: #2563eb;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-map-pin-line" style="color: #0A0A0A;"></i>
         <span>Salesman Master</span>
     </div>
 @endsection
@@ -27,7 +27,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -58,13 +58,13 @@
         gap: 6px;
         font-size: 13px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-decoration: none;
         margin-bottom: 8px;
         transition: color 0.15s;
     }
     .desktop-back-nav:hover {
-        color: #2563eb;
+        color: #0A0A0A;
     }
 
     /* Top Strip */
@@ -79,13 +79,13 @@
     .sm-top-strip h1 {
         font-size: 22px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.4px;
     }
     .sm-top-strip p {
         font-size: 13px;
-        color: #64748b;
+        color: #5B626B;
         margin: 4px 0 0;
     }
 
@@ -94,9 +94,9 @@
         align-items: center;
         gap: 6px;
         padding: 8px 14px;
-        background: #eff6ff;
-        color: #2563eb;
-        border: 1px solid #bfdbfe;
+        background: #EEFBC9;
+        color: #0A0A0A;
+        border: 1px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 700;
@@ -104,8 +104,8 @@
         transition: all 0.15s ease;
     }
     .btn-topbar-sec:hover {
-        background: #dbeafe;
-        color: #1d4ed8;
+        background: #EEFBC9;
+        color: #0A0A0A;
     }
 
     .btn-topbar-add {
@@ -113,20 +113,20 @@
         align-items: center;
         gap: 6px;
         padding: 8px 16px;
-        background: #2563eb;
-        color: #ffffff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border-radius: 9px;
         border: none;
         font-size: 13px;
         font-weight: 700;
         cursor: pointer;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 4px 12px rgba(10,10,10,0.15);
         transition: all 0.15s ease;
     }
     .btn-topbar-add:hover {
-        background: #1d4ed8;
+        background: #C7FF2E;
         transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+        box-shadow: 0 6px 16px rgba(10,10,10,0.18);
     }
 
     /* KPI Grid */
@@ -151,18 +151,18 @@
 
     .kpi-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 16px 18px;
         display: flex;
         align-items: center;
         gap: 14px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
         transition: transform 0.15s, box-shadow 0.15s;
     }
     .kpi-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 6px 16px rgba(10,10,10,0.04);
     }
     .kpi-icon-wrap {
         width: 44px;
@@ -180,14 +180,14 @@
     .kpi-label {
         font-size: 11px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.4px;
     }
     .kpi-value {
         font-size: 22px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin-top: 2px;
         letter-spacing: -0.5px;
         line-height: 1.1;
@@ -196,11 +196,11 @@
     /* Filter Card */
     .sm-filter-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 14px 18px;
         margin-bottom: 20px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.01);
     }
     .sm-filter-form {
         display: flex;
@@ -220,53 +220,53 @@
         left: 12px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 16px;
     }
     .sm-search-input {
         width: 100%;
         box-sizing: border-box;
         padding: 10px 14px 10px 38px;
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13.5px;
         outline: none;
         background: #ffffff;
-        color: #0f172a;
+        color: #0A0A0A;
         transition: all 0.15s ease;
     }
     .sm-search-input:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
 
     .sm-status-select {
         padding: 9px 14px;
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 700;
         background: #fff;
-        color: #334155;
+        color: #5B626B;
         outline: none;
         cursor: pointer;
     }
     .sm-status-select:focus {
-        border-color: #2563eb;
+        border-color: #8DBA12;
     }
 
     /* Table Container */
     .rep-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         overflow: hidden;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02);
     }
     .rep-card-header {
         padding: 16px 20px;
         background: #ffffff;
-        border-bottom: 1px solid #edf2f7;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -276,7 +276,7 @@
     .rep-card-title {
         font-size: 15px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         display: flex;
         align-items: center;
         gap: 8px;
@@ -288,20 +288,20 @@
         font-size: 13.5px;
     }
     .rep-tbl th {
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 12px 18px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         font-size: 11.5px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .rep-tbl td {
         padding: 14px 18px;
-        border-bottom: 1px solid #f1f5f9;
-        color: #1e293b;
+        border-bottom: 1px solid #F7F7F1;
+        color: #0A0A0A;
         vertical-align: middle;
     }
     .rep-tbl tr:hover td {
@@ -318,8 +318,8 @@
         width: 38px;
         height: 38px;
         border-radius: 10px;
-        background: linear-gradient(135deg, #2563eb, #1d4ed8);
-        color: #fff;
+        background: linear-gradient(135deg, #C7FF2E, #C7FF2E);
+        color: #0A0A0A;
         font-size: 14px;
         font-weight: 800;
         display: flex;
@@ -330,11 +330,11 @@
     .agent-name {
         font-size: 14.5px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .agent-phone-sub {
         font-size: 12px;
-        color: #64748b;
+        color: #5B626B;
         margin-top: 1px;
     }
 
@@ -342,11 +342,11 @@
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-weight: 700;
         font-size: 13px;
-        color: #2563eb;
-        background: #eff6ff;
+        color: #0A0A0A;
+        background: #EEFBC9;
         padding: 3px 8px;
         border-radius: 6px;
-        border: 1px solid #bfdbfe;
+        border: 1px solid #C9D0D6;
         display: inline-block;
     }
 
@@ -365,9 +365,9 @@
         border: 1px solid #86efac;
     }
     .badge-inactive {
-        background: #f1f5f9;
-        color: #64748b;
-        border: 1px solid #cbd5e1;
+        background: #F7F7F1;
+        color: #5B626B;
+        border: 1px solid #C9D0D6;
     }
 
     /* Action Buttons in Table */
@@ -386,12 +386,12 @@
         transition: all 0.15s ease;
     }
     .tbl-btn-map {
-        background: #eff6ff;
-        color: #2563eb;
-        border-color: #bfdbfe;
+        background: #EEFBC9;
+        color: #0A0A0A;
+        border-color: #C9D0D6;
     }
     .tbl-btn-map:hover {
-        background: #dbeafe;
+        background: #EEFBC9;
     }
     .tbl-btn-device {
         background: #f0fdf4;
@@ -403,20 +403,20 @@
     }
     .tbl-btn-edit {
         background: #ffffff;
-        color: #475569;
-        border-color: #cbd5e1;
+        color: #5B626B;
+        border-color: #C9D0D6;
     }
     .tbl-btn-edit:hover {
-        background: #f1f5f9;
-        color: #0f172a;
+        background: #F7F7F1;
+        color: #0A0A0A;
     }
     .tbl-btn-del {
-        background: #fff1f2;
+        background: #F7F7F1;
         color: #e11d48;
-        border-color: #fecdd3;
+        border-color: #F7F7F1;
     }
     .tbl-btn-del:hover {
-        background: #ffe4e6;
+        background: #F7F7F1;
     }
 
     /* Mobile Cards Feed (Hidden on Desktop) */
@@ -438,10 +438,10 @@
         }
         .sm-card-mobile {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #F7F7F1;
             border-radius: 14px;
             padding: 16px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 2px 8px rgba(10,10,10,0.02);
         }
         .sm-card-mobile-top {
             display: flex;
@@ -455,16 +455,16 @@
             gap: 10px;
             margin: 14px 0;
             padding: 12px;
-            background: #f8fafc;
+            background: #F7F7F1;
             border-radius: 10px;
-            border: 1px solid #edf2f7;
+            border: 1px solid #F7F7F1;
         }
         .sm-card-mobile-actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
             padding-top: 8px;
-            border-top: 1px solid #f1f5f9;
+            border-top: 1px solid #F7F7F1;
         }
         .sm-card-mobile-actions .tbl-action-btn {
             height: 40px;
@@ -479,12 +479,12 @@
         bottom: 74px;
         right: 18px;
         z-index: 100;
-        background: #2563eb;
-        color: #fff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         width: 54px;
         height: 54px;
         border-radius: 50%;
-        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        box-shadow: 0 6px 20px rgba(10,10,10,0.24);
         align-items: center;
         justify-content: center;
         font-size: 24px;
@@ -502,7 +502,7 @@
         display: none;
         position: fixed;
         top: 0; left: 0; width: 100%; height: 100%;
-        background: rgba(15, 23, 42, 0.6);
+        background: rgba(10,10,10,0.6);
         backdrop-filter: blur(4px);
         z-index: 1100;
         align-items: center;
@@ -515,13 +515,13 @@
         width: 100%;
         max-width: 480px;
         border-radius: 16px;
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 20px 25px -5px rgba(10,10,10,0.09), 0 8px 10px -6px rgba(10,10,10,0.06);
         overflow: hidden;
     }
     .modal-hd {
         padding: 18px 22px;
-        background: #f8fafc;
-        border-bottom: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -530,7 +530,7 @@
         margin: 0;
         font-size: 16px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         display: flex;
         align-items: center;
         gap: 8px;
@@ -539,7 +539,7 @@
         background: transparent;
         border: none;
         font-size: 20px;
-        color: #64748b;
+        color: #5B626B;
         cursor: pointer;
         padding: 4px;
         display: flex;
@@ -547,7 +547,7 @@
         justify-content: center;
     }
     .modal-close-btn:hover {
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .modal-body {
         padding: 22px;
@@ -557,8 +557,8 @@
     }
     .modal-ft {
         padding: 16px 22px;
-        background: #f8fafc;
-        border-top: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border-top: 1px solid #F7F7F1;
         display: flex;
         justify-content: flex-end;
         gap: 10px;
@@ -567,16 +567,16 @@
         width: 100%;
         box-sizing: border-box;
         padding: 10px 14px;
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13.5px;
         outline: none;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #fff;
     }
     .modal-input:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
 </style>
 @endpush
@@ -615,7 +615,7 @@
         {{-- Summary KPIs --}}
         <div class="kpi-grid">
             <div class="kpi-card">
-                <div class="kpi-icon-wrap" style="background: #eff6ff; color: #2563eb;">
+                <div class="kpi-icon-wrap" style="background: #EEFBC9; color: #0A0A0A;">
                     <i class="ph-duotone ph-users-three"></i>
                 </div>
                 <div class="kpi-content">
@@ -635,22 +635,22 @@
             </div>
 
             <div class="kpi-card">
-                <div class="kpi-icon-wrap" style="background: #faf5ff; color: #9333ea;">
+                <div class="kpi-icon-wrap" style="background: #EEFBC9; color: #0A0A0A;">
                     <i class="ph-duotone ph-navigation-arrow"></i>
                 </div>
                 <div class="kpi-content">
                     <div class="kpi-label">Live Tracked Today</div>
-                    <div class="kpi-value" style="color: #9333ea;">{{ $liveTodayCount }}</div>
+                    <div class="kpi-value" style="color: #0A0A0A;">{{ $liveTodayCount }}</div>
                 </div>
             </div>
 
             <div class="kpi-card">
-                <div class="kpi-icon-wrap" style="background: #f8fafc; color: #64748b;">
+                <div class="kpi-icon-wrap" style="background: #F7F7F1; color: #5B626B;">
                     <i class="ph-duotone ph-user-minus"></i>
                 </div>
                 <div class="kpi-content">
                     <div class="kpi-label">Inactive Agents</div>
-                    <div class="kpi-value" style="color: #64748b;">{{ $inactiveCount }}</div>
+                    <div class="kpi-value" style="color: #5B626B;">{{ $inactiveCount }}</div>
                 </div>
             </div>
         </div>
@@ -670,7 +670,7 @@
                         <option value="inactive" {{ $status === 'inactive' ? 'selected' : '' }}>Inactive Only</option>
                     </select>
 
-                    <button type="submit" style="padding: 9px 16px; background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer;">
+                    <button type="submit" style="padding: 9px 16px; background: #F7F7F1; color: #5B626B; border: 1.5px solid #C9D0D6; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer;">
                         Search
                     </button>
                     @if($search !== '' || $status !== 'all')
@@ -684,10 +684,10 @@
         <div class="sm-desktop-wrap rep-card">
             <div class="rep-card-header">
                 <div class="rep-card-title">
-                    <i class="ph-bold ph-identification-card" style="color: #2563eb;"></i>
+                    <i class="ph-bold ph-identification-card" style="color: #0A0A0A;"></i>
                     <span>Registered Field Agents ({{ $salesmen->count() }})</span>
                 </div>
-                <span style="font-size: 12px; color: #64748b; font-weight: 600;">Real-time GPS status</span>
+                <span style="font-size: 12px; color: #5B626B; font-weight: 600;">Real-time GPS status</span>
             </div>
 
             <div style="overflow-x: auto;">
@@ -709,7 +709,7 @@
                             $initials = strtoupper(substr($sm->name, 0, 2));
                         @endphp
                         <tr>
-                            <td style="color: #94a3b8; font-weight: 700;">{{ $index + 1 }}</td>
+                            <td style="color: #5B626B; font-weight: 700;">{{ $index + 1 }}</td>
                             <td>
                                 <div class="agent-id-cell">
                                     <div class="agent-avatar">{{ $initials }}</div>
@@ -719,20 +719,20 @@
                                     </div>
                                 </div>
                             </td>
-                            <td style="font-weight: 600; color: #334155;">
+                            <td style="font-weight: 600; color: #5B626B;">
                                 @if($sm->phone)
-                                    <a href="tel:{{ $sm->phone }}" style="color: #0f172a; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
-                                        <i class="ph-bold ph-phone" style="color: #2563eb; font-size: 13px;"></i> {{ $sm->phone }}
+                                    <a href="tel:{{ $sm->phone }}" style="color: #0A0A0A; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                        <i class="ph-bold ph-phone" style="color: #0A0A0A; font-size: 13px;"></i> {{ $sm->phone }}
                                     </a>
                                 @else
-                                    <span style="color: #94a3b8;">—</span>
+                                    <span style="color: #5B626B;">—</span>
                                 @endif
                             </td>
                             <td>
                                 @if($sm->pin_code)
                                     <span class="pin-badge">{{ $sm->pin_code }}</span>
                                 @else
-                                    <span style="color: #94a3b8;">—</span>
+                                    <span style="color: #5B626B;">—</span>
                                 @endif
                             </td>
                             <td>
@@ -748,16 +748,16 @@
                             </td>
                             <td>
                                 @if($sm->latestLocation)
-                                    <div style="font-size: 12.5px; color: #0f172a; font-weight: 700; display: flex; align-items: center; gap: 5px;">
+                                    <div style="font-size: 12.5px; color: #0A0A0A; font-weight: 700; display: flex; align-items: center; gap: 5px;">
                                         <i class="ph-fill ph-broadcast" style="color: #16a34a; font-size: 13px;"></i>
                                         <span>{{ $sm->latestLocation->status ?: 'Active' }}</span>
-                                        <span style="font-size: 11.5px; color: #64748b; font-weight: 500;">({{ \Carbon\Carbon::parse($sm->latestLocation->tracked_at)->diffForHumans() }})</span>
+                                        <span style="font-size: 11.5px; color: #5B626B; font-weight: 500;">({{ \Carbon\Carbon::parse($sm->latestLocation->tracked_at)->diffForHumans() }})</span>
                                     </div>
-                                    <div style="font-size: 11px; color: #64748b; font-family: monospace; margin-top: 2px;">
+                                    <div style="font-size: 11px; color: #5B626B; font-family: monospace; margin-top: 2px;">
                                         {{ number_format($sm->latestLocation->lat, 4) }}, {{ number_format($sm->latestLocation->lng, 4) }}
                                     </div>
                                 @else
-                                    <span style="color: #94a3b8; font-size: 12px;">No GPS ping recorded</span>
+                                    <span style="color: #5B626B; font-size: 12px;">No GPS ping recorded</span>
                                 @endif
                             </td>
                             <td style="text-align: right;">
@@ -783,10 +783,10 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="7" style="text-align: center; padding: 56px 20px; color: #94a3b8;">
-                                <i class="ph-duotone ph-users" style="font-size: 42px; display: block; margin-bottom: 10px; color: #cbd5e1;"></i>
-                                <div style="font-size: 15px; font-weight: 700; color: #475569;">No salesmen registered yet</div>
-                                <div style="font-size: 12.5px; color: #94a3b8; margin-top: 4px;">Click "+ Add Salesman" to create your first agent and issue a login PIN.</div>
+                            <td colspan="7" style="text-align: center; padding: 56px 20px; color: #5B626B;">
+                                <i class="ph-duotone ph-users" style="font-size: 42px; display: block; margin-bottom: 10px; color: #C9D0D6;"></i>
+                                <div style="font-size: 15px; font-weight: 700; color: #5B626B;">No salesmen registered yet</div>
+                                <div style="font-size: 12.5px; color: #5B626B; margin-top: 4px;">Click "+ Add Salesman" to create your first agent and issue a login PIN.</div>
                             </td>
                         </tr>
                         @endforelse
@@ -823,33 +823,33 @@
 
                 <div class="sm-card-mobile-info">
                     <div>
-                        <div style="font-size: 10.5px; font-weight: 800; color: #64748b; text-transform: uppercase;">Mobile Phone</div>
-                        <div style="font-size: 13px; font-weight: 700; color: #0f172a; margin-top: 2px;">
+                        <div style="font-size: 10.5px; font-weight: 800; color: #5B626B; text-transform: uppercase;">Mobile Phone</div>
+                        <div style="font-size: 13px; font-weight: 700; color: #0A0A0A; margin-top: 2px;">
                             @if($sm->phone)
-                                <a href="tel:{{ $sm->phone }}" style="color: #2563eb; text-decoration: none;">{{ $sm->phone }}</a>
+                                <a href="tel:{{ $sm->phone }}" style="color: #0A0A0A; text-decoration: none;">{{ $sm->phone }}</a>
                             @else
-                                <span style="color: #94a3b8;">—</span>
+                                <span style="color: #5B626B;">—</span>
                             @endif
                         </div>
                     </div>
                     <div>
-                        <div style="font-size: 10.5px; font-weight: 800; color: #64748b; text-transform: uppercase;">Device PIN</div>
+                        <div style="font-size: 10.5px; font-weight: 800; color: #5B626B; text-transform: uppercase;">Device PIN</div>
                         <div style="margin-top: 2px;">
                             @if($sm->pin_code)
                                 <span class="pin-badge">{{ $sm->pin_code }}</span>
                             @else
-                                <span style="color: #94a3b8; font-size: 13px;">—</span>
+                                <span style="color: #5B626B; font-size: 13px;">—</span>
                             @endif
                         </div>
                     </div>
                     <div style="grid-column: span 2;">
-                        <div style="font-size: 10.5px; font-weight: 800; color: #64748b; text-transform: uppercase;">GPS Location Ping</div>
-                        <div style="font-size: 12px; font-weight: 600; color: #0f172a; margin-top: 2px;">
+                        <div style="font-size: 10.5px; font-weight: 800; color: #5B626B; text-transform: uppercase;">GPS Location Ping</div>
+                        <div style="font-size: 12px; font-weight: 600; color: #0A0A0A; margin-top: 2px;">
                             @if($sm->latestLocation)
                                 <span style="color: #16a34a; font-weight: 700;">{{ $sm->latestLocation->status ?: 'Active' }}</span>
                                 ({{ \Carbon\Carbon::parse($sm->latestLocation->tracked_at)->diffForHumans() }})
                             @else
-                                <span style="color: #94a3b8;">No GPS ping recorded</span>
+                                <span style="color: #5B626B;">No GPS ping recorded</span>
                             @endif
                         </div>
                     </div>
@@ -875,10 +875,10 @@
                 </div>
             </div>
             @empty
-            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 40px 20px; text-align: center; color: #94a3b8;">
-                <i class="ph-duotone ph-users" style="font-size: 38px; display: block; margin-bottom: 8px; color: #cbd5e1;"></i>
-                <div style="font-size: 15px; font-weight: 700; color: #475569;">No salesmen found</div>
-                <div style="font-size: 12.5px; color: #94a3b8; margin-top: 4px;">Tap the + button to add a field salesman.</div>
+            <div style="background: #fff; border: 1px solid #F7F7F1; border-radius: 14px; padding: 40px 20px; text-align: center; color: #5B626B;">
+                <i class="ph-duotone ph-users" style="font-size: 38px; display: block; margin-bottom: 8px; color: #C9D0D6;"></i>
+                <div style="font-size: 15px; font-weight: 700; color: #5B626B;">No salesmen found</div>
+                <div style="font-size: 12.5px; color: #5B626B; margin-top: 4px;">Tap the + button to add a field salesman.</div>
             </div>
             @endforelse
         </div>
@@ -897,24 +897,24 @@
         <form method="POST" action="{{ route('salesmen.store') }}">
             @csrf
             <div class="modal-hd">
-                <h3><i class="ph-bold ph-user-plus" style="color: #2563eb;"></i> Add New Salesman</h3>
+                <h3><i class="ph-bold ph-user-plus" style="color: #0A0A0A;"></i> Add New Salesman</h3>
                 <button type="button" onclick="closeAddModal()" class="modal-close-btn">&times;</button>
             </div>
             <div class="modal-body">
                 <div>
-                    <label style="display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 6px; text-transform: uppercase;">Full Name *</label>
+                    <label style="display: block; font-size: 12px; font-weight: 800; color: #5B626B; margin-bottom: 6px; text-transform: uppercase;">Full Name *</label>
                     <input type="text" name="name" required placeholder="e.g. Rahul Sharma" class="modal-input">
                 </div>
                 <div>
-                    <label style="display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 6px; text-transform: uppercase;">Mobile Phone Number</label>
+                    <label style="display: block; font-size: 12px; font-weight: 800; color: #5B626B; margin-bottom: 6px; text-transform: uppercase;">Mobile Phone Number</label>
                     <input type="text" name="phone" placeholder="e.g. 9876543210" class="modal-input">
                 </div>
                 <div>
-                    <label style="display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 6px; text-transform: uppercase;">Device PIN Code (for field tracker login)</label>
+                    <label style="display: block; font-size: 12px; font-weight: 800; color: #5B626B; margin-bottom: 6px; text-transform: uppercase;">Device PIN Code (for field tracker login)</label>
                     <input type="text" name="pin_code" placeholder="e.g. 1234" maxlength="10" class="modal-input">
                 </div>
                 <div>
-                    <label style="display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 6px; text-transform: uppercase;">Status</label>
+                    <label style="display: block; font-size: 12px; font-weight: 800; color: #5B626B; margin-bottom: 6px; text-transform: uppercase;">Status</label>
                     <select name="status" class="modal-input" style="cursor: pointer;">
                         <option value="active">Active</option>
                         <option value="inactive">Inactive</option>
@@ -922,8 +922,8 @@
                 </div>
             </div>
             <div class="modal-ft">
-                <button type="button" onclick="closeAddModal()" style="padding: 10px 18px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: #475569; cursor: pointer;">Cancel</button>
-                <button type="submit" style="padding: 10px 22px; background: #2563eb; color: #fff; border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(37,99,235,0.25);">Save Salesman</button>
+                <button type="button" onclick="closeAddModal()" style="padding: 10px 18px; background: #fff; border: 1.5px solid #C9D0D6; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: #5B626B; cursor: pointer;">Cancel</button>
+                <button type="submit" style="padding: 10px 22px; background: #C7FF2E; color: #0A0A0A; border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(10,10,10,0.15);">Save Salesman</button>
             </div>
         </form>
     </div>
@@ -935,24 +935,24 @@
         <form id="editForm" method="POST" action="">
             @csrf
             <div class="modal-hd">
-                <h3><i class="ph-bold ph-pencil-simple" style="color: #2563eb;"></i> Edit Salesman</h3>
+                <h3><i class="ph-bold ph-pencil-simple" style="color: #0A0A0A;"></i> Edit Salesman</h3>
                 <button type="button" onclick="closeEditModal()" class="modal-close-btn">&times;</button>
             </div>
             <div class="modal-body">
                 <div>
-                    <label style="display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 6px; text-transform: uppercase;">Full Name *</label>
+                    <label style="display: block; font-size: 12px; font-weight: 800; color: #5B626B; margin-bottom: 6px; text-transform: uppercase;">Full Name *</label>
                     <input type="text" id="edit_name" name="name" required class="modal-input">
                 </div>
                 <div>
-                    <label style="display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 6px; text-transform: uppercase;">Mobile Phone Number</label>
+                    <label style="display: block; font-size: 12px; font-weight: 800; color: #5B626B; margin-bottom: 6px; text-transform: uppercase;">Mobile Phone Number</label>
                     <input type="text" id="edit_phone" name="phone" class="modal-input">
                 </div>
                 <div>
-                    <label style="display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 6px; text-transform: uppercase;">Device PIN Code</label>
+                    <label style="display: block; font-size: 12px; font-weight: 800; color: #5B626B; margin-bottom: 6px; text-transform: uppercase;">Device PIN Code</label>
                     <input type="text" id="edit_pin_code" name="pin_code" maxlength="10" class="modal-input">
                 </div>
                 <div>
-                    <label style="display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 6px; text-transform: uppercase;">Status</label>
+                    <label style="display: block; font-size: 12px; font-weight: 800; color: #5B626B; margin-bottom: 6px; text-transform: uppercase;">Status</label>
                     <select id="edit_status" name="status" class="modal-input" style="cursor: pointer;">
                         <option value="active">Active</option>
                         <option value="inactive">Inactive</option>
@@ -960,8 +960,8 @@
                 </div>
             </div>
             <div class="modal-ft">
-                <button type="button" onclick="closeEditModal()" style="padding: 10px 18px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: #475569; cursor: pointer;">Cancel</button>
-                <button type="submit" style="padding: 10px 22px; background: #2563eb; color: #fff; border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(37,99,235,0.25);">Update Salesman</button>
+                <button type="button" onclick="closeEditModal()" style="padding: 10px 18px; background: #fff; border: 1.5px solid #C9D0D6; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: #5B626B; cursor: pointer;">Cancel</button>
+                <button type="submit" style="padding: 10px 22px; background: #C7FF2E; color: #0A0A0A; border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(10,10,10,0.15);">Update Salesman</button>
             </div>
         </form>
     </div>

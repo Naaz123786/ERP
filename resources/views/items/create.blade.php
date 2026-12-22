@@ -3,8 +3,8 @@
 @section('title', ($isEdit ? 'Edit ' . ($item->item_name ?? 'Item') : 'Add New Item') . ' — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-package" style="color: #6366f1;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-package" style="color: #C7FF2E;"></i>
         <span>{{ $isEdit ? 'Edit Item: ' . $item->item_name : 'Add New Item / Service' }}</span>
     </div>
 @endsection
@@ -43,9 +43,9 @@
     /* ── FORM CONTAINER ────────────────────────────────────────────── */
     .item-card {
         background: #ffffff;
-        border: 1px solid rgba(226, 232, 240, 0.9);
+        border: 1px solid rgba(247,247,241,0.9);
         border-radius: 20px;
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+        box-shadow: 0 4px 20px -2px rgba(10,10,10,0.02), 0 2px 6px -1px rgba(10,10,10,0.01);
         padding: 28px 32px;
     }
     @media (max-width: 768px) {
@@ -59,7 +59,7 @@
     .form-section-box {
         margin-bottom: 28px;
         padding-bottom: 24px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
     }
     .form-section-box:last-of-type {
         border-bottom: none;
@@ -84,8 +84,8 @@
         width: 36px;
         height: 36px;
         border-radius: 10px;
-        background: #eef2ff;
-        color: #6366f1;
+        background: #EEFBC9;
+        color: #C7FF2E;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -96,19 +96,19 @@
         color: #16a34a;
     }
     .section-icon-pill.amber {
-        background: #fffbeb;
-        color: #d97706;
+        background: #F7F7F1;
+        color: #0A0A0A;
     }
     .section-head h3 {
         font-size: 15px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.3px;
     }
     .section-head p {
         font-size: 12px;
-        color: #64748b;
+        color: #5B626B;
         margin: 2px 0 0;
         font-weight: 500;
     }
@@ -116,10 +116,10 @@
     /* ── TYPE TOGGLE TABS ─────────────────────────────────────────── */
     .type-segmented-toggle {
         display: inline-flex;
-        background: #f1f5f9;
+        background: #F7F7F1;
         padding: 4px;
         border-radius: 12px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
     }
     .type-toggle-btn {
         padding: 7px 18px;
@@ -131,14 +131,14 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: #64748b;
+        color: #5B626B;
         background: transparent;
         transition: all 0.2s ease;
     }
     .type-toggle-btn.active {
         background: #ffffff;
-        color: #0f172a;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        color: #0A0A0A;
+        box-shadow: 0 2px 8px rgba(10,10,10,0.05);
     }
     .type-toggle-btn:focus {
         outline: none;
@@ -180,7 +180,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -189,21 +189,21 @@
         width: 100%;
         box-sizing: border-box;
         padding: 10px 14px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 10px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #ffffff;
         outline: none;
         transition: all 0.15s ease;
         font-family: inherit;
     }
     .form-control-custom:focus {
-        border-color: #6366f1;
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
     .form-control-custom::placeholder {
-        color: #94a3b8;
+        color: #5B626B;
     }
     select.form-control-custom {
         cursor: pointer;
@@ -213,31 +213,31 @@
     .input-addon-group {
         display: flex;
         align-items: stretch;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 10px;
         background: #fff;
         overflow: hidden;
         transition: all 0.15s ease;
     }
     .input-addon-group:focus-within {
-        border-color: #6366f1;
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
     .input-addon {
         padding: 0 12px;
-        background: #f8fafc;
-        border-right: 1.5px solid #e2e8f0;
+        background: #F7F7F1;
+        border-right: 1.5px solid #F7F7F1;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 13px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         user-select: none;
     }
     .input-addon.suffix {
         border-right: none;
-        border-left: 1.5px solid #e2e8f0;
+        border-left: 1.5px solid #F7F7F1;
     }
     .input-addon-group input, .input-addon-group select {
         border: none !important;
@@ -249,8 +249,8 @@
 
     /* Profit Margin Banner */
     .profit-margin-banner {
-        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-        border: 1px dashed #cbd5e1;
+        background: linear-gradient(135deg, #F7F7F1 0%, #F7F7F1 100%);
+        border: 1px dashed #C9D0D6;
         border-radius: 12px;
         padding: 12px 18px;
         display: flex;
@@ -274,7 +274,7 @@
         color: #15803d;
     }
     .margin-pill.negative {
-        background: #fee2e2;
+        background: #F7F7F1;
         color: #b91c1c;
     }
 
@@ -283,8 +283,8 @@
         display: flex;
         align-items: center;
         gap: 16px;
-        background: #f8fafc;
-        border: 1.5px dashed #cbd5e1;
+        background: #F7F7F1;
+        border: 1.5px dashed #C9D0D6;
         border-radius: 12px;
         padding: 12px 16px;
     }
@@ -292,12 +292,12 @@
         width: 54px;
         height: 54px;
         border-radius: 10px;
-        background: #e2e8f0;
+        background: #F7F7F1;
         object-fit: cover;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 24px;
         flex-shrink: 0;
         overflow: hidden;
@@ -310,7 +310,7 @@
         background: rgba(255, 255, 255, 0.95);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid #F7F7F1;
         padding: 14px 28px;
         margin: 28px -32px -28px;
         border-bottom-left-radius: 20px;
@@ -329,9 +329,9 @@
     }
     .btn-action-cancel {
         padding: 10px 20px;
-        background: #f1f5f9;
-        color: #475569;
-        border: 1px solid #cbd5e1;
+        background: #F7F7F1;
+        color: #5B626B;
+        border: 1px solid #C9D0D6;
         border-radius: 10px;
         font-size: 13.5px;
         font-weight: 700;
@@ -342,13 +342,13 @@
         gap: 6px;
     }
     .btn-action-cancel:hover {
-        background: #e2e8f0;
-        color: #1e293b;
+        background: #F7F7F1;
+        color: #0A0A0A;
     }
     .btn-action-save {
         padding: 10px 28px;
-        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-        color: #ffffff;
+        background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+        color: #0A0A0A;
         border: none;
         border-radius: 10px;
         font-size: 13.5px;
@@ -357,12 +357,12 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+        box-shadow: 0 4px 14px rgba(10,10,10,0.18);
         transition: all 0.2s ease;
     }
     .btn-action-save:hover {
         transform: translateY(-1px);
-        box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+        box-shadow: 0 6px 18px rgba(10,10,10,0.24);
     }
     .btn-action-save:active {
         transform: translateY(0);
@@ -377,10 +377,10 @@
         {{-- Top Navigation & Header --}}
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
             <div>
-                <a href="{{ route('items') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px; transition: color 0.15s ease;">
+                <a href="{{ route('items') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px; transition: color 0.15s ease;">
                     <i class="ph-bold ph-arrow-left"></i> Back to Items List
                 </a>
-                <h1 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0; letter-spacing: -0.5px;">
+                <h1 style="font-size: 22px; font-weight: 800; color: #0A0A0A; margin: 0; letter-spacing: -0.5px;">
                     {{ $isEdit ? 'Edit Item Details' : 'Add New Item / Product' }}
                 </h1>
             </div>
@@ -406,7 +406,7 @@
                 <input type="hidden" name="item_type" id="item_type_input" value="{{ old('item_type', $item->item_type ?? 'product') }}">
 
                 @if($errors->any())
-                    <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; color: #b91c1c; font-size: 13.5px;">
+                    <div style="background: #F7F7F1; border: 1px solid #fecaca; border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; color: #b91c1c; font-size: 13.5px;">
                         <div style="display: flex; align-items: center; gap: 8px; font-weight: 800; margin-bottom: 4px;">
                             <i class="ph-bold ph-warning-circle" style="font-size: 18px;"></i> Please check the required fields:
                         </div>
@@ -499,7 +499,7 @@
                                 </div>
                                 <div style="flex: 1;">
                                     <input type="file" name="item_image" id="item_image_input" accept="image/*" class="form-control-custom" style="padding: 6px 10px; font-size: 12.5px;" onchange="previewSelectedImage(this)">
-                                    <div style="font-size: 11px; color: #94a3b8; margin-top: 4px;">Supports PNG, JPG, WEBP (Max 5MB)</div>
+                                    <div style="font-size: 11px; color: #5B626B; margin-top: 4px;">Supports PNG, JPG, WEBP (Max 5MB)</div>
                                 </div>
                             </div>
                         </div>
@@ -526,7 +526,7 @@
                             <div class="input-addon-group">
                                 <div class="input-addon">₹</div>
                                 <input type="number" step="0.01" name="sale_price" id="sale_price" value="{{ old('sale_price', $item->sale_price) }}" placeholder="0.00" class="form-control-custom" oninput="calculateMargin()">
-                                <select name="sale_price_tax_type" style="width: 120px; font-size: 12px; background: #f8fafc; border-left: 1px solid #e2e8f0;">
+                                <select name="sale_price_tax_type" style="width: 120px; font-size: 12px; background: #F7F7F1; border-left: 1px solid #F7F7F1;">
                                     <option value="Without Tax" {{ old('sale_price_tax_type', $item->sale_price_tax_type) === 'Without Tax' ? 'selected' : '' }}>Excl. Tax</option>
                                     <option value="With Tax" {{ old('sale_price_tax_type', $item->sale_price_tax_type) === 'With Tax' ? 'selected' : '' }}>Incl. Tax</option>
                                 </select>
@@ -538,7 +538,7 @@
                             <div class="input-addon-group">
                                 <div class="input-addon">₹</div>
                                 <input type="number" step="0.01" name="purchase_price" id="purchase_price" value="{{ old('purchase_price', $item->purchase_price) }}" placeholder="0.00" class="form-control-custom" oninput="calculateMargin()">
-                                <select name="purchase_price_tax_type" style="width: 120px; font-size: 12px; background: #f8fafc; border-left: 1px solid #e2e8f0;">
+                                <select name="purchase_price_tax_type" style="width: 120px; font-size: 12px; background: #F7F7F1; border-left: 1px solid #F7F7F1;">
                                     <option value="Without Tax" {{ old('purchase_price_tax_type', $item->purchase_price_tax_type) === 'Without Tax' ? 'selected' : '' }}>Excl. Tax</option>
                                     <option value="With Tax" {{ old('purchase_price_tax_type', $item->purchase_price_tax_type) === 'With Tax' ? 'selected' : '' }}>Incl. Tax</option>
                                 </select>
@@ -571,7 +571,7 @@
                             <label class="form-label">Standard Sale Discount</label>
                             <div class="input-addon-group">
                                 <input type="number" step="0.01" name="discount_on_sale" value="{{ old('discount_on_sale', $item->discount_on_sale) }}" placeholder="0" class="form-control-custom">
-                                <select name="discount_type" style="width: 110px; font-size: 12px; background: #f8fafc; border-left: 1px solid #e2e8f0;">
+                                <select name="discount_type" style="width: 110px; font-size: 12px; background: #F7F7F1; border-left: 1px solid #F7F7F1;">
                                     <option value="Percentage" {{ old('discount_type', $item->discount_type) === 'Percentage' ? 'selected' : '' }}>% Percent</option>
                                     <option value="Amount" {{ old('discount_type', $item->discount_type) === 'Amount' ? 'selected' : '' }}>₹ Flat</option>
                                 </select>
@@ -581,7 +581,7 @@
                         <div class="form-group" style="display: flex; flex-direction: column; justify-content: flex-end;">
                             {{-- Dynamic Margin Indicator --}}
                             <div class="profit-margin-banner" id="marginBanner">
-                                <div style="font-size: 12px; font-weight: 700; color: #475569;">
+                                <div style="font-size: 12px; font-weight: 700; color: #5B626B;">
                                     <i class="ph-bold ph-chart-line-up"></i> Gross Margin:
                                 </div>
                                 <div class="margin-pill positive" id="marginPill">

@@ -19,7 +19,7 @@
         width: 100%;
         height: calc(100vh - 60px);
         -webkit-overflow-scrolling: touch;
-        background: #f1f5f9;
+        background: #F7F7F1;
     }
 
     .report-container {
@@ -50,23 +50,23 @@
     .pay-screen-title {
         font-size: 20px !important;
         font-weight: 800 !important;
-        color: #0f172a !important;
+        color: #0A0A0A !important;
         margin: 0 !important;
     }
 
     .btn-dash {
         padding: 6px 14px !important;
         border-radius: 6px !important;
-        border: 1px solid #cbd5e1 !important;
+        border: 1px solid #C9D0D6 !important;
         background: #fff !important;
-        color: #0f172a !important;
+        color: #0A0A0A !important;
         font-size: 12.5px !important;
         font-weight: 700 !important;
         text-decoration: none !important;
         display: inline-flex !important;
         align-items: center !important;
         gap: 4px !important;
-        box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important;
+        box-shadow: 0 1px 2px rgba(10,10,10,0.03) !important;
     }
 
     .pay-top-right-group {
@@ -77,8 +77,8 @@
     }
 
     .btn-add-primary-out {
-        background: #2563eb !important;
-        color: #fff !important;
+        background: #C7FF2E !important;
+        color: #0A0A0A !important;
         border: none !important;
         height: 36px !important;
         padding: 0 18px !important;
@@ -90,7 +90,7 @@
         align-items: center !important;
         justify-content: center !important;
         gap: 6px !important;
-        box-shadow: 0 2px 6px rgba(37,99,235,0.25) !important;
+        box-shadow: 0 2px 6px rgba(10,10,10,0.15) !important;
         white-space: nowrap !important;
     }
 
@@ -105,8 +105,8 @@
         height: 36px !important;
         padding: 0 14px !important;
         background: #fff !important;
-        border: 1px solid #cbd5e1 !important;
-        color: #334155 !important;
+        border: 1px solid #C9D0D6 !important;
+        color: #5B626B !important;
         border-radius: 8px !important;
         font-size: 12.5px !important;
         font-weight: 700 !important;
@@ -117,17 +117,17 @@
         justify-content: center !important;
         gap: 6px !important;
         white-space: nowrap !important;
-        box-shadow: 0 1px 2px rgba(0,0,0,0.04) !important;
+        box-shadow: 0 1px 2px rgba(10,10,10,0.02) !important;
     }
 
     /* Filter Bar - SINGLE HORIZONTAL ROW */
     .pay-filter-card {
         background: #fff !important;
-        border: 1px solid #e2e8f0 !important;
+        border: 1px solid #F7F7F1 !important;
         border-radius: 10px !important;
         padding: 10px 16px !important;
         margin-bottom: 20px !important;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+        box-shadow: 0 1px 3px rgba(10,10,10,0.01) !important;
     }
 
     .pay-filter-form {
@@ -144,7 +144,7 @@
     .pay-filter-label {
         font-size: 13px !important;
         font-weight: 600 !important;
-        color: #64748b !important;
+        color: #5B626B !important;
         white-space: nowrap !important;
         flex-shrink: 0 !important;
     }
@@ -155,10 +155,10 @@
         max-width: 180px !important;
         height: 38px !important;
         padding: 0 12px !important;
-        border: 1px solid #cbd5e1 !important;
+        border: 1px solid #C9D0D6 !important;
         border-radius: 8px !important;
         font-size: 13px !important;
-        color: #0f172a !important;
+        color: #0A0A0A !important;
         background: #fff !important;
         outline: none !important;
         flex-shrink: 0 !important;
@@ -170,10 +170,10 @@
         width: 140px !important;
         height: 38px !important;
         padding: 0 10px !important;
-        border: 1px solid #cbd5e1 !important;
+        border: 1px solid #C9D0D6 !important;
         border-radius: 8px !important;
         font-size: 13px !important;
-        color: #0f172a !important;
+        color: #0A0A0A !important;
         background: #fff !important;
         outline: none !important;
         flex-shrink: 0 !important;
@@ -183,7 +183,7 @@
 
     .to-label {
         font-size: 12.5px !important;
-        color: #94a3b8 !important;
+        color: #5B626B !important;
         font-weight: 600 !important;
         white-space: nowrap !important;
         flex-shrink: 0 !important;
@@ -194,10 +194,10 @@
         min-width: 180px !important;
         height: 38px !important;
         padding: 0 12px !important;
-        border: 1px solid #cbd5e1 !important;
+        border: 1px solid #C9D0D6 !important;
         border-radius: 8px !important;
         font-size: 13px !important;
-        color: #0f172a !important;
+        color: #0A0A0A !important;
         background: #fff !important;
         outline: none !important;
         box-sizing: border-box !important;
@@ -207,9 +207,9 @@
     /* Main Table Container */
     .pay-table-card {
         background: #fff !important;
-        border: 1px solid #e2e8f0 !important;
+        border: 1px solid #F7F7F1 !important;
         border-radius: 12px !important;
-        box-shadow: 0 4px 16px rgba(15,23,42,0.03) !important;
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02) !important;
         overflow: hidden !important;
         min-height: 340px !important;
         display: flex !important;
@@ -230,7 +230,7 @@
     .pay-empty-icon {
         width: 56px !important;
         height: 56px !important;
-        background: #eff6ff !important;
+        background: #EEFBC9 !important;
         border-radius: 50% !important;
         display: flex !important;
         align-items: center !important;
@@ -242,13 +242,13 @@
     .pay-empty-title {
         font-size: 15px !important;
         font-weight: 800 !important;
-        color: #0f172a !important;
+        color: #0A0A0A !important;
         margin: 0 0 4px 0 !important;
     }
 
     .pay-empty-sub {
         font-size: 12.5px !important;
-        color: #94a3b8 !important;
+        color: #5B626B !important;
         margin: 0 0 16px 0 !important;
     }
 
@@ -261,28 +261,28 @@
     }
 
     .pay-table th {
-        background: #f8fafc !important;
+        background: #F7F7F1 !important;
         padding: 12px 16px !important;
         font-size: 11px !important;
         font-weight: 800 !important;
-        color: #64748b !important;
+        color: #5B626B !important;
         text-transform: uppercase !important;
         letter-spacing: 0.5px !important;
-        border-bottom: 1px solid #e2e8f0 !important;
+        border-bottom: 1px solid #F7F7F1 !important;
     }
 
     .pay-table td {
         padding: 12px 16px !important;
-        border-bottom: 1px solid #f1f5f9 !important;
-        color: #334155 !important;
+        border-bottom: 1px solid #F7F7F1 !important;
+        color: #5B626B !important;
     }
 
     .pay-card-footer {
         padding: 14px 20px !important;
-        border-top: 1px solid #e2e8f0 !important;
+        border-top: 1px solid #F7F7F1 !important;
         font-size: 13.5px !important;
         font-weight: 700 !important;
-        color: #0f172a !important;
+        color: #0A0A0A !important;
         background: #fff !important;
     }
 
@@ -295,15 +295,15 @@
         background: none;
         border: none;
         font-size: 18px;
-        color: #64748b;
+        color: #5B626B;
         cursor: pointer;
         padding: 4px 8px;
         border-radius: 4px;
     }
 
     .action-menu-btn:hover {
-        background: #f1f5f9;
-        color: #0f172a;
+        background: #F7F7F1;
+        color: #0A0A0A;
     }
 </style>
 @endpush
@@ -395,12 +395,12 @@
                         @foreach($payments as $idx => $p)
                             <tr style="cursor: pointer;" onclick="location.href='{{ route('payment-out-new', ['id' => $p->id]) }}'">
                                 <td onclick="event.stopPropagation()"><input type="checkbox"></td>
-                                <td style="color: #64748b; font-weight: 600;">{{ $idx + 1 }}</td>
+                                <td style="color: #5B626B; font-weight: 600;">{{ $idx + 1 }}</td>
                                 <td>{{ \Carbon\Carbon::parse($p->payment_date)->format('d/m/Y') }}</td>
-                                <td style="font-weight: 600; color: #0f172a;">{{ $p->receipt_no ?? ($p->id) }}</td>
-                                <td style="font-weight: 700; color: #0f172a;">{{ $p->party->party_name ?? '—' }}</td>
-                                <td style="color: #475569;">{{ $p->payment_type ?? 'Cash' }}</td>
-                                <td style="text-align: right; font-weight: 700; color: #0f172a;">
+                                <td style="font-weight: 600; color: #0A0A0A;">{{ $p->receipt_no ?? ($p->id) }}</td>
+                                <td style="font-weight: 700; color: #0A0A0A;">{{ $p->party->party_name ?? '—' }}</td>
+                                <td style="color: #5B626B;">{{ $p->payment_type ?? 'Cash' }}</td>
+                                <td style="text-align: right; font-weight: 700; color: #0A0A0A;">
                                     ₹{{ number_format($p->total_amount ?? 0, 2) }}
                                 </td>
                                 <td style="text-align: center;" onclick="event.stopPropagation()">

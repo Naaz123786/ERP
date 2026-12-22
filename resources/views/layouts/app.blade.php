@@ -19,6 +19,7 @@
     <link href="{{ asset('theme.css') }}?v={{ @filemtime(public_path('theme.css')) }}" rel="stylesheet">
     <link href="{{ asset('app-layout.css') }}?v={{ @filemtime(public_path('app-layout.css')) }}" rel="stylesheet">
     <link href="{{ asset('ui-polish.css') }}?v={{ @filemtime(public_path('ui-polish.css')) }}" rel="stylesheet">
+    <link href="{{ asset('glass.css') }}?v={{ @filemtime(public_path('glass.css')) }}" rel="stylesheet">
     <link href="{{ asset('print-styles.css') }}" rel="stylesheet" media="print">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -83,10 +84,10 @@
                     display: flex !important;
                     align-items: center !important;
                     justify-content: space-between !important;
-                    background: linear-gradient(135deg, #fff8f2, #fff3e8) !important;
+                    background: linear-gradient(135deg, #F7F7F1, #F7F7F1) !important;
                     padding: 10px 16px !important;
-                    border-bottom: 1.5px solid rgba(249,115,22,0.14) !important;
-                    box-shadow: 0 4px 16px rgba(217,119,6,0.10), inset 0 -1px 0 rgba(249,115,22,0.08) !important;
+                    border-bottom: 1.5px solid rgba(141,186,18,0.14) !important;
+                    box-shadow: 0 4px 16px rgba(10,10,10,0.04), inset 0 -1px 0 rgba(10,10,10,0.03) !important;
                     flex-shrink: 0 !important;
                     z-index: 9999 !important;
                     width: 100% !important;
@@ -98,39 +99,39 @@
                 .sw-mbar-menu-btn {
                     width: 38px !important; height: 38px !important; border-radius: 14px !important;
                     background: #fff !important;
-                    border: 1.5px solid rgba(249,115,22,0.18) !important;
-                    color: #f97316 !important;
-                    box-shadow: 3px 3px 8px rgba(217,119,6,0.14), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+                    border: 1.5px solid rgba(141,186,18,0.18) !important;
+                    color: #0A0A0A !important;
+                    box-shadow: 3px 3px 8px rgba(10,10,10,0.05), inset 0 1px 0 rgba(255,255,255,0.9) !important;
                     display: flex !important; align-items: center !important; justify-content: center !important;
                     font-size: 20px !important; cursor: pointer !important; -webkit-tap-highlight-color: transparent !important;
                 }
                 .sw-mbar-brand { display: flex !important; align-items: center !important; gap: 10px !important; min-width: 0 !important; }
                 .sw-mbar-logo {
                     width: 34px !important; height: 34px !important; border-radius: 12px !important;
-                    background: linear-gradient(135deg, #fb923c, #f97316) !important;
-                    color: #fff !important; display: flex !important;
+                    background: linear-gradient(135deg, #C7FF2E, #C7FF2E) !important;
+                    color: #0A0A0A !important; display: flex !important;
                     align-items: center !important; justify-content: center !important;
                     font-weight: 900 !important; font-size: 16px !important;
-                    box-shadow: 0 3px 10px rgba(249,115,22,0.30), inset 0 1px 0 rgba(255,255,255,0.25) !important;
+                    box-shadow: 0 3px 10px rgba(10,10,10,0.11), inset 0 1px 0 rgba(255,255,255,0.25) !important;
                     flex-shrink: 0 !important;
                 }
-                .sw-mbar-title { font-size: 16px !important; font-weight: 800 !important; color: #2d1a0e !important; letter-spacing: -0.3px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+                .sw-mbar-title { font-size: 16px !important; font-weight: 800 !important; color: #0A0A0A !important; letter-spacing: -0.3px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
                 .sw-mbar-right { display: flex !important; align-items: center !important; gap: 8px !important; flex-shrink: 0 !important; }
                 .sw-mbar-icon-btn {
                     width: 36px !important; height: 36px !important; border-radius: 12px !important;
                     background: #fff !important;
-                    border: 1.5px solid rgba(249,115,22,0.16) !important;
-                    color: #9a7860 !important;
-                    box-shadow: 3px 3px 8px rgba(217,119,6,0.12), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+                    border: 1.5px solid rgba(141,186,18,0.16) !important;
+                    color: #5B626B !important;
+                    box-shadow: 3px 3px 8px rgba(10,10,10,0.04), inset 0 1px 0 rgba(255,255,255,0.9) !important;
                     display: flex !important; align-items: center !important; justify-content: center !important;
                     font-size: 18px !important; text-decoration: none !important;
                 }
                 .sw-mbar-back-btn {
                     width: 38px !important; height: 38px !important; border-radius: 12px !important;
                     background: #fff !important;
-                    border: 1.5px solid rgba(249,115,22,0.22) !important;
-                    color: #ea580c !important;
-                    box-shadow: 2px 3px 8px rgba(217,119,6,0.14), inset 0 1px 0 rgba(255,255,255,0.95) !important;
+                    border: 1.5px solid rgba(141,186,18,0.22) !important;
+                    color: #0A0A0A !important;
+                    box-shadow: 2px 3px 8px rgba(10,10,10,0.05), inset 0 1px 0 rgba(255,255,255,0.95) !important;
                     display: inline-flex !important; align-items: center !important; justify-content: center !important;
                     font-size: 20px !important; text-decoration: none !important; cursor: pointer !important;
                     flex-shrink: 0 !important; transition: transform 0.12s ease, background 0.12s ease !important;
@@ -143,7 +144,7 @@
                 }
                 .sw-mbar-back-btn:active {
                     transform: scale(0.90) !important;
-                    background: #fff7ed !important;
+                    background: #F7F7F1 !important;
                 }
             }
         </style>
@@ -315,7 +316,7 @@
                     </div>
                     <div style="display:flex; flex-direction:column; align-items:flex-start; line-height:1.2; min-width:0;">
                         <span class="sw-mbar-title notranslate" translate="no">{{ session('company_name', 'Successworks') }}</span>
-                        <span style="font-size:10.5px; color:#64748b; font-weight:600;">{{ now()->hour < 12 ? 'Good Morning' : (now()->hour < 17 ? 'Good Afternoon' : 'Good Evening') }} &bull; {{ now()->format('D, d M') }}</span>
+                        <span style="font-size:10.5px; color:#5B626B; font-weight:600;">{{ now()->hour < 12 ? 'Good Morning' : (now()->hour < 17 ? 'Good Afternoon' : 'Good Evening') }} &bull; {{ now()->format('D, d M') }}</span>
                     </div>
                 </div>
             </div>

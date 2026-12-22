@@ -5,7 +5,7 @@
 @push('head')
 <style>
     .main {
-        background: #fafafa !important;
+        background: #F7F7F1 !important;
         padding-bottom: 80px;
     }
     .main .content {
@@ -26,13 +26,13 @@
     .pricing-header h1 {
         font-size: 38px;
         font-weight: 800;
-        color: #111827;
+        color: #0A0A0A;
         margin-bottom: 10px;
         letter-spacing: -0.02em;
     }
     .pricing-header p {
         font-size: 17px;
-        color: #6b7280;
+        color: #5B626B;
     }
 
     .toggle-container {
@@ -45,11 +45,11 @@
     
     .pricing-toggle {
         display: inline-flex;
-        background: #e2e8f0;
+        background: #F7F7F1;
         border-radius: 9999px;
         padding: 4px;
         position: relative;
-        box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        box-shadow: inset 0 2px 4px rgba(10,10,10,0.03);
     }
     
     .toggle-slider {
@@ -58,10 +58,10 @@
         left: 4px;
         bottom: 4px;
         width: 0;
-        background: #2563eb;
+        background: #C7FF2E;
         border-radius: 9999px;
         transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
-        box-shadow: 0 2px 5px rgba(37,99,235,0.3);
+        box-shadow: 0 2px 5px rgba(10,10,10,0.18);
         z-index: 1;
     }
 
@@ -74,7 +74,7 @@
         border-radius: 9999px;
         font-size: 14px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         cursor: pointer;
         transition: color 0.3s;
     }
@@ -82,7 +82,7 @@
         color: white;
     }
     .pricing-toggle button:not(.active):hover {
-        color: #0f172a;
+        color: #0A0A0A;
     }
 
     .cards-wrapper {
@@ -98,7 +98,7 @@
 
     .pricing-card {
         background: white;
-        border: 1px solid #e5e7eb;
+        border: 1px solid #F7F7F1;
         border-radius: 18px;
         padding: 32px 22px;
         flex: 1 1 0;
@@ -106,15 +106,15 @@
         max-width: 380px;
         display: flex;
         flex-direction: column;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 4px 12px rgba(10,10,10,0.03);
         position: relative;
         box-sizing: border-box;
     }
 
     .pricing-card.best-value {
-        border-color: #2563eb;
+        border-color: #8DBA12;
         border-top-width: 8px;
-        box-shadow: 0 12px 24px -4px rgba(37, 99, 235, 0.15);
+        box-shadow: 0 12px 24px -4px rgba(10,10,10,0.09);
     }
 
     .premium-badge {
@@ -138,8 +138,8 @@
         top: -18px;
         left: 50%;
         transform: translateX(-50%);
-        background: #2563eb;
-        color: white;
+        background: #C7FF2E;
+        color: #0A0A0A;
         padding: 4px 14px;
         border-radius: 9999px;
         font-size: 11.5px;
@@ -160,19 +160,19 @@
         font-size: 24px;
         margin-bottom: 16px;
     }
-    .icon-mobile { background: #dbeafe; color: #2563eb; }
+    .icon-mobile { background: #EEFBC9; color: #0A0A0A; }
     .icon-desktop { background: #dcfce7; color: #16a34a; }
-    .icon-platinum { background: #fef3c7; color: #d97706; }
+    .icon-platinum { background: #fef3c7; color: #0A0A0A; }
 
     .card-title {
         font-size: 20px;
         font-weight: 800;
         margin-bottom: 8px;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .card-desc {
         font-size: 13.5px;
-        color: #64748b;
+        color: #5B626B;
         margin-bottom: 20px;
         min-height: 40px;
         line-height: 1.4;
@@ -184,7 +184,7 @@
     .card-price {
         font-size: 34px;
         font-weight: 900;
-        color: #0f172a;
+        color: #0A0A0A;
         display: flex;
         align-items: flex-start;
         line-height: 1;
@@ -196,7 +196,7 @@
     }
     .card-price-sub {
         font-size: 13.5px;
-        color: #64748b;
+        color: #5B626B;
         margin-top: 8px;
     }
 
@@ -208,22 +208,22 @@
         font-weight: 700;
         text-align: center;
         cursor: pointer;
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #C9D0D6;
         background: white;
-        color: #2563eb;
+        color: #0A0A0A;
         transition: all 0.2s;
     }
     .card-btn:hover {
-        background: #eff6ff;
-        border-color: #93c5fd;
+        background: #EEFBC9;
+        border-color: #8DBA12;
     }
     .card-btn.primary-btn {
-        background: #2563eb;
-        color: white;
-        border-color: #2563eb;
+        background: #C7FF2E;
+        color: #0A0A0A;
+        border-color: #8DBA12;
     }
     .card-btn.primary-btn:hover {
-        background: #1d4ed8;
+        background: #C7FF2E;
     }
 
     .card-btn.platinum-btn {
@@ -238,7 +238,7 @@
     .card-summary {
         margin-top: 24px;
         font-size: 13px;
-        color: #4b5563;
+        color: #5B626B;
     }
     .card-summary ul {
         list-style: none;
@@ -253,7 +253,7 @@
     }
     .card-summary li::before {
         content: "•";
-        color: #9ca3af;
+        color: #5B626B;
     }
     
     .savings-label {
@@ -268,10 +268,10 @@
     .feature-table-wrapper {
         margin-top: 60px;
         background: white;
-        border: 1px solid #e5e7eb;
+        border: 1px solid #F7F7F1;
         border-radius: 18px;
         overflow: hidden;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        box-shadow: 0 4px 12px rgba(10,10,10,0.02);
     }
 
     .feature-table {
@@ -281,25 +281,25 @@
     }
     .feature-table th, .feature-table td {
         padding: 16px 24px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
     }
     .feature-table th {
-        background: #f8fafc;
+        background: #F7F7F1;
         font-weight: 700;
-        color: #334155;
+        color: #5B626B;
         font-size: 14px;
     }
     .feature-table td {
         font-size: 14px;
-        color: #475569;
+        color: #5B626B;
     }
     .feature-table tr:last-child td {
         border-bottom: none;
     }
     .feature-group-header {
-        background: #f1f5f9;
+        background: #F7F7F1;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         padding: 12px 24px;
         font-size: 14px;
         text-transform: uppercase;
@@ -311,7 +311,7 @@
         height: 20px;
     }
     .dash-icon {
-        color: #9ca3af;
+        color: #5B626B;
         width: 20px;
         height: 20px;
     }
@@ -349,8 +349,8 @@
 @endpush
 
 @section('topbar-title')
-    <div style="font-size: 18px; font-weight: 800; color: #0f172a;">
-        <i class="ph ph-tag" style="color: #2563eb; margin-right: 6px;"></i> Plans &amp; Pricing
+    <div style="font-size: 18px; font-weight: 800; color: #0A0A0A;">
+        <i class="ph ph-tag" style="color: #0A0A0A; margin-right: 6px;"></i> Plans &amp; Pricing
     </div>
 @endsection
 
@@ -378,7 +378,7 @@
             <div style="font-size: 13px; color: #059669; font-weight: 600; display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
                 <span>Want to extend or switch plans? Pick one below.</span>
                 @if($canUpgradeToPlatinum)
-                <a href="{{ url('upgrade-to-platinum') }}" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(90deg,#d97706,#f59e0b); color:#fff; padding:8px 16px; border-radius:8px; font-size:12.5px; font-weight:700; text-decoration:none;">👑 Upgrade to Platinum</a>
+                <a href="{{ url('upgrade-to-platinum') }}" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(90deg,#C7FF2E,#f59e0b); color:#0A0A0A; padding:8px 16px; border-radius:8px; font-size:12.5px; font-weight:700; text-decoration:none;">👑 Upgrade to Platinum</a>
                 @endif
             </div>
         </div>
@@ -397,17 +397,17 @@
         <div class="cards-wrapper">
             
             {{-- Mobile Plan --}}
-            <div class="pricing-card" style="border-color: #94a3b8; border-top-width: 8px;">
+            <div class="pricing-card" style="border-color: #5B626B; border-top-width: 8px;">
                 <div class="card-icon icon-mobile"><i class="ph ph-device-mobile"></i></div>
                 <div class="card-title">Mobile Only</div>
                 <div class="card-desc">For small businesses that operate purely from a smartphone.</div>
-                <div class="monthly-equiv" id="monthlyEqMobile" style="font-size: 1.05rem; color: #1e293b; margin-bottom: 0.5rem; font-weight: 700;">monthly price ₹ --</div>
+                <div class="monthly-equiv" id="monthlyEqMobile" style="font-size: 1.05rem; color: #0A0A0A; margin-bottom: 0.5rem; font-weight: 700;">monthly price ₹ --</div>
                 
                 <div class="card-price-area">
                     <div class="card-price">
                         <span class="price-currency">₹</span>
                         <span id="priceMobile">--</span>
-                        <span id="origPriceMobile" style="text-decoration: line-through; color: #9ca3af; font-size: 20px; margin-left: 8px; font-weight: normal; display: none;"></span>
+                        <span id="origPriceMobile" style="text-decoration: line-through; color: #5B626B; font-size: 20px; margin-left: 8px; font-weight: normal; display: none;"></span>
                     </div>
                     <div class="card-price-sub" id="priceSubMobile">per year (plus GST)</div>
                     <div class="savings-label" id="saveMobile"></div>
@@ -435,13 +435,13 @@
                 <div class="card-icon icon-desktop"><i class="ph ph-desktop"></i></div>
                 <div class="card-title">Desktop + Mobile</div>
                 <div class="card-desc">For growing businesses that need full web and cloud access.</div>
-                <div class="monthly-equiv" id="monthlyEqDesktop" style="font-size: 1.05rem; color: #1e293b; margin-bottom: 0.5rem; font-weight: 700;">monthly price ₹ --</div>
+                <div class="monthly-equiv" id="monthlyEqDesktop" style="font-size: 1.05rem; color: #0A0A0A; margin-bottom: 0.5rem; font-weight: 700;">monthly price ₹ --</div>
                 
                 <div class="card-price-area">
                     <div class="card-price">
                         <span class="price-currency">₹</span>
                         <span id="priceDesktop">--</span>
-                        <span id="origPriceDesktop" style="text-decoration: line-through; color: #9ca3af; font-size: 20px; margin-left: 8px; font-weight: normal; display: none;"></span>
+                        <span id="origPriceDesktop" style="text-decoration: line-through; color: #5B626B; font-size: 20px; margin-left: 8px; font-weight: normal; display: none;"></span>
                     </div>
                     <div class="card-price-sub" id="priceSubDesktop">per year (plus GST)</div>
                     <div class="savings-label" id="saveDesktop"></div>
@@ -466,13 +466,13 @@
                 <div class="card-icon icon-platinum"><i class="ph ph-crown"></i></div>
                 <div class="card-title">Platinum</div>
                 <div class="card-desc">For organizations requiring high-volume enterprise billing.</div>
-                <div class="monthly-equiv" id="monthlyEqPlatinum" style="font-size: 1.05rem; color: #1e293b; margin-bottom: 0.5rem; font-weight: 700;">monthly price ₹ --</div>
+                <div class="monthly-equiv" id="monthlyEqPlatinum" style="font-size: 1.05rem; color: #0A0A0A; margin-bottom: 0.5rem; font-weight: 700;">monthly price ₹ --</div>
                 
                 <div class="card-price-area">
                     <div class="card-price">
                         <span class="price-currency">₹</span>
                         <span id="pricePlatinum">--</span>
-                        <span id="origPricePlatinum" style="text-decoration: line-through; color: #9ca3af; font-size: 20px; margin-left: 8px; font-weight: normal; display: none;"></span>
+                        <span id="origPricePlatinum" style="text-decoration: line-through; color: #5B626B; font-size: 20px; margin-left: 8px; font-weight: normal; display: none;"></span>
                     </div>
                     <div class="card-price-sub" id="priceSubPlatinum">per year (plus GST)</div>
                     <div class="savings-label" id="savePlatinum"></div>

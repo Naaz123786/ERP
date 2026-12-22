@@ -3,13 +3,13 @@
 @section('title', 'Customer Credit Rating — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph ph-shield-check" style="color: #3b82f6;"></i> Customer Credit Rating & Risk Optimizer
+    <div style="font-size: 18px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph ph-shield-check" style="color: #0A0A0A;"></i> Customer Credit Rating & Risk Optimizer
     </div>
 @endsection
 
 @section('topbar-actions')
-    <a href="{{ route('parties') }}" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#f1f5f9;color:#475569;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;">
+    <a href="{{ route('parties') }}" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#F7F7F1;color:#5B626B;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;">
         <i class="ph ph-arrow-left"></i> Back to Parties
     </a>
 @endsection
@@ -42,9 +42,9 @@
 
     .rep-card {
         background: #fff;
-        border: 1px solid var(--border, #e2e8f0);
+        border: 1px solid var(--border, #F7F7F1);
         border-radius: 14px;
-        box-shadow: 0 4px 20px rgba(20,40,80,.05);
+        box-shadow: 0 4px 20px rgba(10,10,10,0.03);
         overflow: hidden;
         margin-bottom: 24px;
         padding: 24px;
@@ -57,15 +57,15 @@
         margin-bottom: 24px;
     }
     .metric-box {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 10px;
         padding: 16px;
     }
     .metric-title {
         font-size: 11px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         margin-bottom: 4px;
@@ -73,7 +73,7 @@
     .metric-value {
         font-size: 20px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
     }
 
     .rep-table {
@@ -82,28 +82,28 @@
         font-size: 13.5px;
     }
     .rep-table th {
-        background: #f8fafc;
-        color: #475569;
+        background: #F7F7F1;
+        color: #5B626B;
         font-weight: 700;
         text-transform: uppercase;
         font-size: 11px;
         letter-spacing: 0.5px;
         padding: 12px 16px;
         text-align: left;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
     }
     .rep-table td {
         padding: 14px 16px;
-        border-bottom: 1px solid #f1f5f9;
-        color: #1e293b;
+        border-bottom: 1px solid #F7F7F1;
+        color: #0A0A0A;
     }
     .rep-table tr:hover td {
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .form-input {
         padding: 9px 12px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
         font-size: 13.5px;
         outline: none;
@@ -128,7 +128,7 @@
                 <div class="metric-value" style="color:#15803d;">{{ $avgScore }} / 850</div>
             </div>
 
-            <div class="metric-box" style="background:#fef2f2; border-color:#fecaca;">
+            <div class="metric-box" style="background:#F7F7F1; border-color:#fecaca;">
                 <div class="metric-title" style="color:#991b1b;">High Risk Customers</div>
                 <div class="metric-value" style="color:#dc2626;">{{ $highRiskCount }}</div>
             </div>
@@ -140,7 +140,7 @@
                 <div style="flex:1;">
                     <input type="text" name="search" value="{{ $search }}" class="form-input" style="width:100%;" placeholder="Search customer by name or phone...">
                 </div>
-                <button type="submit" style="padding:10px 20px; background:#3b82f6; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                <button type="submit" style="padding:10px 20px; background:#C7FF2E; color:#0A0A0A; border:none; border-radius:8px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
                     <i class="ph ph-magnifying-glass"></i> Search
                 </button>
             </form>
@@ -148,11 +148,11 @@
 
         <!-- Customer Rating Table -->
         <div class="rep-card" style="padding:0;">
-            <div style="padding: 16px 24px; border-bottom: 1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
-                <h3 style="margin:0; font-size:16px; font-weight:700; color:#0f172a;">
+            <div style="padding: 16px 24px; border-bottom: 1px solid #F7F7F1; display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; font-size:16px; font-weight:700; color:#0A0A0A;">
                     Customer Credit Evaluation Scoreboard
                 </h3>
-                <span style="font-size:12px; color:#64748b; font-weight:600;">Scale: 300 (High Risk) - 850 (Excellent)</span>
+                <span style="font-size:12px; color:#5B626B; font-weight:600;">Scale: 300 (High Risk) - 850 (Excellent)</span>
             </div>
 
             <div style="overflow-x:auto;">
@@ -172,8 +172,8 @@
                         @forelse($partyScores as $ps)
                             <tr>
                                 <td>
-                                    <div style="font-weight:700; color:#0f172a;">{{ $ps['party']->party_name }}</div>
-                                    <div style="font-size:12px; color:#64748b;">{{ $ps['party']->phone_number ?? 'No phone' }}</div>
+                                    <div style="font-weight:700; color:#0A0A0A;">{{ $ps['party']->party_name }}</div>
+                                    <div style="font-size:12px; color:#5B626B;">{{ $ps['party']->phone_number ?? 'No phone' }}</div>
                                 </td>
 
                                 <td style="text-align:center;">
@@ -190,7 +190,7 @@
 
                                 <td style="text-align:right; font-weight:600;">
                                     ₹{{ number_format($ps['total_sales'], 2) }}
-                                    <div style="font-size:11px; color:#64748b;">{{ $ps['sales_count'] }} invoices</div>
+                                    <div style="font-size:11px; color:#5B626B;">{{ $ps['sales_count'] }} invoices</div>
                                 </td>
 
                                 <td style="text-align:right; font-weight:700; color: {{ $ps['receivable'] > 0 ? '#ef4444' : '#10b981' }};">
@@ -201,17 +201,17 @@
                                     @if($ps['limit_type'] === 'custom' && $ps['credit_limit'] > 0)
                                         ₹{{ number_format($ps['credit_limit'], 2) }}
                                     @else
-                                        <span style="color:#64748b; font-size:12px;">No Limit</span>
+                                        <span style="color:#5B626B; font-size:12px;">No Limit</span>
                                     @endif
                                 </td>
 
-                                <td style="font-size:12.5px; color:#334155;">
+                                <td style="font-size:12.5px; color:#5B626B;">
                                     {{ $ps['recommendation'] }}
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" style="text-align:center; padding:32px; color:#64748b;">
+                                <td colspan="7" style="text-align:center; padding:32px; color:#5B626B;">
                                     No customer records found matching your search.
                                 </td>
                             </tr>

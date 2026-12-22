@@ -5,13 +5,13 @@
 <style>
   .wrap{max-width:820px;width:100%;padding:20px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-  .co-card{background:#fff;border:2px solid #e3e7ee;border-radius:14px;padding:24px 20px;text-align:center;cursor:pointer;transition:all .2s;text-decoration:none;color:inherit}
-  .co-card:hover{border-color:#001a40;box-shadow:0 10px 24px rgba(0,26,64,.12);transform:translateY(-4px)}
-  .co-icon{width:56px;height:56px;background:#eef2fa;color:#001a40;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 14px}
-  .co-name{font-weight:700;font-size:14.5px;color:#1a1a2e;margin-bottom:4px}
-  .co-type{font-size:11.5px;color:#8792a2}
-  .add-card{border-style:dashed;color:#001a40}.add-card .co-icon{background:#001a40;color:#fff}
-  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(20,27,45,.5);align-items:center;justify-content:center;z-index:200}
+  .co-card{background:#fff;border:2px solid #F7F7F1;border-radius:14px;padding:24px 20px;text-align:center;cursor:pointer;transition:all .2s;text-decoration:none;color:inherit}
+  .co-card:hover{border-color:#0A0A0A;box-shadow:0 10px 24px rgba(10,10,10,0.07);transform:translateY(-4px)}
+  .co-icon{width:56px;height:56px;background:#F7F7F1;color:#0A0A0A;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 14px}
+  .co-name{font-weight:700;font-size:14.5px;color:#0A0A0A;margin-bottom:4px}
+  .co-type{font-size:11.5px;color:#5B626B}
+  .add-card{border-style:dashed;color:#0A0A0A}.add-card .co-icon{background:#0A0A0A;color:#fff}
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,10,10,.5);align-items:center;justify-content:center;z-index:200}
   .modal-overlay.open{display:flex}
 </style>
 @endpush
@@ -19,7 +19,7 @@
 @section('content')
 <div class="wrap">
   <div class="text-center mb-4">
-    <h1 style="font-size:1.8rem;font-weight:800;color:#001a40">Welcome, {{ $username ?: 'User' }} 👋</h1>
+    <h1 style="font-size:1.8rem;font-weight:800;color:#0A0A0A">Welcome, {{ $username ?: 'User' }} 👋</h1>
     <p class="text-muted small">{{ $companies->isEmpty() ? "Let's add your first company to get started" : 'Select a company to continue, or add a new one' }}</p>
   </div>
 

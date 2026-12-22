@@ -4,7 +4,7 @@
 
 @section('topbar-title')
     <div class="sw-title-wrap">
-        <i class="ph-bold ph-receipt" style="color: #ea580c;"></i>
+        <i class="ph-bold ph-receipt" style="color: #0A0A0A;"></i>
         <span>Sale Invoices</span>
     </div>
 @endsection
@@ -56,7 +56,7 @@
     .sales-title-block h1 {
         font-size: 24px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0 0 4px 0;
         letter-spacing: -0.5px;
         display: flex;
@@ -65,7 +65,7 @@
     }
     .sales-title-block p {
         font-size: 13px;
-        color: #64748b;
+        color: #5B626B;
         margin: 0;
         font-weight: 500;
     }
@@ -75,20 +75,20 @@
         align-items: center;
         gap: 8px;
         padding: 10px 20px;
-        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-        color: #ffffff !important;
+        background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+        color: #0A0A0A !important;
         border-radius: 12px;
         font-size: 13.5px;
         font-weight: 700;
         text-decoration: none;
-        box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+        box-shadow: 0 4px 14px rgba(10,10,10,0.21);
         transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         border: none;
         cursor: pointer;
     }
     .sw-btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(234, 88, 12, 0.45);
+        box-shadow: 0 6px 20px rgba(10,10,10,0.27);
         color: #ffffff;
     }
     .sw-btn-primary:active {
@@ -119,15 +119,15 @@
         background: #ffffff;
         border-radius: 18px;
         padding: 18px 20px;
-        border: 1px solid rgba(226, 232, 240, 0.85);
-        box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04), 0 2px 4px -2px rgba(15, 23, 42, 0.02);
+        border: 1px solid rgba(247,247,241,0.85);
+        box-shadow: 0 4px 16px -2px rgba(10,10,10,0.02), 0 2px 4px -2px rgba(10,10,10,0.01);
         position: relative;
         overflow: hidden;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .sales-kpi-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 10px 24px -4px rgba(10,10,10,0.05);
     }
     @media (max-width: 600px) {
         .sales-kpi-card {
@@ -145,7 +145,7 @@
     .kpi-label {
         font-size: 12.5px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
@@ -168,7 +168,7 @@
     .kpi-value {
         font-size: 24px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin-bottom: 4px;
         letter-spacing: -0.5px;
         line-height: 1.2;
@@ -179,7 +179,7 @@
 
     .kpi-sub {
         font-size: 12px;
-        color: #94a3b8;
+        color: #5B626B;
         font-weight: 600;
         display: flex;
         align-items: center;
@@ -190,16 +190,16 @@
     }
 
     /* Card Themes */
-    .kpi-total .kpi-icon-pill { background: #fff7ed; color: #ea580c; }
+    .kpi-total .kpi-icon-pill { background: #F7F7F1; color: #0A0A0A; }
     .kpi-paid .kpi-icon-pill { background: #ecfdf5; color: #059669; }
-    .kpi-due .kpi-icon-pill { background: #fef2f2; color: #dc2626; }
-    .kpi-rate .kpi-icon-pill { background: #eff6ff; color: #2563eb; }
+    .kpi-due .kpi-icon-pill { background: #F7F7F1; color: #dc2626; }
+    .kpi-rate .kpi-icon-pill { background: #EEFBC9; color: #0A0A0A; }
 
     /* Progress bar */
     .kpi-progress-bar {
         width: 100%;
         height: 5px;
-        background: #f1f5f9;
+        background: #F7F7F1;
         border-radius: 10px;
         overflow: hidden;
         margin-top: 8px;
@@ -216,8 +216,8 @@
         background: #ffffff;
         border-radius: 18px;
         padding: 16px 20px;
-        border: 1px solid rgba(226, 232, 240, 0.85);
-        box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.03);
+        border: 1px solid rgba(247,247,241,0.85);
+        box-shadow: 0 4px 16px -2px rgba(10,10,10,0.02);
         margin-bottom: 22px;
         display: flex;
         flex-direction: column;
@@ -248,26 +248,26 @@
         left: 14px;
         top: 50%;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: #5B626B;
         font-size: 18px;
         pointer-events: none;
     }
     .search-input {
         width: 100%;
         padding: 10px 14px 10px 42px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         box-sizing: border-box;
         transition: all 0.2s ease;
         outline: none;
     }
     .search-input:focus {
         background: #ffffff;
-        border-color: #f97316;
-        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
     .search-clear-btn {
         position: absolute;
@@ -276,7 +276,7 @@
         transform: translateY(-50%);
         background: none;
         border: none;
-        color: #94a3b8;
+        color: #5B626B;
         cursor: pointer;
         font-size: 14px;
         display: none;
@@ -284,18 +284,18 @@
 
     .filter-select {
         padding: 10px 14px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         font-size: 13px;
         font-weight: 600;
-        color: #334155;
+        color: #5B626B;
         outline: none;
         cursor: pointer;
         transition: all 0.2s ease;
     }
     .filter-select:focus {
-        border-color: #f97316;
+        border-color: #8DBA12;
         background: #fff;
     }
 
@@ -306,15 +306,15 @@
     }
     .date-input {
         padding: 8px 12px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #F7F7F1;
+        border: 1px solid #F7F7F1;
         border-radius: 10px;
         font-size: 12.5px;
-        color: #334155;
+        color: #5B626B;
     }
     .btn-apply-filter {
         padding: 8px 16px;
-        background: #0f172a;
+        background: #0A0A0A;
         color: #fff;
         border: none;
         border-radius: 10px;
@@ -342,8 +342,8 @@
         border-radius: 20px;
         font-size: 12.5px;
         font-weight: 700;
-        color: #64748b;
-        background: #f1f5f9;
+        color: #5B626B;
+        background: #F7F7F1;
         border: 1px solid transparent;
         cursor: pointer;
         transition: all 0.15s ease;
@@ -351,13 +351,13 @@
         user-select: none;
     }
     .status-tab:hover {
-        background: #e2e8f0;
-        color: #1e293b;
+        background: #F7F7F1;
+        color: #0A0A0A;
     }
     .status-tab.active {
-        background: #0f172a;
+        background: #0A0A0A;
         color: #ffffff;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.12);
     }
     .status-tab .tab-badge {
         font-size: 11px;
@@ -366,16 +366,16 @@
         background: rgba(255, 255, 255, 0.2);
     }
     .status-tab:not(.active) .tab-badge {
-        background: #cbd5e1;
-        color: #334155;
+        background: #C9D0D6;
+        color: #5B626B;
     }
 
     /* ── DESKTOP TABLE VIEW ───────────────────────────────────────── */
     .sales-table-card {
         background: #ffffff;
         border-radius: 18px;
-        border: 1px solid rgba(226, 232, 240, 0.85);
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+        border: 1px solid rgba(247,247,241,0.85);
+        box-shadow: 0 4px 20px -2px rgba(10,10,10,0.02);
         overflow: hidden;
     }
     @media (max-width: 768px) {
@@ -391,23 +391,23 @@
         font-size: 13px;
     }
     .sw-data-table thead tr {
-        background: #f8fafc;
-        border-bottom: 1.5px solid #e2e8f0;
+        background: #F7F7F1;
+        border-bottom: 1.5px solid #F7F7F1;
     }
     .sw-data-table th {
         padding: 14px 18px;
         text-align: left;
         font-size: 11px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.6px;
-        border-bottom: 1.5px solid #e2e8f0;
+        border-bottom: 1.5px solid #F7F7F1;
     }
     .sw-data-table td {
         padding: 14px 18px;
-        color: #334155;
-        border-bottom: 1px solid #f1f5f9;
+        color: #5B626B;
+        border-bottom: 1px solid #F7F7F1;
         vertical-align: middle;
         transition: background 0.15s ease;
     }
@@ -415,7 +415,7 @@
         cursor: pointer;
     }
     .sw-data-table tbody tr:hover td {
-        background: #fafafa;
+        background: #F7F7F1;
     }
     .sw-data-table tbody tr:last-child td {
         border-bottom: none;
@@ -431,8 +431,8 @@
         width: 36px;
         height: 36px;
         border-radius: 10px;
-        background: linear-gradient(135deg, #eff6ff, #dbeafe);
-        color: #2563eb;
+        background: linear-gradient(135deg, #EEFBC9, #EEFBC9);
+        color: #0A0A0A;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -446,12 +446,12 @@
     }
     .party-title {
         font-weight: 700;
-        color: #0f172a;
+        color: #0A0A0A;
         font-size: 13.5px;
     }
     .party-subtext {
         font-size: 11.5px;
-        color: #94a3b8;
+        color: #5B626B;
     }
 
     /* Invoice number chip */
@@ -462,11 +462,11 @@
         font-family: monospace;
         font-weight: 700;
         font-size: 12.5px;
-        color: #0f172a;
-        background: #f8fafc;
+        color: #0A0A0A;
+        background: #F7F7F1;
         padding: 4px 8px;
         border-radius: 8px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
     }
 
     /* Status Pills */
@@ -487,12 +487,12 @@
         border: 1px solid #a7f3d0;
     }
     .badge-status.partial {
-        background: #fffbeb;
-        color: #b45309;
+        background: #F7F7F1;
+        color: #0A0A0A;
         border: 1px solid #fde68a;
     }
     .badge-status.unpaid {
-        background: #fef2f2;
+        background: #F7F7F1;
         color: #dc2626;
         border: 1px solid #fecaca;
     }
@@ -527,23 +527,23 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         background: #ffffff;
-        color: #64748b;
+        color: #5B626B;
         font-size: 15px;
         cursor: pointer;
         transition: all 0.15s ease;
         text-decoration: none;
     }
     .action-btn:hover {
-        background: #f8fafc;
-        color: #0f172a;
-        border-color: #cbd5e1;
+        background: #F7F7F1;
+        color: #0A0A0A;
+        border-color: #C9D0D6;
     }
-    .action-btn.edit:hover { color: #2563eb; background: #eff6ff; border-color: #bfdbfe; }
+    .action-btn.edit:hover { color: #0A0A0A; background: #EEFBC9; border-color: #C9D0D6; }
     .action-btn.print:hover { color: #059669; background: #ecfdf5; border-color: #a7f3d0; }
     .action-btn.whatsapp:hover { color: #16a34a; background: #f0fdf4; border-color: #bbf7d0; }
-    .action-btn.delete:hover { color: #dc2626; background: #fef2f2; border-color: #fecaca; }
+    .action-btn.delete:hover { color: #dc2626; background: #F7F7F1; border-color: #fecaca; }
 
     /* ── MOBILE CARDS VIEW ────────────────────────────────────────── */
     .sales-mobile-list {
@@ -560,8 +560,8 @@
     .sales-mob-card {
         background: #ffffff;
         border-radius: 16px;
-        border: 1px solid rgba(226, 232, 240, 0.9);
-        box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.04);
+        border: 1px solid rgba(247,247,241,0.9);
+        box-shadow: 0 4px 14px -2px rgba(10,10,10,0.02);
         padding: 16px;
         transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
@@ -579,11 +579,11 @@
         font-family: monospace;
         font-weight: 800;
         font-size: 13.5px;
-        color: #0f172a;
-        background: #f8fafc;
+        color: #0A0A0A;
+        background: #F7F7F1;
         padding: 4px 10px;
         border-radius: 8px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -599,8 +599,8 @@
         width: 40px;
         height: 40px;
         border-radius: 12px;
-        background: linear-gradient(135deg, #fff7ed, #ffedd5);
-        color: #ea580c;
+        background: linear-gradient(135deg, #F7F7F1, #F7F7F1);
+        color: #0A0A0A;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -611,13 +611,13 @@
     .mob-party-info h3 {
         font-size: 15px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         line-height: 1.25;
     }
     .mob-party-info span {
         font-size: 11.5px;
-        color: #64748b;
+        color: #5B626B;
         font-weight: 600;
     }
 
@@ -625,11 +625,11 @@
     .mob-finance-strip {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
-        background: #f8fafc;
+        background: #F7F7F1;
         border-radius: 12px;
         padding: 10px 12px;
         margin-bottom: 14px;
-        border: 1px solid #f1f5f9;
+        border: 1px solid #F7F7F1;
         text-align: center;
     }
     .mob-fin-col {
@@ -638,18 +638,18 @@
         gap: 2px;
     }
     .mob-fin-col:not(:last-child) {
-        border-right: 1px solid #e2e8f0;
+        border-right: 1px solid #F7F7F1;
     }
     .mob-fin-label {
         font-size: 10.5px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
     }
     .mob-fin-val {
         font-size: 13.5px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
     }
 
     /* Mobile Action Strip */
@@ -657,7 +657,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        border-top: 1px solid #f1f5f9;
+        border-top: 1px solid #F7F7F1;
         padding-top: 12px;
     }
     .mob-act-btn {
@@ -671,18 +671,18 @@
         font-size: 12px;
         font-weight: 700;
         text-decoration: none;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         background: #ffffff;
-        color: #334155;
+        color: #5B626B;
         transition: all 0.15s ease;
     }
     .mob-act-btn:active {
-        background: #f1f5f9;
+        background: #F7F7F1;
     }
     .mob-act-btn.primary {
-        background: #f8fafc;
-        color: #2563eb;
-        border-color: #bfdbfe;
+        background: #F7F7F1;
+        color: #0A0A0A;
+        border-color: #C9D0D6;
     }
     .mob-act-btn.wa {
         color: #16a34a;
@@ -705,15 +705,15 @@
             position: fixed;
             bottom: 24px;
             right: 20px;
-            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-            color: #ffffff !important;
+            background: linear-gradient(135deg, #C7FF2E 0%, #C7FF2E 100%);
+            color: #0A0A0A !important;
             padding: 12px 20px;
             border-radius: 30px;
             font-size: 14px;
             font-weight: 800;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 6px 24px rgba(234, 88, 12, 0.45);
+            box-shadow: 0 6px 24px rgba(10,10,10,0.27);
             text-decoration: none;
             z-index: 999;
             transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -729,14 +729,14 @@
         padding: 60px 20px;
         background: #ffffff;
         border-radius: 18px;
-        border: 1px dashed #cbd5e1;
+        border: 1px dashed #C9D0D6;
     }
     .sw-empty-icon {
         width: 64px;
         height: 64px;
         border-radius: 20px;
-        background: #fff7ed;
-        color: #ea580c;
+        background: #F7F7F1;
+        color: #0A0A0A;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -746,12 +746,12 @@
     .sw-empty-title {
         font-size: 18px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin-bottom: 6px;
     }
     .sw-empty-desc {
         font-size: 13.5px;
-        color: #64748b;
+        color: #5B626B;
         margin-bottom: 20px;
         max-width: 400px;
         margin-left: auto;
@@ -767,7 +767,7 @@
     <div class="sales-header-row">
         <div class="sales-title-block">
             <h1>
-                <i class="ph-bold ph-receipt" style="color: #ea580c;"></i>
+                <i class="ph-bold ph-receipt" style="color: #0A0A0A;"></i>
                 Sale Invoices
             </h1>
             <p>Manage, track, and print all GST and Non-GST sales invoices</p>
@@ -793,7 +793,7 @@
             <div class="kpi-sub">
                 <span>{{ $totalCount }} {{ $totalCount === 1 ? 'Invoice' : 'Invoices' }}</span>
                 &bull;
-                <span style="color:#ea580c;">Recorded</span>
+                <span style="color:#0A0A0A;">Recorded</span>
             </div>
         </div>
 
@@ -839,7 +839,7 @@
                     <i class="ph-bold ph-chart-line-up"></i>
                 </div>
             </div>
-            <div class="kpi-value" style="color: #2563eb;">
+            <div class="kpi-value" style="color: #0A0A0A;">
                 ₹{{ $totalCount > 0 ? number_format($totalSales / $totalCount, 0) : '0' }}
             </div>
             <div class="kpi-sub">
@@ -882,7 +882,7 @@
                 @if($range === 'custom')
                 <div class="date-inputs-row">
                     <input type="date" name="from" value="{{ $from }}" class="date-input" title="From Date">
-                    <span style="color:#94a3b8; font-weight:700;">to</span>
+                    <span style="color:#5B626B; font-weight:700;">to</span>
                     <input type="date" name="to" value="{{ $to }}" class="date-input" title="To Date">
                     <button type="submit" class="btn-apply-filter">Apply</button>
                 </div>
@@ -948,13 +948,13 @@
                         data-search="{{ strtolower($partyName . ' ' . $inv->invoice_number . ' ' . $partyPhone) }}"
                         onclick="location.href='{{ route('sale-invoice-new') }}?id={{ $inv->id }}'">
                         
-                        <td style="text-align: center; color: #94a3b8; font-weight: 600;">
+                        <td style="text-align: center; color: #5B626B; font-weight: 600;">
                             {{ $i + 1 }}
                         </td>
 
                         <td>
                             <div class="inv-chip">
-                                <i class="ph-bold ph-file-text" style="color: #ea580c;"></i>
+                                <i class="ph-bold ph-file-text" style="color: #0A0A0A;"></i>
                                 {{ $inv->invoice_number }}
                             </div>
                             @if($isShared)
@@ -978,11 +978,11 @@
                             </div>
                         </td>
 
-                        <td style="text-align: center; color: #64748b; font-weight: 600;">
+                        <td style="text-align: center; color: #5B626B; font-weight: 600;">
                             {{ \Carbon\Carbon::parse($inv->invoice_date)->format('d M Y') }}
                         </td>
 
-                        <td style="text-align: right; font-weight: 800; font-size: 14px; color: #0f172a;">
+                        <td style="text-align: right; font-weight: 800; font-size: 14px; color: #0A0A0A;">
                             ₹{{ number_format($inv->total_amount, 2) }}
                         </td>
 
@@ -1063,7 +1063,7 @@
                 {{-- Top Row: Invoice # + Status --}}
                 <div class="mob-card-head">
                     <div class="mob-inv-num">
-                        <i class="ph-bold ph-file-text" style="color: #ea580c;"></i>
+                        <i class="ph-bold ph-file-text" style="color: #0A0A0A;"></i>
                         <span>{{ $inv->invoice_number }}</span>
                         @if($isShared)
                             <span class="badge-shared"><i class="ph-bold ph-whatsapp-logo"></i></span>

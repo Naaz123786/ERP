@@ -3,24 +3,24 @@
 @section('title', 'Payroll & Wage Register — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-wallet" style="color: #2563eb;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-wallet" style="color: #0A0A0A;"></i>
         <span>Monthly Salary &amp; Payroll</span>
     </div>
 @endsection
 
 @section('topbar-actions')
     <div style="display: flex; align-items: center; gap: 8px;">
-        <a href="{{ route('advances-list') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #fff; color: #475569; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 700; border: 1px solid #cbd5e1;">
+        <a href="{{ route('advances-list') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #fff; color: #5B626B; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 700; border: 1px solid #C9D0D6;">
             <i class="ph-bold ph-hand-coins"></i> Advances
         </a>
-        <a href="{{ route('attendance') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #fff; color: #475569; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 700; border: 1px solid #cbd5e1;">
+        <a href="{{ route('attendance') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #fff; color: #5B626B; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 700; border: 1px solid #C9D0D6;">
             <i class="ph-bold ph-calendar-check"></i> Attendance
         </a>
-        <a href="{{ route('employees-list') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; background: #2563eb; color: #fff; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 700; box-shadow: 0 2px 6px rgba(37,99,235,.25);">
+        <a href="{{ route('employees-list') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; background: #C7FF2E; color: #0A0A0A; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 700; box-shadow: 0 2px 6px rgba(10,10,10,0.15);">
             <i class="ph-bold ph-users"></i> Employees
         </a>
-        <button type="button" onclick="window.print()" style="padding: 7px 12px; background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+        <button type="button" onclick="window.print()" style="padding: 7px 12px; background: #fff; color: #5B626B; border: 1px solid #C9D0D6; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
             <i class="ph-bold ph-printer"></i>
         </button>
     </div>
@@ -33,7 +33,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -70,7 +70,7 @@
     .sal-top-strip h1 {
         font-size: 22px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.5px;
     }
@@ -81,11 +81,11 @@
         align-items: center;
         justify-content: space-between;
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 12px 20px;
         margin-bottom: 20px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
         flex-wrap: wrap;
         gap: 12px;
     }
@@ -95,8 +95,8 @@
         gap: 8px;
     }
     .month-nav-btn {
-        background: #f8fafc;
-        border: 1px solid #cbd5e1;
+        background: #F7F7F1;
+        border: 1px solid #C9D0D6;
         border-radius: 8px;
         width: 36px;
         height: 36px;
@@ -105,29 +105,29 @@
         justify-content: center;
         cursor: pointer;
         font-weight: 800;
-        color: #334155;
+        color: #5B626B;
         text-decoration: none;
         transition: all 0.15s ease;
     }
     .month-nav-btn:hover {
-        border-color: #2563eb;
-        color: #2563eb;
-        background: #eff6ff;
+        border-color: #8DBA12;
+        color: #0A0A0A;
+        background: #EEFBC9;
     }
     .month-input {
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 8px;
         padding: 6px 12px;
         font-size: 13.5px;
         font-weight: 700;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #fff;
         height: 36px;
         box-sizing: border-box;
         outline: none;
     }
     .month-input:focus {
-        border-color: #2563eb;
+        border-color: #8DBA12;
     }
 
     /* KPI Summary Row */
@@ -150,14 +150,14 @@
 
     .sal-kpi-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 14px;
         padding: 18px 20px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.02);
     }
     .sal-kpi-lbl {
         font-size: 11.5px;
-        color: #64748b;
+        color: #5B626B;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -166,19 +166,19 @@
         font-size: 20px;
         font-weight: 800;
         margin-top: 4px;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .sal-kpi-val.green { color: #16a34a; }
     .sal-kpi-val.red { color: #dc2626; }
-    .sal-kpi-val.amber { color: #d97706; }
+    .sal-kpi-val.amber { color: #0A0A0A; }
 
     /* Main Table Container Card */
     .sal-table-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 4px 16px rgba(10,10,10,0.02);
         margin-bottom: 24px;
     }
 
@@ -188,21 +188,21 @@
         border-spacing: 0;
     }
     .sal-desktop-table th {
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 12px 18px;
         font-size: 11.5px;
         font-weight: 800;
-        color: #64748b;
+        color: #5B626B;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #F7F7F1;
         text-align: left;
     }
     .sal-desktop-table td {
         padding: 14px 18px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         font-size: 13px;
-        color: #1e293b;
+        color: #0A0A0A;
         vertical-align: middle;
     }
     .sal-desktop-table tr:hover td {
@@ -210,8 +210,8 @@
     }
 
     .pay-btn {
-        background: #2563eb;
-        color: #fff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border: none;
         padding: 7px 16px;
         border-radius: 8px;
@@ -219,14 +219,14 @@
         font-weight: 800;
         cursor: pointer;
         transition: all 0.15s ease;
-        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+        box-shadow: 0 2px 6px rgba(10,10,10,0.12);
     }
     .pay-btn:hover {
-        background: #1d4ed8;
+        background: #C7FF2E;
     }
     .pay-btn:disabled {
-        background: #f1f5f9;
-        color: #94a3b8;
+        background: #F7F7F1;
+        color: #5B626B;
         cursor: not-allowed;
         box-shadow: none;
     }
@@ -252,10 +252,10 @@
         }
         .mob-sal-card {
             background: #ffffff;
-            border: 1.5px solid #e2e8f0;
+            border: 1.5px solid #F7F7F1;
             border-radius: 14px;
             padding: 16px;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 2px 6px rgba(10,10,10,0.02);
         }
         .mob-sal-top {
             display: flex;
@@ -266,14 +266,14 @@
         .mob-sal-name {
             font-size: 15px;
             font-weight: 800;
-            color: #0f172a;
+            color: #0A0A0A;
         }
         .mob-sal-strip {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: #F7F7F1;
+            border: 1px solid #F7F7F1;
             border-radius: 10px;
             padding: 10px 12px;
             margin-top: 10px;
@@ -281,14 +281,14 @@
         }
         .mob-sal-strip-lbl {
             font-size: 10.5px;
-            color: #64748b;
+            color: #5B626B;
             font-weight: 700;
             text-transform: uppercase;
         }
         .mob-sal-strip-val {
             font-size: 13.5px;
             font-weight: 800;
-            color: #0f172a;
+            color: #0A0A0A;
             margin-top: 2px;
         }
     }
@@ -297,7 +297,7 @@
     .modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.55);
+        background: rgba(10,10,10,0.55);
         backdrop-filter: blur(5px);
         display: flex;
         align-items: center;
@@ -318,11 +318,11 @@
         width: 100%;
         max-width: 480px;
         overflow: hidden;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 25px 50px -12px rgba(10,10,10,0.15);
     }
     .modal-hdr {
         padding: 18px 22px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -331,13 +331,13 @@
         margin: 0;
         font-size: 17px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .modal-hdr button {
         background: none;
         border: none;
         font-size: 22px;
-        color: #94a3b8;
+        color: #5B626B;
         cursor: pointer;
     }
     .modal-bdy {
@@ -350,7 +350,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -359,21 +359,21 @@
         width: 100%;
         box-sizing: border-box;
         padding: 9px 13px;
-        border: 1.5px solid #e2e8f0;
+        border: 1.5px solid #F7F7F1;
         border-radius: 9px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #fff;
         outline: none;
     }
     .form-input-custom:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
     .modal-ftr {
         padding: 16px 22px;
-        background: #fafafa;
-        border-top: 1px solid #f1f5f9;
+        background: #F7F7F1;
+        border-top: 1px solid #F7F7F1;
         display: flex;
         justify-content: flex-end;
         gap: 10px;
@@ -381,23 +381,23 @@
     .btn-modal-cancel {
         padding: 9px 18px;
         background: #fff;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         cursor: pointer;
     }
     .btn-modal-save {
         padding: 9px 24px;
-        background: #2563eb;
-        color: #fff;
+        background: #C7FF2E;
+        color: #0A0A0A;
         border: none;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 800;
         cursor: pointer;
-        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 2px 8px rgba(10,10,10,0.15);
     }
 </style>
 @endpush
@@ -416,7 +416,7 @@
         {{-- Top Navigation Header --}}
         <div class="sal-top-strip">
             <div>
-                <a href="{{ route('module.hub', 'staff') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #64748b; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
+                <a href="{{ route('module.hub', 'staff') }}" class="desktop-back-nav" style="text-decoration: none; font-size: 13px; font-weight: 700; color: #5B626B; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 6px;">
                     <i class="ph-bold ph-arrow-left"></i> Staff &amp; Payroll Hub
                 </a>
                 <h1>Monthly Salary &amp; Payroll Register</h1>
@@ -441,7 +441,7 @@
                 </a>
             </div>
 
-            <div style="font-size: 15px; font-weight: 800; color: #0f172a;">
+            <div style="font-size: 15px; font-weight: 800; color: #0A0A0A;">
                 Payroll Cycle: {{ $monthLabel }}
             </div>
         </div>
@@ -493,23 +493,23 @@
                                 @endphp
                                 <tr>
                                     <td>
-                                        <div style="font-weight: 800; color: #0f172a;">{{ $emp->employee_name }}</div>
-                                        <div style="font-size: 11.5px; color: #64748b; font-weight: 600;">{{ $emp->salary_type }} Rate</div>
+                                        <div style="font-weight: 800; color: #0A0A0A;">{{ $emp->employee_name }}</div>
+                                        <div style="font-size: 11.5px; color: #5B626B; font-weight: 600;">{{ $emp->salary_type }} Rate</div>
                                     </td>
                                     <td>
                                         <div style="font-size: 11px; font-weight: 700; display: flex; gap: 4px; flex-wrap: wrap;">
                                             <span style="background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px;">P: {{ $c['Present'] }}</span>
-                                            <span style="background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px;">A: {{ $c['Absent'] }}</span>
-                                            <span style="background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px;">H: {{ $c['Half Day'] }}</span>
-                                            <span style="background: #e0f2fe; color: #075985; padding: 2px 6px; border-radius: 4px;">L: {{ $c['Paid Leave'] }}</span>
-                                            <span style="background: #f3e8ff; color: #6b21a8; padding: 2px 6px; border-radius: 4px;">Hol: {{ $c['Holiday'] }}</span>
+                                            <span style="background: #F7F7F1; color: #991b1b; padding: 2px 6px; border-radius: 4px;">A: {{ $c['Absent'] }}</span>
+                                            <span style="background: #fef3c7; color: #0A0A0A; padding: 2px 6px; border-radius: 4px;">H: {{ $c['Half Day'] }}</span>
+                                            <span style="background: #EEFBC9; color: #075985; padding: 2px 6px; border-radius: 4px;">L: {{ $c['Paid Leave'] }}</span>
+                                            <span style="background: #EEFBC9; color: #0A0A0A; padding: 2px 6px; border-radius: 4px;">Hol: {{ $c['Holiday'] }}</span>
                                         </div>
                                     </td>
-                                    <td style="text-align: right; font-weight: 700; color: #475569;">₹{{ number_format($row['gross_payable'], 2) }}</td>
+                                    <td style="text-align: right; font-weight: 700; color: #5B626B;">₹{{ number_format($row['gross_payable'], 2) }}</td>
                                     <td style="text-align: right; color: {{ $row['advance_deduction'] > 0 ? '#d97706' : '#64748b' }}; font-weight: 700;">
                                         {{ $row['advance_deduction'] > 0 ? '₹'.number_format($row['advance_deduction'], 2) : '—' }}
                                     </td>
-                                    <td style="text-align: right; font-weight: 800; color: #0f172a; font-size: 14px;">₹{{ number_format($row['net_payable'], 2) }}</td>
+                                    <td style="text-align: right; font-weight: 800; color: #0A0A0A; font-size: 14px;">₹{{ number_format($row['net_payable'], 2) }}</td>
                                     <td style="text-align: right; color: #16a34a; font-weight: 700;">₹{{ number_format($row['paid_amount'], 2) }}</td>
                                     <td style="text-align: right; color: {{ $row['balance'] > 0 ? '#dc2626' : '#64748b' }}; font-weight: 800; font-size: 14px;">
                                         ₹{{ number_format($row['balance'], 2) }}
@@ -542,7 +542,7 @@
                             <div class="mob-sal-top">
                                 <div>
                                     <div class="mob-sal-name">{{ $emp->employee_name }}</div>
-                                    <div style="font-size: 11px; color: #64748b; font-weight: 600; margin-top: 2px;">
+                                    <div style="font-size: 11px; color: #5B626B; font-weight: 600; margin-top: 2px;">
                                         {{ $emp->salary_type }} · P:{{ $c['Present'] }} | A:{{ $c['Absent'] }} | H:{{ $c['Half Day'] }}
                                     </div>
                                 </div>
@@ -577,11 +577,11 @@
                     @endforeach
                 </div>
             @else
-                <div style="text-align: center; padding: 60px 20px; color: #94a3b8;">
-                    <i class="ph-bold ph-wallet" style="font-size: 40px; display: block; margin-bottom: 12px; color: #cbd5e1;"></i>
-                    <h3 style="font-weight: 800; font-size: 17px; color: #0f172a; margin: 0 0 4px 0;">No active employees found</h3>
-                    <p style="color: #64748b; font-size: 13px; margin: 0 0 20px 0;">Add employees and mark attendance to generate monthly payroll.</p>
-                    <a href="{{ route('employee-new') }}" style="display: inline-flex; padding: 9px 20px; background: #2563eb; color: #fff; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;">+ Add Employee</a>
+                <div style="text-align: center; padding: 60px 20px; color: #5B626B;">
+                    <i class="ph-bold ph-wallet" style="font-size: 40px; display: block; margin-bottom: 12px; color: #C9D0D6;"></i>
+                    <h3 style="font-weight: 800; font-size: 17px; color: #0A0A0A; margin: 0 0 4px 0;">No active employees found</h3>
+                    <p style="color: #5B626B; font-size: 13px; margin: 0 0 20px 0;">Add employees and mark attendance to generate monthly payroll.</p>
+                    <a href="{{ route('employee-new') }}" style="display: inline-flex; padding: 9px 20px; background: #C7FF2E; color: #0A0A0A; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;">+ Add Employee</a>
                 </div>
             @endif
 
@@ -606,12 +606,12 @@
             <div class="modal-bdy">
                 <div class="form-group">
                     <label class="form-label">Employee</label>
-                    <input type="text" id="pay_emp_name" readonly class="form-input-custom" style="background: #f8fafc; font-weight: 700;">
+                    <input type="text" id="pay_emp_name" readonly class="form-input-custom" style="background: #F7F7F1; font-weight: 700;">
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Amount to Pay (₹) <span style="color: #ef4444;">*</span></label>
-                    <input type="number" step="0.01" id="pay_amount" name="amount_paid" required class="form-input-custom" style="font-size: 16px; font-weight: 800; color: #2563eb;">
+                    <input type="number" step="0.01" id="pay_amount" name="amount_paid" required class="form-input-custom" style="font-size: 16px; font-weight: 800; color: #0A0A0A;">
                 </div>
 
                 <div class="form-group">

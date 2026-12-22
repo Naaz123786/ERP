@@ -3,8 +3,8 @@
 @section('title', ($production ? 'Edit Production Entry' : 'New Production Entry') . ' — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i class="ph-bold ph-factory" style="color: #2563eb;"></i>
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
+        <i class="ph-bold ph-factory" style="color: #0A0A0A;"></i>
         <span>{{ $production ? 'Edit Production Entry' : 'New Production Entry' }}</span>
     </div>
 @endsection
@@ -22,7 +22,7 @@
         display: flex;
         flex-direction: column;
         overflow: hidden !important;
-        background: #f8fafc;
+        background: #F7F7F1;
     }
 
     .reports-scroll-wrapper {
@@ -47,13 +47,13 @@
         gap: 6px;
         font-size: 13px;
         font-weight: 700;
-        color: #64748b;
+        color: #5B626B;
         text-decoration: none;
         margin-bottom: 12px;
         transition: color 0.15s;
     }
     .desktop-back-nav:hover {
-        color: #2563eb;
+        color: #0A0A0A;
     }
 
     .btn-topbar-back {
@@ -62,8 +62,8 @@
         gap: 6px;
         padding: 8px 14px;
         background: #ffffff;
-        color: #475569;
-        border: 1px solid #cbd5e1;
+        color: #5B626B;
+        border: 1px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 700;
@@ -71,8 +71,8 @@
         transition: all 0.15s ease;
     }
     .btn-topbar-back:hover {
-        background: #f1f5f9;
-        color: #0f172a;
+        background: #F7F7F1;
+        color: #0A0A0A;
     }
 
     .form-container {
@@ -82,9 +82,9 @@
 
     .rep-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 16px;
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 4px 20px rgba(10,10,10,0.03);
         overflow: hidden;
         padding: 28px;
     }
@@ -97,10 +97,10 @@
     .form-section-title {
         font-size: 15px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0 0 16px 0;
         padding-bottom: 12px;
-        border-bottom: 1px solid #edf2f7;
+        border-bottom: 1px solid #F7F7F1;
         display: flex;
         align-items: center;
         gap: 8px;
@@ -113,7 +113,7 @@
         display: block;
         font-size: 11.5px;
         font-weight: 800;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -122,18 +122,18 @@
         width: 100%;
         box-sizing: border-box;
         padding: 10px 14px;
-        border: 1.5px solid #cbd5e1;
+        border: 1.5px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13.5px;
         font-family: inherit;
         outline: none;
         transition: all 0.15s ease;
         background: #ffffff;
-        color: #0f172a;
+        color: #0A0A0A;
     }
     .form-input:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        border-color: #8DBA12;
+        box-shadow: 0 0 0 3px rgba(10,10,10,0.07);
     }
 
     .grid-2 {
@@ -153,10 +153,10 @@
         width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #F7F7F1;
         border-radius: 12px;
         margin-bottom: 16px;
-        background: #f8fafc;
+        background: #F7F7F1;
         padding: 12px;
     }
     .item-row {
@@ -172,9 +172,9 @@
     }
 
     .btn-del-row {
-        background: #fee2e2;
+        background: #F7F7F1;
         color: #ef4444;
-        border: 1px solid #fecdd3;
+        border: 1px solid #F7F7F1;
         border-radius: 8px;
         height: 42px;
         width: 44px;
@@ -185,14 +185,14 @@
         transition: background 0.15s;
     }
     .btn-del-row:hover {
-        background: #fecdd3;
+        background: #F7F7F1;
     }
 
     .btn-add-line {
         padding: 9px 16px;
-        background: #eff6ff;
-        color: #2563eb;
-        border: 1.5px solid #bfdbfe;
+        background: #EEFBC9;
+        color: #0A0A0A;
+        border: 1.5px solid #C9D0D6;
         border-radius: 9px;
         font-size: 13px;
         font-weight: 700;
@@ -204,7 +204,7 @@
         transition: all 0.15s;
     }
     .btn-add-line:hover {
-        background: #dbeafe;
+        background: #EEFBC9;
     }
 
     .form-actions-bar {
@@ -212,7 +212,7 @@
         align-items: center;
         justify-content: flex-end;
         gap: 12px;
-        border-top: 1px solid #edf2f7;
+        border-top: 1px solid #F7F7F1;
         padding-top: 20px;
     }
 </style>
@@ -236,7 +236,7 @@
 
                 {{-- Entry Header Info --}}
                 <div class="form-section-title">
-                    <i class="ph-bold ph-gear-six" style="color: #2563eb; font-size: 19px;"></i>
+                    <i class="ph-bold ph-gear-six" style="color: #0A0A0A; font-size: 19px;"></i>
                     <span>Production Run Details</span>
                 </div>
 
@@ -276,7 +276,7 @@
 
                 {{-- Raw Materials & Finished Goods --}}
                 <div class="form-section-title">
-                    <i class="ph-bold ph-package" style="color: #2563eb; font-size: 19px;"></i>
+                    <i class="ph-bold ph-package" style="color: #0A0A0A; font-size: 19px;"></i>
                     <span>Materials &amp; Goods Allocation</span>
                 </div>
 
@@ -344,10 +344,10 @@
 
                 {{-- Action Bar --}}
                 <div class="form-actions-bar">
-                    <a href="{{ route('production-list') }}" style="padding: 10px 20px; background: #ffffff; color: #475569; border: 1.5px solid #cbd5e1; border-radius: 9px; text-decoration: none; font-size: 13.5px; font-weight: 700;">
+                    <a href="{{ route('production-list') }}" style="padding: 10px 20px; background: #ffffff; color: #5B626B; border: 1.5px solid #C9D0D6; border-radius: 9px; text-decoration: none; font-size: 13.5px; font-weight: 700;">
                         Cancel
                     </a>
-                    <button type="submit" style="padding: 10px 24px; background: #2563eb; color: #fff; border: none; border-radius: 9px; font-size: 13.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(37,99,235,0.25);">
+                    <button type="submit" style="padding: 10px 24px; background: #C7FF2E; color: #0A0A0A; border: none; border-radius: 9px; font-size: 13.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(10,10,10,0.15);">
                         <i class="ph-bold ph-check"></i> Save Production Entry
                     </button>
                 </div>

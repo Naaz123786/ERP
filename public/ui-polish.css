@@ -9,23 +9,23 @@
    ========================================================================== */
 
 :root {
-    --ui-bg: #f6f6f4;
+    --ui-bg: #F7F7F1;
     --ui-surface: #ffffff;
-    --ui-surface-2: #fafaf9;
-    --ui-border: #e7e5e4;
-    --ui-border-soft: #f1efed;
-    --ui-text: #1c1917;
-    --ui-text-2: #44403c;
-    --ui-muted: #78716c;
-    --ui-accent: #ea580c;
-    --ui-accent-hover: #c2410c;
-    --ui-accent-soft: #fff4ec;
-    --ui-ring: rgba(234, 88, 12, 0.18);
+    --ui-surface-2: #F7F7F1;
+    --ui-border: #F7F7F1;
+    --ui-border-soft: #F7F7F1;
+    --ui-text: #0A0A0A;
+    --ui-text-2: #5B626B;
+    --ui-muted: #5B626B;
+    --ui-accent: #C7FF2E;
+    --ui-accent-hover: #C7FF2E;
+    --ui-accent-soft: #F7F7F1;
+    --ui-ring: rgba(199,255,46,0.18);
     --ui-radius-sm: 8px;
     --ui-radius: 12px;
-    --ui-shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.04);
-    --ui-shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04), 0 2px 8px rgba(28, 25, 23, 0.04);
-    --ui-shadow-md: 0 4px 16px rgba(28, 25, 23, 0.08);
+    --ui-shadow-xs: 0 1px 2px rgba(10,10,10,0.02);
+    --ui-shadow-sm: 0 1px 2px rgba(10,10,10,0.02), 0 2px 8px rgba(10,10,10,0.02);
+    --ui-shadow-md: 0 4px 16px rgba(10,10,10,0.05);
     --ui-topbar-h: 64px;
 
     /* keep legacy variables in step with the new palette */
@@ -116,7 +116,7 @@ html:root body .app .main .topbar .topbar-actions .btn-blue {
     background: var(--ui-accent) !important;
     color: #fff !important;
     border: 1px solid var(--ui-accent) !important;
-    box-shadow: 0 1px 2px rgba(234, 88, 12, 0.25) !important;
+    box-shadow: 0 1px 2px rgba(10,10,10,0.15) !important;
     transform: none !important;
     transition: background-color 0.15s ease, box-shadow 0.15s ease !important;
 }
@@ -126,7 +126,7 @@ html:root body .app .main .topbar .topbar-actions .btn-primary:hover,
 html:root body .app .main .topbar .topbar-actions .btn-blue:hover {
     background: var(--ui-accent-hover) !important;
     border-color: var(--ui-accent-hover) !important;
-    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3) !important;
+    box-shadow: 0 2px 8px rgba(10,10,10,0.18) !important;
     transform: none !important;
     opacity: 1 !important;
 }
@@ -165,7 +165,7 @@ html:root body .app .main > .alert {
     border: 1px solid transparent;
 }
 html:root body .app .main > .alert-success { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
-html:root body .app .main > .alert-danger  { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+html:root body .app .main > .alert-danger  { background: #F7F7F1; border-color: #fecaca; color: #991b1b; }
 
 /* --------------------------------------------------------------------------
    Cards & stat tiles
@@ -210,7 +210,7 @@ html:root body .app .main .card {
     font-variant-numeric: tabular-nums;
 }
 .tbl tbody tr { transition: background-color 0.12s ease; }
-.tbl tbody tr:hover td { background: #fffaf6; }
+.tbl tbody tr:hover td { background: #F7F7F1; }
 .tbl tbody tr:last-child td { border-bottom: none; }
 
 /* --------------------------------------------------------------------------
@@ -218,7 +218,7 @@ html:root body .app .main .card {
    -------------------------------------------------------------------------- */
 input[type="text"], input[type="number"], input[type="email"], input[type="password"],
 input[type="date"], input[type="search"], input[type="tel"], select, textarea {
-    border: 1px solid #dedad6;
+    border: 1px solid #C9D0D6;
     border-radius: var(--ui-radius-sm);
     background-color: #fff;
     color: var(--ui-text);
@@ -227,9 +227,9 @@ input[type="date"], input[type="search"], input[type="tel"], select, textarea {
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 textarea { min-height: 80px; }
-input::placeholder, textarea::placeholder { color: #a8a29e; }
+input::placeholder, textarea::placeholder { color: #5B626B; }
 input:hover:not(:focus):not([disabled]), select:hover:not(:focus):not([disabled]), textarea:hover:not(:focus):not([disabled]) {
-    border-color: #cfcac5;
+    border-color: #C9D0D6;
 }
 input:focus, select:focus, textarea:focus {
     border-color: var(--ui-accent) !important;
@@ -273,13 +273,13 @@ input[disabled], select[disabled], textarea[disabled], input[readonly]:not(.flat
     border-color: var(--ui-border);
     min-height: 38px;
 }
-.export-btn:hover { background: var(--ui-surface-2); border-color: #d6d3d1; }
+.export-btn:hover { background: var(--ui-surface-2); border-color: #C9D0D6; }
 
 /* --------------------------------------------------------------------------
    Modals
    -------------------------------------------------------------------------- */
-.modal-overlay { background: rgba(28, 25, 23, 0.45); backdrop-filter: blur(3px); }
-.modal-box { border-radius: 14px; box-shadow: 0 24px 48px -12px rgba(28, 25, 23, 0.25); }
+.modal-overlay { background: rgba(10,10,10,0.45); backdrop-filter: blur(3px); }
+.modal-box { border-radius: 14px; box-shadow: 0 24px 48px -12px rgba(10,10,10,0.15); }
 .modal-hd { border-radius: 14px 14px 0 0; padding: 18px 24px; }
 .modal-footer { border-radius: 0 0 14px 14px; background: var(--ui-surface-2); }
 .modal-title { font-size: 17px; }
@@ -297,7 +297,7 @@ input[disabled], select[disabled], textarea[disabled], input[readonly]:not(.flat
    Sidebar (desktop & drawer)
    -------------------------------------------------------------------------- */
 #appSidebar {
-    background: #1c1917 !important;
+    background: #0A0A0A !important;
     border-right: 1px solid rgba(255, 255, 255, 0.04);
 }
 html:root body #appSidebar .sb-nav { padding: 10px 10px 24px; }
@@ -306,7 +306,7 @@ html:root body #appSidebar .sb-item {
     border-radius: var(--ui-radius-sm);
     font-size: 13.5px;
     font-weight: 500;
-    color: #d6d3d1;
+    color: #C9D0D6;
     gap: 10px;
 }
 html:root body #appSidebar .sb-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
@@ -314,17 +314,17 @@ html:root body #appSidebar .sb-item.active {
     background: var(--ui-accent);
     color: #fff;
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+    box-shadow: 0 2px 8px rgba(10,10,10,0.21);
 }
 html:root body #appSidebar .sb-item .ic { font-size: 18px; width: 22px; }
 html:root body #appSidebar .sb-sub-item {
     padding: 9px 12px 9px 44px;
     font-size: 13px;
-    color: #a8a29e;
+    color: #5B626B;
     border-radius: var(--ui-radius-sm);
 }
 html:root body #appSidebar .sb-sub-item:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
-html:root body #appSidebar .sb-sub-item.active { color: #fdba74; background: rgba(234, 88, 12, 0.12); font-weight: 600; }
+html:root body #appSidebar .sb-sub-item.active { color: #C7FF2E; background: rgba(199,255,46,0.12); font-weight: 600; }
 
 /* --------------------------------------------------------------------------
    TABLET (769px - 900px)
@@ -571,7 +571,7 @@ html:root body #appSidebar .sb-sub-item.active { color: #fdba74; background: rgb
         backdrop-filter: saturate(180%) blur(10px);
         -webkit-backdrop-filter: saturate(180%) blur(10px);
         border-top: 1px solid var(--ui-border) !important;
-        box-shadow: 0 -2px 12px rgba(28, 25, 23, 0.05) !important;
+        box-shadow: 0 -2px 12px rgba(10,10,10,0.03) !important;
     }
     html:root body .sw-bnav-item {
         position: relative !important;
@@ -590,7 +590,7 @@ html:root body #appSidebar .sb-sub-item.active { color: #fdba74; background: rgb
 
     /* Drawer polish */
     html:root body #appSidebar { width: 288px !important; box-shadow: none !important; }
-    html:root body #appSidebar.open { box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35) !important; }
+    html:root body #appSidebar.open { box-shadow: 8px 0 32px rgba(10,10,10,0.21) !important; }
     html:root body #appSidebar .sb-item { min-height: 46px; }
 }
 
@@ -709,7 +709,7 @@ html:root body .app .main :is(.btn-primary, .btn-blue, .btn-dark-blue, .btn-add-
     color: #fff !important;
     border-radius: var(--ui-radius-sm) !important;
     font-weight: 600 !important;
-    box-shadow: 0 1px 2px rgba(234, 88, 12, 0.25) !important;
+    box-shadow: 0 1px 2px rgba(10,10,10,0.15) !important;
     transform: none !important;
 }
 html:root body .app .main :is(a, button, input[type="submit"]):not(.btn-expand):is(
@@ -802,7 +802,7 @@ html:root body .app .main :is(.btn-primary, .btn-blue, .btn-dark-blue, .btn-add-
     .btn-save-entry, .btn-add-primary-out, .btn-add-primary, .btn-modal-save, .btn-save, .btn-adjust-cash, .btn-action-save, .btn-save2, .primary-btn, .tab-btn.active):not(.hero-btn):hover {
     background: var(--ui-accent-hover) !important;
     border-color: var(--ui-accent-hover) !important;
-    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.28) !important;
+    box-shadow: 0 2px 8px rgba(10,10,10,0.17) !important;
 }
 
 /* Secondary buttons (light grey inline backgrounds) -> clean outlined style */
@@ -821,7 +821,7 @@ html:root body .app .main :is(a, button):is(
     [style*="background:#f8fafc" i], [style*="background: #f8fafc" i]
 ):hover {
     background: var(--ui-surface-2) !important;
-    border-color: #d6d3d1 !important;
+    border-color: #C9D0D6 !important;
 }
 
 /* Cards used by individual modules */
@@ -846,7 +846,7 @@ html:root body .app .main table tbody td {
     border-bottom-color: var(--ui-border-soft);
 }
 html:root body .app .main table tbody tr:hover > td {
-    background-color: #fffaf6;
+    background-color: #F7F7F1;
 }
 
 /* Form inputs with module-specific classes: consistent focus ring */
@@ -886,7 +886,7 @@ html:root body .app .main :is(
 
 /* Footer action trio on invoice-style forms (Share / Print / Save) */
 html:root body .app .main .content .btn-expand.btn-print { background: var(--ui-text) !important; }
-html:root body .app .main .content .btn-expand.btn-print:hover { background: #292524 !important; }
+html:root body .app .main .content .btn-expand.btn-print:hover { background: #0A0A0A !important; }
 html:root body .app .main .content .btn-expand.btn-share { background: #16a34a !important; }
 html:root body .app .main .content .btn-expand.btn-share:hover { background: #15803d !important; }
 html:root body .app .main .content .btn-expand {
@@ -912,10 +912,10 @@ html:root body .app .main .topbar:has(.topbar-title:empty):not(:has(.topbar-acti
 /* Dashboard hero: dark charcoal with a warm glow so its green / red / blue figures stay readable */
 html:root body .app .main .db-hero-banner {
     background:
-        radial-gradient(120% 140% at 100% 0%, rgba(234, 88, 12, 0.35) 0%, rgba(234, 88, 12, 0) 55%),
-        linear-gradient(135deg, #1c1917 0%, #292524 100%) !important;
+        radial-gradient(120% 140% at 100% 0%, rgba(199,255,46,0.35) 0%, rgba(199,255,46,0) 55%),
+        linear-gradient(135deg, #0A0A0A 0%, #0A0A0A 100%) !important;
     border: 1px solid rgba(255, 255, 255, 0.06) !important;
-    box-shadow: 0 12px 32px -12px rgba(28, 25, 23, 0.45) !important;
+    box-shadow: 0 12px 32px -12px rgba(10,10,10,0.27) !important;
     color: #fff !important;
 }
 html:root body .app .main .db-hero-banner .brand-info p {
@@ -993,7 +993,7 @@ html:root body .app .main .topbar .topbar-title i {
 .fx-icon {
     width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
     display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
-    color: var(--ui-accent); background: var(--ui-accent-soft); border: 1px solid #fde3cf;
+    color: var(--ui-accent); background: var(--ui-accent-soft); border: 1px solid #F7F7F1;
 }
 .fx-title { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.3px; color: var(--ui-text); }
 .fx-sub { margin: 2px 0 0; font-size: 13px; color: var(--ui-muted); }
@@ -1011,12 +1011,12 @@ html:root body .app .main .topbar .topbar-title i {
 .fx-stat-lbl { font-size: 11.5px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ui-muted); }
 .fx-stat-val { font-size: 22px; font-weight: 700; letter-spacing: -0.4px; color: var(--ui-text); font-variant-numeric: tabular-nums; margin-top: 2px; }
 .fx-stat-note { font-size: 12px; color: var(--ui-muted); margin-top: 2px; }
-.tone-orange { color: #c2410c; background: #fff4ec; }
+.tone-orange { color: #0A0A0A; background: #F7F7F1; }
 .tone-green  { color: #15803d; background: #ecfdf3; }
-.tone-red    { color: #b91c1c; background: #fef2f2; }
-.tone-amber  { color: #b45309; background: #fffbeb; }
-.tone-blue   { color: #1d4ed8; background: #eff6ff; }
-.tone-stone  { color: #57534e; background: #f5f5f4; }
+.tone-red    { color: #b91c1c; background: #F7F7F1; }
+.tone-amber  { color: #0A0A0A; background: #F7F7F1; }
+.tone-blue   { color: #0A0A0A; background: #EEFBC9; }
+.tone-stone  { color: #5B626B; background: #F7F7F1; }
 
 .fx-card { background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: var(--ui-radius); box-shadow: var(--ui-shadow-xs); overflow: hidden; }
 .fx-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid var(--ui-border-soft); }
@@ -1061,12 +1061,12 @@ html:root body #appSidebar .sb-feat-ic {
     margin-right: 6px;
     font-size: 15px;
     text-align: center;
-    color: #fb923c;
+    color: #C7FF2E;
     opacity: 0.9;
 }
 html:root body #appSidebar .sb-sub-item:hover .sb-feat-ic,
 html:root body #appSidebar .sb-sub-item.active .sb-feat-ic {
-    color: #fdba74;
+    color: #C7FF2E;
     opacity: 1;
 }
 

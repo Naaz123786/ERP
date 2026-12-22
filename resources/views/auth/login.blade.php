@@ -51,7 +51,7 @@
           <button type="submit" class="btn btn-dark-blue w-100">Sign In</button>
         </form>
 
-        <button id="installAppBtn" aria-label="Install App" onclick="triggerAppInstall()" style="display:none;width:100%;align-items:center;justify-content:center;gap:8px;background:#2563eb;border:none;color:#fff;padding:12px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-top:14px;min-height:48px;box-shadow:0 4px 15px rgba(37,99,235,.3);">Loading Installer...</button>
+        <button id="installAppBtn" aria-label="Install App" onclick="triggerAppInstall()" style="display:none;width:100%;align-items:center;justify-content:center;gap:8px;background:#C7FF2E;border:none;color:#0A0A0A;padding:12px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-top:14px;min-height:48px;box-shadow:0 4px 15px rgba(10,10,10,0.18);">Loading Installer...</button>
       </div>
     </div>
   </div>
@@ -59,7 +59,7 @@
 
 <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content" style="border-radius:16px;border-top:6px solid #001a40;">
+    <div class="modal-content" style="border-radius:16px;border-top:6px solid #0A0A0A;">
       <div class="modal-header border-0 pb-0">
         <h5 class="modal-title fw-bold text-dark-blue" id="changePasswordModalLabel">Change Password</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

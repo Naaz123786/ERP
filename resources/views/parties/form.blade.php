@@ -3,7 +3,7 @@
 @section('title', ($party ? 'Edit' : 'Create') . ' Party — Successworks')
 
 @section('topbar-title')
-    <div style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+    <div style="font-size: 17px; font-weight: 800; color: #0A0A0A; display: flex; align-items: center; gap: 8px;">
         <i class="ph-bold ph-user-plus" style="color: #16a34a;"></i>
         <span>{{ $party ? 'Edit Party' : 'Add New Customer / Supplier' }}</span>
     </div>
@@ -43,9 +43,9 @@
     /* ── CARD & FORM CONTAINER ────────────────────────────────────── */
     .party-form-card {
         background: #ffffff;
-        border: 1px solid rgba(226, 232, 240, 0.9);
+        border: 1px solid rgba(247,247,241,0.9);
         border-radius: 20px;
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+        box-shadow: 0 4px 20px -2px rgba(10,10,10,0.02), 0 2px 6px -1px rgba(10,10,10,0.01);
         padding: 30px;
     }
     @media (max-width: 768px) {
@@ -59,7 +59,7 @@
     .form-section-box {
         margin-bottom: 28px;
         padding-bottom: 24px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #F7F7F1;
     }
     .form-section-box:last-of-type {
         border-bottom: none;
@@ -87,7 +87,7 @@
     .section-head h3 {
         font-size: 15px;
         font-weight: 800;
-        color: #0f172a;
+        color: #0A0A0A;
         margin: 0;
         letter-spacing: -0.3px;
     }
@@ -100,7 +100,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #475569;
+        color: #5B626B;
         margin-bottom: 6px;
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -109,10 +109,10 @@
         width: 100%;
         box-sizing: border-box;
         padding: 10px 14px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #C9D0D6;
         border-radius: 10px;
         font-size: 13.5px;
-        color: #0f172a;
+        color: #0A0A0A;
         background: #ffffff;
         outline: none;
         transition: border-color 0.15s, box-shadow 0.15s;
@@ -158,7 +158,7 @@
         align-items: center;
         justify-content: flex-end;
         gap: 12px;
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid #F7F7F1;
         padding-top: 22px;
         margin-top: 16px;
         flex-wrap: wrap;
@@ -176,9 +176,9 @@
 
     .btn-cancel {
         padding: 11px 22px;
-        background: #f8fafc;
-        color: #475569;
-        border: 1px solid #cbd5e1;
+        background: #F7F7F1;
+        color: #5B626B;
+        border: 1px solid #C9D0D6;
         border-radius: 12px;
         font-size: 13.5px;
         font-weight: 700;
@@ -187,7 +187,7 @@
         align-items: center;
         transition: all 0.15s ease;
     }
-    .btn-cancel:hover { background: #f1f5f9; color: #0f172a; }
+    .btn-cancel:hover { background: #F7F7F1; color: #0A0A0A; }
 
     .btn-save-party {
         padding: 11px 26px;
@@ -237,11 +237,11 @@
         <!-- Top Breadcrumb & Action Row (Desktop) -->
         <div class="header-flex-row" style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 12px;">
-                <h1 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 8px;">
+                <h1 style="font-size: 22px; font-weight: 800; color: #0A0A0A; margin: 0; display: flex; align-items: center; gap: 8px;">
                     <i class="ph-bold ph-users-three" style="color: #16a34a;"></i>
                     {{ $party ? 'Edit Party' : 'Create New Party / Customer' }}
                 </h1>
-                <a href="{{ route('parties') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; color: #475569; text-decoration: none; font-size: 12.5px; font-weight: 700;">
+                <a href="{{ route('parties') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: #ffffff; border: 1px solid #C9D0D6; border-radius: 8px; color: #5B626B; text-decoration: none; font-size: 12.5px; font-weight: 700;">
                     <i class="ph ph-arrow-left"></i> Back to Parties
                 </a>
             </div>
